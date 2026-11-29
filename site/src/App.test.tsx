@@ -100,6 +100,17 @@ describe("portfolio dashboard", () => {
     expect(within(work).queryByText("Fleet Telemetry & vLLM Ops")).not.toBeInTheDocument();
   });
 
+  it("updates filter-chip counts against the other active facet", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
+
+    const edgeFilter = screen.getByRole("button", { name: "Edge sensing" });
+    expect(edgeFilter.querySelector(".filter-chip__count")).toHaveTextContent("1");
+    fireEvent.click(screen.getByRole("button", { name: "Tests & evaluation" }));
+    expect(edgeFilter.querySelector(".filter-chip__count")).toHaveTextContent("0");
+    expect(screen.getByText("0 of 8 case studies shown")).toBeInTheDocument();
+  });
+
   it("recovers from an empty combination of project filters", () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
@@ -167,6 +178,23 @@ describe("portfolio dashboard", () => {
     const copiedUrl = new URL(writeText.mock.calls[0][0]);
     expect(copiedUrl.searchParams.get("case")).toBe("fleet-telemetry");
     expect(copiedUrl.hash).toBe("#work");
+  });
+
+  it("browses previous and next case studies without closing the dialog", () => {
+    const projects = (dataset as PortfolioData).projects;
+    const first = projects[0];
+    const second = projects[1];
+    render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: `Open technical case study for ${first.name}` }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("heading", { name: first.name })).toBeInTheDocument();
+    expect(screen.getByText(`1 of ${projects.length}`)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: `Next case study: ${second.name}` }));
+    expect(within(dialog).getByRole("heading", { name: second.name })).toBeInTheDocument();
+    expect(screen.getByText(`2 of ${projects.length}`)).toBeInTheDocument();
+    expect(new URLSearchParams(window.location.search).get("case")).toBe(second.id);
   });
 
   it("compares selected case studies using documented evidence and limits", () => {

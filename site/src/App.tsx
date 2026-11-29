@@ -164,6 +164,12 @@ const evidenceTags: Record<EvidenceFilter, string[]> = {
   systems: ["Observability", "Edge runtime", "Deterministic scoring"],
 };
 
+const matchesEvidence = (project: PortfolioProject, filter: EvidenceFilter) => {
+  if (filter === "all") return true;
+  const signals = caseStudies[project.id]?.signals ?? [];
+  return signals.some((signal) => evidenceTags[filter].includes(signal));
+};
+
 const iconForStage: Record<string, LucideIcon> = {
   context: Database,
   proposal: Bot,
@@ -431,17 +437,35 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
 
   const visibleProjects = useMemo(
     () => {
-      const allowedSignals = evidenceTags[selectedEvidence];
       return dataset.projects.filter((project) => {
         const matchesCategory =
           selectedCategory === "All work" || project.category === selectedCategory;
-        const signals = caseStudies[project.id]?.signals ?? [];
-        const matchesEvidence =
-          selectedEvidence === "all" || signals.some((signal) => allowedSignals.includes(signal));
-        return matchesCategory && matchesEvidence;
+        return matchesCategory && matchesEvidence(project, selectedEvidence);
       });
     },
     [dataset.projects, selectedCategory, selectedEvidence],
+  );
+
+  const categoryCounts = useMemo(
+    () => new Map(categories.map((category) => [
+      category,
+      dataset.projects.filter((project) =>
+        (category === "All work" || project.category === category) &&
+        matchesEvidence(project, selectedEvidence),
+      ).length,
+    ])),
+    [categories, dataset.projects, selectedEvidence],
+  );
+
+  const evidenceCounts = useMemo(
+    () => new Map(evidenceFilters.map((filter) => [
+      filter.id,
+      dataset.projects.filter((project) =>
+        (selectedCategory === "All work" || project.category === selectedCategory) &&
+        matchesEvidence(project, filter.id),
+      ).length,
+    ])),
+    [dataset.projects, selectedCategory],
   );
 
   const compareProjects = useMemo(
@@ -516,6 +540,15 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     systemStages.find((stage) => stage.id === activeStageId) ?? systemStages[2];
   const selectedProject = dialog?.kind === "project" ? dialog.project : null;
   const selectedCase = selectedProject ? caseStudies[selectedProject.id] : undefined;
+  const selectedProjectIndex = selectedProject
+    ? dataset.projects.findIndex((project) => project.id === selectedProject.id)
+    : -1;
+  const previousProject = selectedProjectIndex > 0
+    ? dataset.projects[selectedProjectIndex - 1]
+    : null;
+  const nextProject = selectedProjectIndex >= 0 && selectedProjectIndex < dataset.projects.length - 1
+    ? dataset.projects[selectedProjectIndex + 1]
+    : null;
 
   useEffect(() => {
     const node = dialogRef.current;
@@ -614,12 +647,19 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     setActiveCommand(0);
   }, [paletteQuery]);
 
-  const openProject = (project: PortfolioProject) => {
+  const openProject = (project: PortfolioProject, replaceHistory = false) => {
     const url = new URL(window.location.href);
     url.searchParams.set("case", project.id);
     url.hash = "work";
-    window.history.pushState({ amdeepCaseDialog: project.id }, "", url);
-    caseHistoryPushed.current = true;
+    if (replaceHistory) {
+      const state = caseHistoryPushed.current
+        ? { amdeepCaseDialog: project.id }
+        : window.history.state;
+      window.history.replaceState(state, "", url);
+    } else {
+      window.history.pushState({ amdeepCaseDialog: project.id }, "", url);
+      caseHistoryPushed.current = true;
+    }
     setDialog({ kind: "project", project });
   };
 
@@ -893,6 +933,9 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                     onClick={() => setSelectedCategory(category)}
                   >
                     {category}
+                    <span className="filter-chip__count" aria-hidden="true">
+                      {categoryCounts.get(category) ?? 0}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -909,6 +952,9 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                     onClick={() => setSelectedEvidence(filter.id)}
                   >
                     {filter.label}
+                    <span className="filter-chip__count" aria-hidden="true">
+                      {evidenceCounts.get(filter.id) ?? 0}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -919,6 +965,19 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               {visibleProjects.length} of {dataset.projects.length} case studies shown
             </p>
             <div className="work-filter-share">
+              {(selectedCategory !== "All work" || selectedEvidence !== "all") && (
+                <button
+                  className="filter-link-button"
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All work");
+                    setSelectedEvidence("all");
+                    setFilterLinkFeedback("");
+                  }}
+                >
+                  Reset filters
+                </button>
+              )}
               <button className="filter-link-button" type="button" onClick={() => void copyFilteredViewLink()}>
                 <Copy aria-hidden="true" size={14} />
                 Copy filtered view link
@@ -1423,6 +1482,27 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   <X aria-hidden="true" size={18} />
                 </button>
               </div>
+              <nav className="case-study-navigation" aria-label="Browse case studies">
+                <button
+                  className="case-study-navigation__button"
+                  type="button"
+                  disabled={!previousProject}
+                  aria-label={previousProject ? `Previous case study: ${previousProject.name}` : "No previous case study"}
+                  onClick={() => previousProject && openProject(previousProject, true)}
+                >
+                  Previous
+                </button>
+                <p>{selectedProjectIndex + 1} of {dataset.projects.length}</p>
+                <button
+                  className="case-study-navigation__button"
+                  type="button"
+                  disabled={!nextProject}
+                  aria-label={nextProject ? `Next case study: ${nextProject.name}` : "No next case study"}
+                  onClick={() => nextProject && openProject(nextProject, true)}
+                >
+                  Next
+                </button>
+              </nav>
               <div className="case-study-summary">
                 <ProjectArtwork project={selectedProject} />
                 <div>

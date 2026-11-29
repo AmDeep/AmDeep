@@ -801,6 +801,25 @@ code {
   background: var(--teal);
 }
 
+.filter-chip__count {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  padding: 0 4px;
+  place-items: center;
+  border-radius: 999px;
+  color: inherit;
+  background: rgba(151, 179, 204, 0.13);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1;
+}
+
+.filter-chip.is-active .filter-chip__count {
+  background: rgba(7, 23, 20, 0.12);
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2121,6 +2140,48 @@ code {
   min-width: 18px;
   min-height: 18px;
   margin-right: 3px;
+}
+
+.case-study-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 13px;
+  padding: 7px 9px;
+  border: 1px solid rgba(151, 179, 204, 0.11);
+  border-radius: 10px;
+  background: rgba(4, 11, 18, 0.24);
+}
+
+.case-study-navigation p {
+  margin: 0;
+  color: #8fa3b5;
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.case-study-navigation__button {
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: #c0cdd7;
+  background: rgba(19, 31, 44, 0.65);
+  cursor: pointer;
+  font-size: 9px;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.case-study-navigation__button:hover:not(:disabled),
+.case-study-navigation__button:focus-visible {
+  border-color: rgba(94, 217, 197, 0.45);
+  color: var(--teal);
+}
+
+.case-study-navigation__button:disabled {
+  color: #607285;
+  cursor: not-allowed;
 }
 
 .case-study-summary {

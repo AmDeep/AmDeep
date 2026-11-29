@@ -14,13 +14,15 @@ The deployed baseline was fetched from [the portfolio site](https://amdeep.githu
 - Project filters serialize to `area` and `proof` URL parameters; a copied filtered-view link restores both selections.
 - Project case-study links use a `case` parameter and open the matching detail view directly.
 - Browser Back closes a case study opened from the page; Forward can restore it.
+- Filter chips show result counts in context, keep the other facet applied, and offer an always-visible reset when a filter is active.
 - The selected-work section announces the current result count and offers a one-click filtered-view link.
+- Case studies have previous/next controls and a position indicator, so readers can browse without closing the dialog.
 - Readers can select up to three case studies for an animated side-by-side comparison of documented scope, evidence, signals, and limits. It is not a ranking.
-- Tests cover filter restoration, case-study deep links, and browser history behavior.
+- Tests cover filter restoration and counts, case-study deep links, case navigation, browser history, and the comparison limit.
 
 These are focused additions to the existing eight case studies, evidence filters, keyboard palette, reduced-motion handling, project dialogs, snapshot labels, and generated GitHub profile visuals. No runtime dependency was added.
 
-The CSV now labels seven ideas as live from PR #5 and five matching bank entries as implemented in this follow-up, pending review. The comparison tray is an additional feature beyond the original matrix. The other 988 rows remain explicitly marked as candidates; many are repeated action patterns across targets, not separate features to ship.
+The CSV now labels seven ideas as live from PR #5 and five matching bank entries as implemented in this follow-up, pending review. The comparison tray and previous/next case navigation are additional features beyond the original matrix. The other 988 rows remain explicitly marked as candidates; many are repeated action patterns across targets, not separate features to ship.
 
 ## Disposition by area
 
