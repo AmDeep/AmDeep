@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import dataset from "./data/profile.json";
 import type { PortfolioData } from "./types";
@@ -52,6 +52,10 @@ vi.mock("./ActivityCharts", () => {
   };
 });
 
+afterEach(() => {
+  window.history.replaceState({}, "", "/");
+});
+
 describe("portfolio dashboard", () => {
   it("shows the generated snapshot and scopes its metrics", async () => {
     render(<App dataset={dataset as PortfolioData} />);
@@ -96,6 +100,17 @@ describe("portfolio dashboard", () => {
     expect(within(work).queryByText("Fleet Telemetry & vLLM Ops")).not.toBeInTheDocument();
   });
 
+  it("updates filter-chip counts against the other active facet", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
+
+    const edgeFilter = screen.getByRole("button", { name: "Edge sensing" });
+    expect(edgeFilter.querySelector(".filter-chip__count")).toHaveTextContent("1");
+    fireEvent.click(screen.getByRole("button", { name: "Tests & evaluation" }));
+    expect(edgeFilter.querySelector(".filter-chip__count")).toHaveTextContent("0");
+    expect(screen.getByText("0 of 8 case studies shown")).toBeInTheDocument();
+  });
+
   it("recovers from an empty combination of project filters", () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
@@ -105,6 +120,28 @@ describe("portfolio dashboard", () => {
     expect(within(work).getByText("No projects match this combination of filters.")).toBeInTheDocument();
     fireEvent.click(within(work).getByRole("button", { name: "Reset project filters" }));
     expect(within(work).getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
+  });
+
+  it("restores shareable filters and copies the current filtered view", () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    window.history.replaceState({}, "", "/?area=Edge%20sensing&proof=replay");
+
+    render(<App dataset={dataset as PortfolioData} />);
+
+    expect(screen.getByRole("button", { name: "Edge sensing" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Replay & fixtures" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 of 8 case studies shown")).toBeInTheDocument();
+    expect(screen.getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy filtered view link" }));
+    const copiedUrl = new URL(writeText.mock.calls[0][0]);
+    expect(copiedUrl.searchParams.get("area")).toBe("Edge sensing");
+    expect(copiedUrl.searchParams.get("proof")).toBe("replay");
+    expect(copiedUrl.hash).toBe("#work");
   });
 
   it("shows the new robotics and edge case-study evidence and boundaries", async () => {
@@ -123,6 +160,70 @@ describe("portfolio dashboard", () => {
       "href",
       "https://github.com/AmDeep/edge-imu-anomaly/blob/main/src/imu_edge/runtime_backends.py",
     );
+  });
+
+  it("opens a case study from its shared URL and copies a direct deep link", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    window.history.replaceState({}, "", "/?case=fleet-telemetry");
+
+    render(<App dataset={dataset as PortfolioData} />);
+
+    expect(await screen.findByText(/not a live fleet/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Copy link to Fleet Telemetry & vLLM Ops case study" }));
+
+    const copiedUrl = new URL(writeText.mock.calls[0][0]);
+    expect(copiedUrl.searchParams.get("case")).toBe("fleet-telemetry");
+    expect(copiedUrl.hash).toBe("#work");
+  });
+
+  it("browses previous and next case studies without closing the dialog", () => {
+    const projects = (dataset as PortfolioData).projects;
+    const first = projects[0];
+    const second = projects[1];
+    render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: `Open technical case study for ${first.name}` }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("heading", { name: first.name })).toBeInTheDocument();
+    expect(screen.getByText(`1 of ${projects.length}`)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: `Next case study: ${second.name}` }));
+    expect(within(dialog).getByRole("heading", { name: second.name })).toBeInTheDocument();
+    expect(screen.getByText(`2 of ${projects.length}`)).toBeInTheDocument();
+    expect(new URLSearchParams(window.location.search).get("case")).toBe(second.id);
+  });
+
+  it("compares selected case studies using documented evidence and limits", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Add Fleet Telemetry & vLLM Ops to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add Edge IMU Anomaly Detector to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add Agent Systems Labs to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add RAG Systems Labs to comparison" }));
+
+    const tray = screen.getByRole("region", { name: "Selected projects for comparison" });
+    expect(within(tray).getByText("3 of 3 selected")).toBeInTheDocument();
+    expect(within(tray).getByText(/compare up to three projects/i)).toBeInTheDocument();
+    fireEvent.click(within(tray).getByRole("button", { name: "Compare selected" }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Compare selected case studies" })).toBeInTheDocument();
+    expect(screen.getByText(/not a live fleet/i)).toBeInTheDocument();
+    expect(screen.getByText(/not a physical-device result/i)).toBeInTheDocument();
+    expect(screen.getByText(/not a ranking or a performance claim/i)).toBeInTheDocument();
+  });
+
+  it("closes an opened case study when browser back leaves the detail URL", async () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    window.history.back();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("uses the hero system stages to filter related work", () => {
