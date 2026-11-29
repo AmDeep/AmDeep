@@ -170,6 +170,23 @@ const matchesEvidence = (project: PortfolioProject, filter: EvidenceFilter) => {
   return signals.some((signal) => evidenceTags[filter].includes(signal));
 };
 
+const filterForSignal: Record<string, EvidenceFilter> = {
+  "Automated tests": "verification",
+  Evaluation: "verification",
+  Benchmarks: "verification",
+  Replay: "replay",
+  "Safety gate": "boundaries",
+  "Grounded copilot": "boundaries",
+  Observability: "systems",
+  "Edge runtime": "systems",
+  "Deterministic scoring": "systems",
+};
+
+const parseComparisonIds = (value: string | null, projects: PortfolioProject[]) => {
+  const validIds = new Set(projects.map((project) => project.id));
+  return [...new Set((value ?? "").split(",").map((id) => id.trim()).filter((id) => validIds.has(id)))].slice(0, 3);
+};
+
 const iconForStage: Record<string, LucideIcon> = {
   context: Database,
   proposal: Bot,
@@ -294,12 +311,14 @@ function ProjectCard({
   index,
   isCompared,
   onOpen,
+  onSelectSignal,
   onToggleCompare,
 }: {
   project: PortfolioProject;
   index: number;
   isCompared: boolean;
   onOpen: (project: PortfolioProject) => void;
+  onSelectSignal: (signal: string) => void;
   onToggleCompare: (project: PortfolioProject) => void;
 }) {
   const Icon = iconForCategory[project.category] ?? Code2;
@@ -337,7 +356,20 @@ function ProjectCard({
         <p className="project-card__summary">{project.summary}</p>
         {detail?.signals.length ? (
           <ul className="project-card__signals" aria-label={`Evidence signals for ${project.name}`}>
-            {detail.signals.map((signal) => <li key={signal}>{signal}</li>)}
+            {detail.signals.map((signal) => (
+              <li key={signal}>
+                {filterForSignal[signal] ? (
+                  <button
+                    type="button"
+                    className="project-card__signal"
+                    aria-label={`Filter by ${signal} evidence`}
+                    onClick={() => onSelectSignal(signal)}
+                  >
+                    {signal}
+                  </button>
+                ) : signal}
+              </li>
+            ))}
           </ul>
         ) : null}
         <div className="project-card__proof">
@@ -426,6 +458,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   const [locationReady, setLocationReady] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const caseHistoryPushed = useRef(false);
+  const comparisonHistoryPushed = useRef(false);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const snapshot = dataset.snapshot;
@@ -572,6 +605,8 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     const proof = url.searchParams.get("proof");
     const projectId = url.searchParams.get("case");
     const project = dataset.projects.find((item) => item.id === projectId);
+    const initialCompareIds = parseComparisonIds(url.searchParams.get("compare"), dataset.projects);
+    const compareView = url.searchParams.get("view") === "compare" && initialCompareIds.length >= 2;
 
     if (area && categories.includes(area)) setSelectedCategory(area);
     else url.searchParams.delete("area");
@@ -582,9 +617,23 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
       url.searchParams.delete("proof");
     }
 
-    if (project) setDialog({ kind: "project", project });
-    else url.searchParams.delete("case");
+    if (project) {
+      setDialog({ kind: "project", project });
+      url.searchParams.delete("view");
+    } else if (compareView) {
+      setDialog({ kind: "compare" });
+    } else {
+      setDialog(null);
+      url.searchParams.delete("view");
+    }
+    setCompareIds(initialCompareIds);
+    if (initialCompareIds.length >= 2) {
+      url.searchParams.set("compare", initialCompareIds.join(","));
+    } else {
+      url.searchParams.delete("compare");
+    }
     caseHistoryPushed.current = false;
+    comparisonHistoryPushed.current = false;
 
     if (url.toString() !== window.location.href) {
       window.history.replaceState(window.history.state, "", url);
@@ -602,29 +651,50 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     if (selectedEvidence === "all") url.searchParams.delete("proof");
     else url.searchParams.set("proof", selectedEvidence);
 
-    if (dialog?.kind === "project") url.searchParams.set("case", dialog.project.id);
-    else if (!caseHistoryPushed.current) url.searchParams.delete("case");
+    if (compareProjects.length >= 2) url.searchParams.set("compare", compareProjects.map((project) => project.id).join(","));
+    else url.searchParams.delete("compare");
 
+    if (dialog?.kind === "project") {
+      url.searchParams.set("case", dialog.project.id);
+      url.searchParams.delete("view");
+    } else if (dialog?.kind === "compare") {
+      url.searchParams.delete("case");
+      url.searchParams.set("view", "compare");
+    } else {
+      if (!caseHistoryPushed.current) url.searchParams.delete("case");
+      if (!comparisonHistoryPushed.current) url.searchParams.delete("view");
+    }
     if (url.toString() !== window.location.href) {
       window.history.replaceState(window.history.state, "", url);
     }
-  }, [dialog, locationReady, selectedCategory, selectedEvidence]);
+  }, [compareProjects, dialog, locationReady, selectedCategory, selectedEvidence]);
 
   useEffect(() => {
     if (dialog?.kind === "compare" && compareProjects.length < 2) {
       setDialog(null);
+      if (comparisonHistoryPushed.current) window.history.back();
     }
   }, [compareProjects.length, dialog]);
 
   useEffect(() => {
     const syncDialogFromHistory = () => {
-      const projectId = new URLSearchParams(window.location.search).get("case");
+      const url = new URL(window.location.href);
+      const projectId = url.searchParams.get("case");
       const project = dataset.projects.find((item) => item.id === projectId);
+      const restoredCompareIds = parseComparisonIds(url.searchParams.get("compare"), dataset.projects);
+      const compareView = url.searchParams.get("view") === "compare" && restoredCompareIds.length >= 2;
       caseHistoryPushed.current = Boolean(
         project && window.history.state?.amdeepCaseDialog === project.id,
       );
+      comparisonHistoryPushed.current = Boolean(
+        compareView && window.history.state?.amdeepCompareDialog === true,
+      );
+      setCompareIds(restoredCompareIds);
       if (project) setDialog({ kind: "project", project });
-      else setDialog((current) => current?.kind === "project" ? null : current);
+      else if (compareView) setDialog({ kind: "compare" });
+      else setDialog((current) =>
+        current?.kind === "project" || current?.kind === "compare" ? null : current,
+      );
     };
     window.addEventListener("popstate", syncDialogFromHistory);
     return () => window.removeEventListener("popstate", syncDialogFromHistory);
@@ -650,6 +720,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   const openProject = (project: PortfolioProject, replaceHistory = false) => {
     const url = new URL(window.location.href);
     url.searchParams.set("case", project.id);
+    url.searchParams.delete("view");
     url.hash = "work";
     if (replaceHistory) {
       const state = caseHistoryPushed.current
@@ -659,13 +730,28 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     } else {
       window.history.pushState({ amdeepCaseDialog: project.id }, "", url);
       caseHistoryPushed.current = true;
+      comparisonHistoryPushed.current = false;
     }
     setDialog({ kind: "project", project });
   };
 
+  const openComparison = () => {
+    if (compareProjects.length < 2) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("compare", compareProjects.map((project) => project.id).join(","));
+    url.searchParams.set("view", "compare");
+    url.searchParams.delete("case");
+    url.hash = "work";
+    window.history.pushState({ amdeepCompareDialog: true }, "", url);
+    caseHistoryPushed.current = false;
+    comparisonHistoryPushed.current = true;
+    setDialog({ kind: "compare" });
+  };
+
   const closeDialog = () => {
     const shouldReturnToPreviousLocation =
-      dialog?.kind === "project" && caseHistoryPushed.current;
+      (dialog?.kind === "project" && caseHistoryPushed.current) ||
+      (dialog?.kind === "compare" && comparisonHistoryPushed.current);
     setDialog(null);
     if (shouldReturnToPreviousLocation) window.history.back();
   };
@@ -722,6 +808,26 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     } catch {
       setFilterLinkFeedback("Clipboard access is unavailable in this browser.");
     }
+  };
+
+  const copyComparisonLink = async () => {
+    if (compareProjects.length < 2) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("compare", compareProjects.map((project) => project.id).join(","));
+    url.searchParams.set("view", "compare");
+    url.searchParams.delete("case");
+    url.hash = "work";
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCompareFeedback("Comparison link copied.");
+    } catch {
+      setCompareFeedback("Clipboard access is unavailable in this browser.");
+    }
+  };
+
+  const selectSignalFilter = (signal: string) => {
+    const filter = filterForSignal[signal];
+    if (filter) setSelectedEvidence(filter);
   };
 
   const toggleProjectComparison = (project: PortfolioProject) => {
@@ -1021,10 +1127,19 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                     className="compare-tray__primary"
                     type="button"
                     disabled={compareProjects.length < 2}
-                    onClick={() => setDialog({ kind: "compare" })}
+                    onClick={openComparison}
                   >
                     Compare selected
                   </button>
+                  {compareProjects.length >= 2 && (
+                    <button
+                      className="compare-tray__clear"
+                      type="button"
+                      onClick={() => void copyComparisonLink()}
+                    >
+                      Copy comparison link
+                    </button>
+                  )}
                   <button
                     className="compare-tray__clear"
                     type="button"
@@ -1051,6 +1166,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   index={index}
                   isCompared={compareIds.includes(project.id)}
                   onOpen={openProject}
+                  onSelectSignal={selectSignalFilter}
                   onToggleCompare={toggleProjectComparison}
                 />
               ))}
@@ -1437,6 +1553,20 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                         <div><dt>Evidence</dt><dd>{project.evidence}</dd></div>
                         {detail && <div><dt>Signals</dt><dd>{detail.signals.join(" · ")}</dd></div>}
                         {detail && <div><dt>Limits</dt><dd>{detail.boundary}</dd></div>}
+                        {detail?.links.length ? (
+                          <div>
+                            <dt>Inspect sources</dt>
+                            <dd>
+                              <ul className="comparison-sources">
+                                {detail.links.map((link) => (
+                                  <li key={link.href}>
+                                    <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </dd>
+                          </div>
+                        ) : null}
                       </dl>
                       <div className="comparison-card__actions">
                         <a href={project.url} target="_blank" rel="noreferrer">

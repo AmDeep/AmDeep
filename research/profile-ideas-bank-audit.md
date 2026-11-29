@@ -4,25 +4,30 @@
 
 The CSV has 1,000 rows arranged as **20 areas × 5 targets × 10 reusable actions**. The rows are distinct text combinations, not 1,000 independent product requirements. Its source-basis field is repeated by area rather than tied to individual rows, and the bank has no per-row priority, acceptance test, or evidence that each change would improve hiring outcomes. Treat it as a candidate matrix—not a checklist to implement wholesale.
 
-The deployed baseline was fetched from [the portfolio site](https://amdeep.github.io/AmDeep/) after [PR #5](https://github.com/AmDeep/AmDeep/pull/5) merged. Its main-branch validation and refresh/deploy workflows both succeeded:
+The deployed baseline was fetched from [the portfolio site](https://amdeep.github.io/AmDeep/) after [PR #6](https://github.com/AmDeep/AmDeep/pull/6) merged. Its main-branch validation and refresh/deploy workflows both succeeded:
 
-- [Profile validation](https://github.com/AmDeep/AmDeep/actions/runs/46217350596)
-- [Profile refresh and Pages deployment](https://github.com/AmDeep/AmDeep/actions/runs/46217350573)
+- [Profile validation](https://github.com/AmDeep/AmDeep/actions/runs/46220589313)
+- [Profile refresh and Pages deployment](https://github.com/AmDeep/AmDeep/actions/runs/46220589317)
 
-## Applied in this update
+The 8 public project READMEs were rechecked against the portfolio claims, and all 26 linked GitHub file/directory destinations returned successfully.
 
-- Project filters serialize to `area` and `proof` URL parameters; a copied filtered-view link restores both selections.
-- Project case-study links use a `case` parameter and open the matching detail view directly.
-- Browser Back closes a case study opened from the page; Forward can restore it.
-- Filter chips show result counts in context, keep the other facet applied, and offer an always-visible reset when a filter is active.
-- The selected-work section announces the current result count and offers a one-click filtered-view link.
-- Case studies have previous/next controls and a position indicator, so readers can browse without closing the dialog.
-- Readers can select up to three case studies for an animated side-by-side comparison of documented scope, evidence, signals, and limits. It is not a ranking.
-- Tests cover filter restoration and counts, case-study deep links, case navigation, browser history, and the comparison limit.
+## Already live from PR #6
 
-These are focused additions to the existing eight case studies, evidence filters, keyboard palette, reduced-motion handling, project dialogs, snapshot labels, and generated GitHub profile visuals. No runtime dependency was added.
+- Project filters serialize to `area` and `proof` URL parameters, with contextual counts, reset, and copyable views.
+- Case studies open from direct URLs, support previous/next browsing and browser Back/Forward.
+- Up to three case studies can be compared by documented scope, evidence, signals, and limits; this is not a ranking.
 
-The CSV now labels seven ideas as live from PR #5 and five matching bank entries as implemented in this follow-up, pending review. The comparison tray and previous/next case navigation are additional features beyond the original matrix. The other 988 rows remain explicitly marked as candidates; many are repeated action patterns across targets, not separate features to ship.
+The CSV now labels 12 ideas as live (7 from PR #5 and 5 from PR #6). The other 988 rows remain explicit candidates; many are repeated action patterns across targets, not separate features to ship.
+
+## Added in this follow-up; not deployed yet
+
+- Evidence chips on each project card now filter to related work, reusing the existing test, replay, safety, and operations facets.
+- Comparison selections serialize to a shareable `compare` URL; a `view=compare` link restores the comparison dialog.
+- The comparison view links directly to each project's repository evidence, not just its top-level repository.
+- The UI uses the existing Motion package and native URL/history APIs; no new dependency is needed for these interactions.
+- Tests cover shared comparison URLs, source links, and evidence-chip filtering.
+
+This extends the existing eight evidence-backed case studies. The follow-up still needs its own review, merge, and successful Pages run before it is public.
 
 ## Disposition by area
 
