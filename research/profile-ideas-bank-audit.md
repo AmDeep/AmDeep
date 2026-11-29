@@ -15,11 +15,12 @@ The deployed baseline was fetched from [the portfolio site](https://amdeep.githu
 - Project case-study links use a `case` parameter and open the matching detail view directly.
 - Browser Back closes a case study opened from the page; Forward can restore it.
 - The selected-work section announces the current result count and offers a one-click filtered-view link.
+- Readers can select up to three case studies for an animated side-by-side comparison of documented scope, evidence, signals, and limits. It is not a ranking.
 - Tests cover filter restoration, case-study deep links, and browser history behavior.
 
 These are focused additions to the existing eight case studies, evidence filters, keyboard palette, reduced-motion handling, project dialogs, snapshot labels, and generated GitHub profile visuals. No runtime dependency was added.
 
-The CSV now labels seven ideas as live from PR #5 and five matching ideas as implemented in this follow-up, pending review. The other 988 rows remain explicitly marked as candidates; many are repeated action patterns across targets, not separate features to ship.
+The CSV now labels seven ideas as live from PR #5 and five matching bank entries as implemented in this follow-up, pending review. The comparison tray is an additional feature beyond the original matrix. The other 988 rows remain explicitly marked as candidates; many are repeated action patterns across targets, not separate features to ship.
 
 ## Disposition by area
 

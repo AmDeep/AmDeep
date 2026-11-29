@@ -46,6 +46,7 @@ type RangeDays = (typeof ranges)[number];
 type DialogState =
   | { kind: "palette" }
   | { kind: "project"; project: PortfolioProject }
+  | { kind: "compare" }
   | null;
 
 type PaletteCommand =
@@ -285,11 +286,15 @@ function ProjectArtwork({ project }: { project: PortfolioProject }) {
 function ProjectCard({
   project,
   index,
+  isCompared,
   onOpen,
+  onToggleCompare,
 }: {
   project: PortfolioProject;
   index: number;
+  isCompared: boolean;
   onOpen: (project: PortfolioProject) => void;
+  onToggleCompare: (project: PortfolioProject) => void;
 }) {
   const Icon = iconForCategory[project.category] ?? Code2;
   const detail = caseStudies[project.id];
@@ -340,6 +345,15 @@ function ProjectCard({
           aria-label={`Open technical case study for ${project.name}`}
         >
           Technical case study <ArrowRight aria-hidden="true" size={15} />
+        </button>
+        <button
+          className={`project-card__compare${isCompared ? " is-selected" : ""}`}
+          type="button"
+          aria-pressed={isCompared}
+          aria-label={`${isCompared ? "Remove" : "Add"} ${project.name} ${isCompared ? "from" : "to"} comparison`}
+          onClick={() => onToggleCompare(project)}
+        >
+          {isCompared ? "Selected for comparison" : "Add to comparison"}
         </button>
         <div className="project-card__footer">
           {project.language && <span>{project.language}</span>}
@@ -394,6 +408,8 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   const [sortBy, setSortBy] = useState("recent");
   const [visibleCount, setVisibleCount] = useState(12);
   const [dialog, setDialog] = useState<DialogState>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareFeedback, setCompareFeedback] = useState("");
   const [paletteQuery, setPaletteQuery] = useState("");
   const [activeCommand, setActiveCommand] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -426,6 +442,13 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
       });
     },
     [dataset.projects, selectedCategory, selectedEvidence],
+  );
+
+  const compareProjects = useMemo(
+    () => compareIds
+      .map((id) => dataset.projects.find((project) => project.id === id))
+      .filter((project): project is PortfolioProject => Boolean(project)),
+    [compareIds, dataset.projects],
   );
 
   const languages = useMemo(
@@ -555,6 +578,12 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   }, [dialog, locationReady, selectedCategory, selectedEvidence]);
 
   useEffect(() => {
+    if (dialog?.kind === "compare" && compareProjects.length < 2) {
+      setDialog(null);
+    }
+  }, [compareProjects.length, dialog]);
+
+  useEffect(() => {
     const syncDialogFromHistory = () => {
       const projectId = new URLSearchParams(window.location.search).get("case");
       const project = dataset.projects.find((item) => item.id === projectId);
@@ -653,6 +682,20 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     } catch {
       setFilterLinkFeedback("Clipboard access is unavailable in this browser.");
     }
+  };
+
+  const toggleProjectComparison = (project: PortfolioProject) => {
+    if (compareIds.includes(project.id)) {
+      setCompareIds(compareIds.filter((id) => id !== project.id));
+      setCompareFeedback(`${project.name} removed from comparison.`);
+      return;
+    }
+    if (compareIds.length >= 3) {
+      setCompareFeedback("Compare up to three projects. Remove one before adding another.");
+      return;
+    }
+    setCompareIds([...compareIds, project.id]);
+    setCompareFeedback(`${project.name} added to comparison.`);
   };
 
   return (
@@ -885,6 +928,61 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               </p>
             </div>
           </div>
+          <AnimatePresence initial={false}>
+            {compareProjects.length > 0 && (
+              <motion.aside
+                className="compare-tray"
+                role="region"
+                aria-label="Selected projects for comparison"
+                initial={reduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? undefined : { opacity: 0, y: 8 }}
+                transition={{ duration: 0.18 }}
+              >
+                <div className="compare-tray__intro">
+                  <strong>Compare case studies</strong>
+                  <span>{compareProjects.length} of 3 selected</span>
+                </div>
+                <div className="compare-tray__items">
+                  {compareProjects.map((project) => (
+                    <span className="compare-tray__item" key={project.id}>
+                      {project.name}
+                      <button
+                        type="button"
+                        aria-label={`Remove ${project.name} from comparison`}
+                        onClick={() => toggleProjectComparison(project)}
+                      >
+                        <X aria-hidden="true" size={13} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+                <div className="compare-tray__actions">
+                  <button
+                    className="compare-tray__primary"
+                    type="button"
+                    disabled={compareProjects.length < 2}
+                    onClick={() => setDialog({ kind: "compare" })}
+                  >
+                    Compare selected
+                  </button>
+                  <button
+                    className="compare-tray__clear"
+                    type="button"
+                    onClick={() => {
+                      setCompareIds([]);
+                      setCompareFeedback("Comparison cleared.");
+                    }}
+                  >
+                    Clear
+                  </button>
+                </div>
+                <p className="compare-tray__feedback" role="status" aria-live="polite">
+                  {compareFeedback}
+                </p>
+              </motion.aside>
+            )}
+          </AnimatePresence>
           <motion.div className="project-grid" layout>
             <AnimatePresence initial={false} mode="popLayout">
               {visibleProjects.map((project, index) => (
@@ -892,7 +990,9 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   key={project.id}
                   project={project}
                   index={index}
+                  isCompared={compareIds.includes(project.id)}
                   onOpen={openProject}
+                  onToggleCompare={toggleProjectComparison}
                 />
               ))}
             </AnimatePresence>
@@ -1126,7 +1226,13 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
       <dialog
         ref={dialogRef}
         className="site-dialog"
-        aria-labelledby={dialog?.kind === "palette" ? "palette-title" : "case-study-title"}
+        aria-labelledby={
+          dialog?.kind === "palette"
+            ? "palette-title"
+            : dialog?.kind === "compare"
+              ? "compare-title"
+              : "case-study-title"
+        }
         onClose={closeDialog}
         onCancel={(event) => {
           event.preventDefault();
@@ -1234,6 +1340,64 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                 <span><kbd>↵</kbd> open</span>
                 <span><kbd>Esc</kbd> close</span>
               </div>
+            </motion.div>
+          )}
+          {dialog?.kind === "compare" && compareProjects.length >= 2 && (
+            <motion.div
+              key="project-comparison"
+              className="dialog-panel comparison-panel"
+              initial={reduced ? false : { opacity: 0, y: 10, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.18 }}
+            >
+              <div className="dialog-heading">
+                <div>
+                  <p className="eyebrow">SIDE-BY-SIDE REVIEW · {compareProjects.length} PROJECTS</p>
+                  <h2 id="compare-title" data-dialog-title tabIndex={-1}>Compare selected case studies</h2>
+                </div>
+                <button
+                  className="dialog-close"
+                  type="button"
+                  aria-label="Close project comparison"
+                  onClick={closeDialog}
+                >
+                  <X aria-hidden="true" size={18} />
+                </button>
+              </div>
+              <div className="comparison-grid">
+                {compareProjects.map((project) => {
+                  const detail = caseStudies[project.id];
+                  return (
+                    <article className="comparison-card" key={project.id}>
+                      <p className="eyebrow">{project.category}</p>
+                      <h3>{project.name}</h3>
+                      <dl>
+                        <div><dt>Scope</dt><dd>{project.scope}</dd></div>
+                        <div><dt>What it does</dt><dd>{project.summary}</dd></div>
+                        <div><dt>Evidence</dt><dd>{project.evidence}</dd></div>
+                        {detail && <div><dt>Signals</dt><dd>{detail.signals.join(" · ")}</dd></div>}
+                        {detail && <div><dt>Limits</dt><dd>{detail.boundary}</dd></div>}
+                      </dl>
+                      <div className="comparison-card__actions">
+                        <a href={project.url} target="_blank" rel="noreferrer">
+                          Open repository <ArrowUpRight aria-hidden="true" size={14} />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => toggleProjectComparison(project)}
+                          aria-label={`Remove ${project.name} from comparison`}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+              <p className="comparison-note">
+                This compares the documented scope and evidence; it is not a ranking or a performance claim.
+              </p>
             </motion.div>
           )}
           {selectedProject && selectedCase && (

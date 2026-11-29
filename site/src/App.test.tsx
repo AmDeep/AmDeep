@@ -169,6 +169,26 @@ describe("portfolio dashboard", () => {
     expect(copiedUrl.hash).toBe("#work");
   });
 
+  it("compares selected case studies using documented evidence and limits", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Add Fleet Telemetry & vLLM Ops to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add Edge IMU Anomaly Detector to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add Agent Systems Labs to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add RAG Systems Labs to comparison" }));
+
+    const tray = screen.getByRole("region", { name: "Selected projects for comparison" });
+    expect(within(tray).getByText("3 of 3 selected")).toBeInTheDocument();
+    expect(within(tray).getByText(/compare up to three projects/i)).toBeInTheDocument();
+    fireEvent.click(within(tray).getByRole("button", { name: "Compare selected" }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Compare selected case studies" })).toBeInTheDocument();
+    expect(screen.getByText(/not a live fleet/i)).toBeInTheDocument();
+    expect(screen.getByText(/not a physical-device result/i)).toBeInTheDocument();
+    expect(screen.getByText(/not a ranking or a performance claim/i)).toBeInTheDocument();
+  });
+
   it("closes an opened case study when browser back leaves the detail URL", async () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
