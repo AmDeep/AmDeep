@@ -85,6 +85,46 @@ describe("portfolio dashboard", () => {
     expect(within(work).queryByText("RAG Systems Labs")).not.toBeInTheDocument();
   });
 
+  it("filters projects by the evidence a reviewer wants to inspect", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Tests & evaluation" }));
+
+    const work = screen.getByRole("region", { name: /systems with inspectable decisions/i });
+    expect(within(work).getByText("Agent Systems Labs")).toBeInTheDocument();
+    expect(within(work).getByText("RAG Systems Labs")).toBeInTheDocument();
+    expect(within(work).getByText("Inference Systems Portfolio")).toBeInTheDocument();
+    expect(within(work).queryByText("Fleet Telemetry & vLLM Ops")).not.toBeInTheDocument();
+  });
+
+  it("recovers from an empty combination of project filters", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tests & evaluation" }));
+
+    const work = screen.getByRole("region", { name: /systems with inspectable decisions/i });
+    expect(within(work).getByText("No projects match this combination of filters.")).toBeInTheDocument();
+    fireEvent.click(within(work).getByRole("button", { name: "Reset project filters" }));
+    expect(within(work).getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
+  });
+
+  it("shows the new robotics and edge case-study evidence and boundaries", async () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
+    expect(await screen.findByText(/not a live fleet/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Prometheus exporter" })).toHaveAttribute(
+      "href",
+      "https://github.com/AmDeep/fleet-telemetry-vllm-ops/tree/main/src/fleet_ops",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Close Fleet Telemetry & vLLM Ops case study" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Edge IMU Anomaly Detector" }));
+    expect(await screen.findByText(/not a physical-device result/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Runtime capability check" })).toHaveAttribute(
+      "href",
+      "https://github.com/AmDeep/edge-imu-anomaly/blob/main/src/imu_edge/runtime_backends.py",
+    );
+  });
+
   it("uses the hero system stages to filter related work", () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Context" }));

@@ -699,6 +699,32 @@ code {
   margin: 23px 0 18px;
 }
 
+.work-filters {
+  display: grid;
+  gap: 4px;
+  margin: 20px 0 18px;
+}
+
+.work-filter {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.work-filter__label {
+  min-width: 92px;
+  margin: 9px 0 0;
+  color: #71869a;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.work-filter .filter-row {
+  margin: 0;
+}
+
 .filter-chip {
   padding: 8px 12px;
   border: 1px solid var(--border);
@@ -834,6 +860,26 @@ code {
   color: #a9b8c6;
   font-size: 11px;
   line-height: 1.75;
+}
+
+.project-card__signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -4px 0 15px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card__signals li {
+  padding: 5px 8px;
+  border: 1px solid rgba(94, 217, 197, 0.16);
+  border-radius: 999px;
+  color: #a9c8c4;
+  background: rgba(94, 217, 197, 0.055);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.2;
 }
 
 .project-card__proof {
@@ -1247,6 +1293,14 @@ code {
   .section-aside {
     max-width: 100%;
     text-align: left;
+  }
+
+  .work-filter {
+    display: block;
+  }
+
+  .work-filter__label {
+    margin: 10px 0 7px;
   }
 
   .freshness {
