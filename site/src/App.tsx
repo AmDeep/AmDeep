@@ -400,7 +400,10 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   const [activeStageId, setActiveStageId] = useState("validation");
   const [motionPaused, setMotionPaused] = useState(false);
   const [copyFeedback, setCopyFeedback] = useState("");
+  const [filterLinkFeedback, setFilterLinkFeedback] = useState("");
+  const [locationReady, setLocationReady] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const caseHistoryPushed = useRef(false);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const snapshot = dataset.snapshot;
@@ -508,6 +511,64 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   }, [dialog]);
 
   useEffect(() => {
+    const url = new URL(window.location.href);
+    const area = url.searchParams.get("area");
+    const proof = url.searchParams.get("proof");
+    const projectId = url.searchParams.get("case");
+    const project = dataset.projects.find((item) => item.id === projectId);
+
+    if (area && categories.includes(area)) setSelectedCategory(area);
+    else url.searchParams.delete("area");
+
+    if (proof && evidenceFilters.some((filter) => filter.id === proof)) {
+      setSelectedEvidence(proof as EvidenceFilter);
+    } else {
+      url.searchParams.delete("proof");
+    }
+
+    if (project) setDialog({ kind: "project", project });
+    else url.searchParams.delete("case");
+    caseHistoryPushed.current = false;
+
+    if (url.toString() !== window.location.href) {
+      window.history.replaceState(window.history.state, "", url);
+    }
+    setLocationReady(true);
+  }, [categories, dataset.projects]);
+
+  useEffect(() => {
+    if (!locationReady) return;
+    const url = new URL(window.location.href);
+
+    if (selectedCategory === "All work") url.searchParams.delete("area");
+    else url.searchParams.set("area", selectedCategory);
+
+    if (selectedEvidence === "all") url.searchParams.delete("proof");
+    else url.searchParams.set("proof", selectedEvidence);
+
+    if (dialog?.kind === "project") url.searchParams.set("case", dialog.project.id);
+    else if (!caseHistoryPushed.current) url.searchParams.delete("case");
+
+    if (url.toString() !== window.location.href) {
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [dialog, locationReady, selectedCategory, selectedEvidence]);
+
+  useEffect(() => {
+    const syncDialogFromHistory = () => {
+      const projectId = new URLSearchParams(window.location.search).get("case");
+      const project = dataset.projects.find((item) => item.id === projectId);
+      caseHistoryPushed.current = Boolean(
+        project && window.history.state?.amdeepCaseDialog === project.id,
+      );
+      if (project) setDialog({ kind: "project", project });
+      else setDialog((current) => current?.kind === "project" ? null : current);
+    };
+    window.addEventListener("popstate", syncDialogFromHistory);
+    return () => window.removeEventListener("popstate", syncDialogFromHistory);
+  }, [dataset.projects]);
+
+  useEffect(() => {
     const onGlobalKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === "k") {
         event.preventDefault();
@@ -524,12 +585,28 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     setActiveCommand(0);
   }, [paletteQuery]);
 
+  const openProject = (project: PortfolioProject) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("case", project.id);
+    url.hash = "work";
+    window.history.pushState({ amdeepCaseDialog: project.id }, "", url);
+    caseHistoryPushed.current = true;
+    setDialog({ kind: "project", project });
+  };
+
+  const closeDialog = () => {
+    const shouldReturnToPreviousLocation =
+      dialog?.kind === "project" && caseHistoryPushed.current;
+    setDialog(null);
+    if (shouldReturnToPreviousLocation) window.history.back();
+  };
+
   const chooseCommand = (command: PaletteCommand) => {
     if (command.kind === "project") {
-      setDialog({ kind: "project", project: command.project });
+      openProject(command.project);
       return;
     }
-    setDialog(null);
+    closeDialog();
     setMobileMenuOpen(false);
     document.getElementById(command.target)?.scrollIntoView({
       behavior: reduced ? "auto" : "smooth",
@@ -550,12 +627,31 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   };
 
   const copyProjectLink = async (project: PortfolioProject) => {
-    const link = `${window.location.origin}${window.location.pathname}#project-${project.id}`;
+    const url = new URL(window.location.href);
+    url.searchParams.set("case", project.id);
+    url.hash = "work";
     try {
-      await navigator.clipboard.writeText(link);
+      await navigator.clipboard.writeText(url.toString());
       setCopyFeedback("Case-study link copied.");
     } catch {
       setCopyFeedback("Clipboard access is unavailable in this browser.");
+    }
+  };
+
+  const copyFilteredViewLink = async () => {
+    const url = new URL(window.location.href);
+    if (selectedCategory === "All work") url.searchParams.delete("area");
+    else url.searchParams.set("area", selectedCategory);
+    if (selectedEvidence === "all") url.searchParams.delete("proof");
+    else url.searchParams.set("proof", selectedEvidence);
+    url.searchParams.delete("case");
+    url.hash = "work";
+
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setFilterLinkFeedback("Filtered-view link copied.");
+    } catch {
+      setFilterLinkFeedback("Clipboard access is unavailable in this browser.");
     }
   };
 
@@ -775,6 +871,20 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               </div>
             </div>
           </div>
+          <div className="work-filter-meta">
+            <p className="work-results-count" role="status" aria-live="polite">
+              {visibleProjects.length} of {dataset.projects.length} case studies shown
+            </p>
+            <div className="work-filter-share">
+              <button className="filter-link-button" type="button" onClick={() => void copyFilteredViewLink()}>
+                <Copy aria-hidden="true" size={14} />
+                Copy filtered view link
+              </button>
+              <p className="filter-link-feedback" role="status" aria-live="polite">
+                {filterLinkFeedback}
+              </p>
+            </div>
+          </div>
           <motion.div className="project-grid" layout>
             <AnimatePresence initial={false} mode="popLayout">
               {visibleProjects.map((project, index) => (
@@ -782,7 +892,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   key={project.id}
                   project={project}
                   index={index}
-                  onOpen={(selected) => setDialog({ kind: "project", project: selected })}
+                  onOpen={openProject}
                 />
               ))}
             </AnimatePresence>
@@ -1017,13 +1127,13 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
         ref={dialogRef}
         className="site-dialog"
         aria-labelledby={dialog?.kind === "palette" ? "palette-title" : "case-study-title"}
-        onClose={() => setDialog(null)}
+        onClose={closeDialog}
         onCancel={(event) => {
           event.preventDefault();
-          setDialog(null);
+          closeDialog();
         }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) setDialog(null);
+          if (event.target === event.currentTarget) closeDialog();
         }}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -1144,7 +1254,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   className="dialog-close"
                   type="button"
                   aria-label={`Close ${selectedProject.name} case study`}
-                  onClick={() => setDialog(null)}
+                  onClick={closeDialog}
                 >
                   <X aria-hidden="true" size={18} />
                 </button>

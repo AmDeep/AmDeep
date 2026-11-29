@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import dataset from "./data/profile.json";
 import type { PortfolioData } from "./types";
@@ -50,6 +50,10 @@ vi.mock("./ActivityCharts", () => {
       </div>
     ),
   };
+});
+
+afterEach(() => {
+  window.history.replaceState({}, "", "/");
 });
 
 describe("portfolio dashboard", () => {
@@ -107,6 +111,28 @@ describe("portfolio dashboard", () => {
     expect(within(work).getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
   });
 
+  it("restores shareable filters and copies the current filtered view", () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    window.history.replaceState({}, "", "/?area=Edge%20sensing&proof=replay");
+
+    render(<App dataset={dataset as PortfolioData} />);
+
+    expect(screen.getByRole("button", { name: "Edge sensing" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Replay & fixtures" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 of 8 case studies shown")).toBeInTheDocument();
+    expect(screen.getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy filtered view link" }));
+    const copiedUrl = new URL(writeText.mock.calls[0][0]);
+    expect(copiedUrl.searchParams.get("area")).toBe("Edge sensing");
+    expect(copiedUrl.searchParams.get("proof")).toBe("replay");
+    expect(copiedUrl.hash).toBe("#work");
+  });
+
   it("shows the new robotics and edge case-study evidence and boundaries", async () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
@@ -123,6 +149,33 @@ describe("portfolio dashboard", () => {
       "href",
       "https://github.com/AmDeep/edge-imu-anomaly/blob/main/src/imu_edge/runtime_backends.py",
     );
+  });
+
+  it("opens a case study from its shared URL and copies a direct deep link", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    window.history.replaceState({}, "", "/?case=fleet-telemetry");
+
+    render(<App dataset={dataset as PortfolioData} />);
+
+    expect(await screen.findByText(/not a live fleet/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Copy link to Fleet Telemetry & vLLM Ops case study" }));
+
+    const copiedUrl = new URL(writeText.mock.calls[0][0]);
+    expect(copiedUrl.searchParams.get("case")).toBe("fleet-telemetry");
+    expect(copiedUrl.hash).toBe("#work");
+  });
+
+  it("closes an opened case study when browser back leaves the detail URL", async () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    window.history.back();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("uses the hero system stages to filter related work", () => {

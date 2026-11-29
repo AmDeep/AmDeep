@@ -705,6 +705,57 @@ code {
   margin: 20px 0 18px;
 }
 
+.work-filter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: -2px 0 16px;
+}
+
+.work-results-count {
+  margin: 0;
+  color: #9eafbe;
+  font-size: 11px;
+}
+
+.work-filter-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.filter-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #b8c8d6;
+  background: rgba(19, 31, 44, 0.7);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.filter-link-button:hover,
+.filter-link-button:focus-visible {
+  border-color: rgba(94, 217, 197, 0.55);
+  color: var(--teal);
+  outline: none;
+}
+
+.filter-link-feedback {
+  min-height: 1em;
+  margin: 0;
+  color: var(--teal);
+  font-size: 10px;
+}
+
 .work-filter {
   display: flex;
   align-items: flex-start;
@@ -1297,6 +1348,15 @@ code {
 
   .work-filter {
     display: block;
+  }
+
+  .work-filter-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .work-filter-share {
+    justify-content: flex-start;
   }
 
   .work-filter__label {
