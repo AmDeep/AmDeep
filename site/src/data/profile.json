@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-11-29T03:30:29Z",
+  "generatedAt": "2026-11-29T10:03:18Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 2,
     "repositoriesPushed30d": 7,
     "repositoriesPushed90d": 37,
-    "lastPushAt": "2026-11-29T03:29:31Z",
+    "lastPushAt": "2026-11-29T03:30:30Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -25,7 +25,7 @@
       },
       {
         "name": "Python",
-        "repositories": 29
+        "repositories": 28
       },
       {
         "name": "C++",
@@ -33,7 +33,7 @@
       },
       {
         "name": "TypeScript",
-        "repositories": 10
+        "repositories": 11
       },
       {
         "name": "JavaScript",
@@ -250,12 +250,12 @@
       "name": "AmDeep",
       "description": "",
       "url": "https://github.com/AmDeep/AmDeep",
-      "language": "Python",
+      "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-11-29T03:29:31Z",
+      "pushedAt": "2026-11-29T03:30:30Z",
       "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-11-19T00:10:07Z",
+      "updatedAt": "2026-11-29T04:29:36Z",
       "archived": false,
       "topics": []
     },
