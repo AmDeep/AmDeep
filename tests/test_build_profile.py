@@ -25,7 +25,7 @@ class ProfileBuilderTests(unittest.TestCase):
 
     def test_profile_content_has_unique_project_ids_and_links(self) -> None:
         validate_content(self.content)
-        self.assertEqual(len(self.content["projects"]), 6)
+        self.assertEqual(len(self.content["projects"]), 8)
         self.assertEqual(
             len({project["id"] for project in self.content["projects"]}),
             len(self.content["projects"]),

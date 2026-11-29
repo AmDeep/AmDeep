@@ -25,6 +25,14 @@ I build AI systems that are easier to inspect, test, and trust—from retrieval 
 <a href="https://github.com/AmDeep/edge-vision-vllm-inspector"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-edge-vision.svg" alt="Edge Vision Inspector: Edge capture · offline replay. An inspection pipeline that keeps capture metadata and robot state explicit." width="100%"/></a>
 
 **<a href="https://github.com/AmDeep/edge-vision-vllm-inspector">Edge Vision Inspector</a>** — An inspection pipeline that keeps capture metadata and robot state explicit. **Evidence:** Semantic interpretation is optional; replay runs without a live model.
+
+<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-fleet-telemetry.svg" alt="Fleet Telemetry &amp; vLLM Ops: Replayable fleet health · grounded copilot. Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts." width="100%"/></a>
+
+**<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops">Fleet Telemetry &amp; vLLM Ops</a>** — Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts. **Evidence:** Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements.
+
+<a href="https://github.com/AmDeep/edge-imu-anomaly"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-edge-imu.svg" alt="Edge IMU Anomaly Detector: Windowed IMU features · deterministic scores. Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary." width="100%"/></a>
+
+**<a href="https://github.com/AmDeep/edge-imu-anomaly">Edge IMU Anomaly Detector</a>** — Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary. **Evidence:** CSV replay, JSONL output, CPU fallback, and runtime capability reporting.
 </details>
 
 <p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>

@@ -211,6 +211,38 @@
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-09-12T05:14:52Z"
+    },
+    {
+      "id": "fleet-telemetry",
+      "name": "Fleet Telemetry & vLLM Ops",
+      "repo": "fleet-telemetry-vllm-ops",
+      "url": "https://github.com/AmDeep/fleet-telemetry-vllm-ops",
+      "category": "Robotics",
+      "scope": "Replayable fleet health · grounded copilot",
+      "summary": "Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts.",
+      "evidence": "Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements.",
+      "featured": false,
+      "color": "#70C7FF",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-12T05:14:55Z"
+    },
+    {
+      "id": "edge-imu",
+      "name": "Edge IMU Anomaly Detector",
+      "repo": "edge-imu-anomaly",
+      "url": "https://github.com/AmDeep/edge-imu-anomaly",
+      "category": "Edge sensing",
+      "scope": "Windowed IMU features · deterministic scores",
+      "summary": "Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary.",
+      "evidence": "CSV replay, JSONL output, CPU fallback, and runtime capability reporting.",
+      "featured": false,
+      "color": "#B8E986",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-12T05:14:50Z"
     }
   ],
   "repositories": [

@@ -4,6 +4,8 @@
 **Research snapshot:** 2026-11-28  
 **Purpose:** Make the profile easier for hiring managers and engineering leaders to evaluate, while keeping every claim tied to public evidence.
 
+> Snapshot note: This review describes the earlier six-case-study version. See [profile-upgrade-research.md](profile-upgrade-research.md) for the updated research, added case studies, and evidence-filter work.
+
 ## Recommendation
 
 Lead with a clear engineering focus, then let a reader inspect a few technically distinct projects without wading through activity widgets. The profile now does that through a concise hero, six repository-backed case studies, direct LinkedIn contact, and live repository signals later in the page.

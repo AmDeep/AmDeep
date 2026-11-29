@@ -103,7 +103,7 @@ const sectionCommands = [
     id: "section-work",
     kind: "section" as const,
     title: "Selected work",
-    description: "Open the six verified project deep-dives.",
+    description: "Open the project deep-dives and evidence filters.",
     target: "work",
   },
   {
@@ -142,6 +142,25 @@ const iconForCategory: Record<string, LucideIcon> = {
   Inference: Workflow,
   Robotics: Waypoints,
   "Edge vision": Boxes,
+  "Edge sensing": Activity,
+};
+
+const evidenceFilters = [
+  { id: "all", label: "All evidence" },
+  { id: "verification", label: "Tests & evaluation" },
+  { id: "replay", label: "Replay & fixtures" },
+  { id: "boundaries", label: "Safety boundaries" },
+  { id: "systems", label: "Edge & operations" },
+] as const;
+
+type EvidenceFilter = (typeof evidenceFilters)[number]["id"];
+
+const evidenceTags: Record<EvidenceFilter, string[]> = {
+  all: [],
+  verification: ["Automated tests", "Evaluation", "Benchmarks"],
+  replay: ["Replay"],
+  boundaries: ["Safety gate", "Grounded copilot"],
+  systems: ["Observability", "Edge runtime", "Deterministic scoring"],
 };
 
 const iconForStage: Record<string, LucideIcon> = {
@@ -176,6 +195,7 @@ function Reveal({
       className={className}
       initial={reduced ? false : { opacity: 0, y: 18 }}
       whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      exit={reduced ? undefined : { opacity: 0, y: 10, scale: 0.985 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
     >
@@ -304,6 +324,11 @@ function ProjectCard({
           </a>
         </h3>
         <p className="project-card__summary">{project.summary}</p>
+        {detail?.signals.length ? (
+          <ul className="project-card__signals" aria-label={`Evidence signals for ${project.name}`}>
+            {detail.signals.map((signal) => <li key={signal}>{signal}</li>)}
+          </ul>
+        ) : null}
         <div className="project-card__proof">
           <span className="proof-label">Evidence</span>
           <p>{project.evidence}</p>
@@ -363,6 +388,7 @@ function RepoRow({ repository }: { repository: PublicRepository }) {
 export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   const [rangeDays, setRangeDays] = useState<RangeDays>(30);
   const [selectedCategory, setSelectedCategory] = useState("All work");
+  const [selectedEvidence, setSelectedEvidence] = useState<EvidenceFilter>("all");
   const [search, setSearch] = useState("");
   const [language, setLanguage] = useState("All languages");
   const [sortBy, setSortBy] = useState("recent");
@@ -385,12 +411,18 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   );
 
   const visibleProjects = useMemo(
-    () =>
-      dataset.projects.filter(
-        (project) =>
-          selectedCategory === "All work" || project.category === selectedCategory,
-      ),
-    [dataset.projects, selectedCategory],
+    () => {
+      const allowedSignals = evidenceTags[selectedEvidence];
+      return dataset.projects.filter((project) => {
+        const matchesCategory =
+          selectedCategory === "All work" || project.category === selectedCategory;
+        const signals = caseStudies[project.id]?.signals ?? [];
+        const matchesEvidence =
+          selectedEvidence === "all" || signals.some((signal) => allowedSignals.includes(signal));
+        return matchesCategory && matchesEvidence;
+      });
+    },
+    [dataset.projects, selectedCategory, selectedEvidence],
   );
 
   const languages = useMemo(
@@ -706,34 +738,69 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               <h2 id="work-title">Systems with inspectable decisions.</h2>
             </div>
             <p className="section-aside">
-              Six code-first case studies. Open the implementation, inspect the evidence, and see where each result stops.
+              {dataset.projects.length} code-first case studies. Filter by system area or by the evidence you want to inspect.
             </p>
           </div>
-          <div className="filter-row" role="group" aria-label="Filter featured projects">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className={`filter-chip ${selectedCategory === category ? "is-active" : ""}`}
-                aria-pressed={selectedCategory === category}
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
+          <div className="work-filters">
+            <div className="work-filter">
+              <p className="work-filter__label">By system area</p>
+              <div className="filter-row" role="group" aria-label="Filter projects by system area">
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    className={`filter-chip ${selectedCategory === category ? "is-active" : ""}`}
+                    aria-pressed={selectedCategory === category}
+                    onClick={() => setSelectedCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="work-filter">
+              <p className="work-filter__label">By evidence</p>
+              <div className="filter-row" role="group" aria-label="Filter projects by evidence">
+                {evidenceFilters.map((filter) => (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    className={`filter-chip ${selectedEvidence === filter.id ? "is-active" : ""}`}
+                    aria-pressed={selectedEvidence === filter.id}
+                    onClick={() => setSelectedEvidence(filter.id)}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           <motion.div className="project-grid" layout>
-            {visibleProjects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                onOpen={(selected) => setDialog({ kind: "project", project: selected })}
-              />
-            ))}
+            <AnimatePresence initial={false} mode="popLayout">
+              {visibleProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onOpen={(selected) => setDialog({ kind: "project", project: selected })}
+                />
+              ))}
+            </AnimatePresence>
           </motion.div>
           {visibleProjects.length === 0 && (
-            <p className="empty-state">No featured projects match this filter.</p>
+            <div className="empty-state">
+              <p>No projects match this combination of filters.</p>
+              <button
+                className="clear-filters"
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All work");
+                  setSelectedEvidence("all");
+                }}
+              >
+                Reset project filters
+              </button>
+            </div>
           )}
         </section>
 
