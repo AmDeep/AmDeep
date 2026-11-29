@@ -188,6 +188,27 @@ describe("portfolio dashboard", () => {
     expect(copiedUrl.hash).toBe("#work");
   });
 
+  it("shows and copies the repository-documented replay command", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
+
+    expect(screen.getByRole("heading", { name: "Run from the repository README" })).toBeInTheDocument();
+    expect(screen.getByText(/python -m fleet_ops\.cli data\\telemetry\.jsonl --now 1700000060/)).toBeInTheDocument();
+    expect(screen.getByText(/does not connect to a live MQTT broker or fleet/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Copy documented command for Fleet Telemetry & vLLM Ops" }));
+
+    expect(writeText).toHaveBeenCalledWith(
+      '$env:PYTHONPATH = "src"\npython -m fleet_ops.cli data\\telemetry.jsonl --now 1700000060',
+    );
+    expect(await screen.findByText("Documented run command copied.")).toBeInTheDocument();
+  });
+
   it("browses previous and next case studies without closing the dialog", () => {
     const projects = (dataset as PortfolioData).projects;
     const first = projects[0];

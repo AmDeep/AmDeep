@@ -793,6 +793,15 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     }
   };
 
+  const copyRunCommand = async (command: string) => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopyFeedback("Documented run command copied.");
+    } catch {
+      setCopyFeedback("Clipboard access is unavailable in this browser.");
+    }
+  };
+
   const copyFilteredViewLink = async () => {
     const url = new URL(window.location.href);
     if (selectedCategory === "All work") url.searchParams.delete("area");
@@ -1661,6 +1670,35 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   <p>{selectedCase.boundary}</p>
                 </section>
               </div>
+              <motion.section
+                className="case-study-reproduction"
+                aria-labelledby="case-reproduction-title"
+                initial={reduced ? false : { opacity: 0, y: 7 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.16, delay: 0.04 }}
+              >
+                <div className="case-study-reproduction__heading">
+                  <div>
+                    <p className="eyebrow">REPRODUCIBLE ENTRY POINT</p>
+                    <h3 id="case-reproduction-title">Run from the repository README</h3>
+                  </div>
+                  <span>{selectedCase.reproduction.shell}</span>
+                </div>
+                <pre aria-label={`${selectedCase.reproduction.shell} run command`}>
+                  <code>{selectedCase.reproduction.command}</code>
+                </pre>
+                <div className="case-study-reproduction__footer">
+                  <p>{selectedCase.reproduction.note}</p>
+                  <button
+                    className="copy-link"
+                    type="button"
+                    aria-label={`Copy documented command for ${selectedProject.name}`}
+                    onClick={() => void copyRunCommand(selectedCase.reproduction.command)}
+                  >
+                    <Copy aria-hidden="true" size={14} /> Copy command
+                  </button>
+                </div>
+              </motion.section>
               <div className="case-study-footer">
                 <div className="case-study-links">
                   {selectedCase.links.map((link) => (

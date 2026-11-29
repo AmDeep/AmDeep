@@ -24,8 +24,10 @@ The CSV now labels 12 ideas as live (7 from PR #5 and 5 from PR #6). The other 9
 - Evidence chips on each project card now filter to related work, reusing the existing test, replay, safety, and operations facets.
 - Comparison selections serialize to a shareable `compare` URL; a `view=compare` link restores the comparison dialog.
 - The comparison view links directly to each project's repository evidence, not just its top-level repository.
+- Every case study now exposes a README-verified test or replay command with a copy action and a project-specific note about fixture and runtime limits.
+- The command panel uses the existing Motion package and respects the reduced-motion setting; it adds no third-party runtime dependency.
 - The UI uses the existing Motion package and native URL/history APIs; no new dependency is needed for these interactions.
-- Tests cover shared comparison URLs, source links, and evidence-chip filtering.
+- Tests cover shared comparison URLs, source links, evidence-chip filtering, and copying a documented run command.
 
 This extends the existing eight evidence-backed case studies. The follow-up still needs its own review, merge, and successful Pages run before it is public.
 
