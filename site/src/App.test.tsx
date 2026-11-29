@@ -63,9 +63,18 @@ describe("portfolio dashboard", () => {
 
   it("changes the recent-push window without changing source data", async () => {
     render(<App dataset={dataset as PortfolioData} />);
-    expect(screen.getByRole("article", { name: /Repos pushed · 30 days: 8/ })).toBeInTheDocument();
+    const snapshot = (dataset as PortfolioData).snapshot;
+    expect(
+      screen.getByRole("article", {
+        name: new RegExp(`Repos pushed · 30 days: ${snapshot.repositoriesPushed30d}`),
+      }),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "7d" }));
-    expect(screen.getByRole("article", { name: /Repos pushed · 7 days: 2/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("article", {
+        name: new RegExp(`Repos pushed · 7 days: ${snapshot.repositoriesPushed7d}`),
+      }),
+    ).toBeInTheDocument();
   });
 
   it("filters the featured work by category", () => {
