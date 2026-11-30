@@ -2,28 +2,172 @@
   "name": "Amardeep Singh",
   "username": "AmDeep",
   "location": "Toronto, Canada",
-  "headline": "Applied AI engineer",
-  "subheadline": "Retrieval · agent systems · inference · robotics",
-  "intro": "I build AI systems that are easier to inspect, test, and trust—from retrieval and agent workflows to bounded robotics interfaces.",
-  "open_to": "Interested in applied AI, retrieval, inference, and robotics problems where reliability matters.",
+  "headline": "Applied AI engineer & researcher",
+  "subheadline": "LLMs · chemical engineering · robotics · biomanufacturing",
+  "intro": "I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.",
+  "open_to": "Interested in opportunities that combine applied AI, research, and engineering.",
+  "career": [
+    {
+      "organization": "UHN OpenLab",
+      "role": "LLM Engineer",
+      "dates": "Dec 2025 – Present",
+      "summary": "RAG-enhanced conversation tools, evaluation benchmarks, and multimodal input/output work with research and medical teams.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Binoloop",
+      "role": "Technical Project Manager",
+      "dates": "Jan 2025 – Present",
+      "summary": "Product coordination, user flows, technical documentation, and AI/ML work.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Great Learning",
+      "role": "Instructor",
+      "dates": "Dec 2024 – Present",
+      "summary": "Instruction and project mentoring across Python, ML, RAG/LLMs, computer vision, MLOps, and agentic AI.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "BioSyft",
+      "role": "Research & Development Engineer",
+      "dates": "Dec 2024 – May 2026",
+      "summary": "R&D, data analysis, testing, ML/AI, and technical documentation.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Umbo Energy",
+      "role": "Founding Data Scientist",
+      "dates": "Nov 2024 – Feb 2025",
+      "summary": "Role title and dates follow the public LinkedIn entry.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "nurtur",
+      "role": "Head of Engineering",
+      "dates": "Feb 2024 – Dec 2024",
+      "summary": "Role title and dates follow the public LinkedIn entry.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Ultraceuticals / Fortem Biosciences",
+      "role": "Cheminformatics · ML Engineer Lead",
+      "dates": "Jan 2022 – Present",
+      "summary": "Drug-discovery and docking methods, computational chemistry, and code modules. The company team page separately uses “AI Alchemist.”",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn",
+      "secondary_url": "https://www.ultraceuticals.in/about#team",
+      "secondary_label": "Company team page"
+    },
+    {
+      "organization": "RBC",
+      "role": "Data Engineer",
+      "dates": "Jan 2022 – Nov 2024",
+      "summary": "Airflow workflows, automation, operational data work, and documentation.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Circa",
+      "role": "Head of Product",
+      "dates": "Dec 2021 – Oct 2023",
+      "summary": "Product development and software related to lifecycle, energy, and carbon analysis.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Omdena",
+      "role": "Machine Learning Engineer",
+      "dates": "Jan 2020 – Present",
+      "summary": "ML/data projects, data collection and cleaning, research, and pipeline generation.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/",
+      "source_label": "LinkedIn"
+    },
+    {
+      "organization": "Nurovo",
+      "role": "Neural Engineering Lead",
+      "dates": "Dates not listed",
+      "summary": "Listed on the development-team page; no tenure dates or responsibilities are provided there.",
+      "source_url": "https://nurovo.com/development-team",
+      "source_label": "Company team page"
+    }
+  ],
+  "education": [
+    {
+      "degree": "MEng · Chemical Engineering & Applied Chemistry",
+      "institution": "University of Toronto",
+      "note": "Biomanufacturing emphasis; described in the 2021 graduate spotlight.",
+      "source_url": "https://chem-eng.utoronto.ca/news/grad-shout-out-amardeep-singh/"
+    },
+    {
+      "degree": "Bachelor of Engineering",
+      "institution": "University of Toronto",
+      "note": "Degree and institution as listed on LinkedIn.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/"
+    },
+    {
+      "degree": "Bachelor of Engineering",
+      "institution": "BITS Pilani, Dubai Campus",
+      "note": "Degree and institution as listed on LinkedIn.",
+      "source_url": "https://www.linkedin.com/in/a-s-70a471a3/"
+    }
+  ],
   "research": {
-    "summary": "My background spans applied AI, chemical engineering, and biomanufacturing. The source-linked timeline covers roles across UHN OpenLab, Binoloop, Great Learning, BioSyft, Ultraceuticals, RBC, Circa, Omdena, Nurovo, and earlier teams. Titles and dates link back to the public profile or organization page.",
+    "summary": "My published work spans AI identity and digital traces, computer vision for microplastics, biofuel process optimization, and fluid simulation. Each record below links to its publisher or repository and keeps its publication type explicit.",
     "publications": [
       {
-        "label": "PAiNT · Data (2026)",
-        "url": "https://doi.org/10.3390/data11070163"
+        "title": "PAiNT: Perspective-Aware AI Identity and Narrative Toolkit for Generating Labeled Digital Footprints",
+        "short_title": "PAiNT · labeled digital footprints",
+        "label": "Data · 11(7), 163 · 2026",
+        "year": "2026",
+        "kind": "Research article",
+        "authors": "J. Shin et al.; Amardeep Singh is a coauthor",
+        "record_label": "Publisher article",
+        "summary": "A toolkit for generating perspective-aware, labeled digital footprints.",
+        "url": "https://www.mdpi.com/2306-5729/11/7/163",
+        "doi_url": "https://doi.org/10.3390/data11070163"
       },
       {
-        "label": "Edge-based microplastic detection · arXiv (2023)",
-        "url": "https://arxiv.org/abs/2307.16289"
+        "title": "Implementing Edge Based Object Detection For Microplastic Debris",
+        "short_title": "Microplastic object detection",
+        "label": "arXiv:2307.16289 · 2023",
+        "year": "2023",
+        "kind": "Preprint · course report",
+        "authors": "Amardeep Singh, Charles Jia, and Donald Kirk",
+        "record_label": "arXiv record",
+        "summary": "An image-based approach to microplastic debris detection with edge-oriented constraints.",
+        "url": "https://arxiv.org/abs/2307.16289",
+        "doi_url": "https://doi.org/10.48550/arXiv.2307.16289"
       },
       {
-        "label": "Biofuel process optimization · arXiv (2023)",
-        "url": "https://arxiv.org/abs/2308.00717"
+        "title": "The Study and Optimization Of Production/Fermentation Processes In Biofuel Production",
+        "short_title": "Biofuel process optimization",
+        "label": "arXiv:2308.00717 · 2023",
+        "year": "2023",
+        "kind": "Preprint",
+        "authors": "Amardeep Singh",
+        "record_label": "arXiv record",
+        "summary": "Process and fermentation approaches for optimizing biofuel production.",
+        "url": "https://arxiv.org/abs/2308.00717",
+        "doi_url": "https://doi.org/10.48550/arXiv.2308.00717"
       },
       {
-        "label": "Coffee-stain simulation · IOP (2019)",
-        "url": "https://doi.org/10.1088/1742-6596/1276/1/012004"
+        "title": "Simulation Of Coffee Stain Effects Using ANSYS Fluent",
+        "short_title": "Coffee-stain simulation · ANSYS Fluent",
+        "label": "Journal of Physics: Conference Series · 1276(1), 012004 · 2019",
+        "year": "2019",
+        "kind": "Conference-series paper",
+        "authors": "Amardeep Singh",
+        "record_label": "IOP publisher",
+        "summary": "A computational-fluid-dynamics study using ANSYS Fluent.",
+        "url": "https://iopscience.iop.org/article/10.1088/1742-6596/1276/1/012004",
+        "doi_url": "https://doi.org/10.1088/1742-6596/1276/1/012004"
       }
     ],
     "milestone": {
@@ -31,6 +175,26 @@
       "detail": "The University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.",
       "url": "https://chem-eng.utoronto.ca/news/cheme-students-take-home-top-prizes-at-hatcherys-2020-demo-day"
     },
+    "additional_milestones": [
+      {
+        "label": "R42 · SuperBio ML platform MVP",
+        "detail": "Green4C’s profile describes work toward an automated ML platform MVP for biology researchers.",
+        "url": "https://www.greenforcare.eu/joing4c/amardeep-singh/",
+        "source_note": "Profile-hosted account"
+      }
+    ],
+    "portfolio_archive_projects": [
+      {
+        "title": "Altereco",
+        "detail": "Earlier portfolio listing: sustainable-finance application focused on greener shopping alternatives.",
+        "url": "https://amdeep.github.io/"
+      },
+      {
+        "title": "Snowbirds Travel Assistant",
+        "detail": "Earlier portfolio listing: travel-assistant concept designed for snowbirds.",
+        "url": "https://amdeep.github.io/"
+      }
+    ],
     "timeline_url": "https://amdeep.github.io/AmDeep/#research",
     "scholar_url": "https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&hl=en"
   },
@@ -44,8 +208,12 @@
       "url": "https://www.linkedin.com/in/a-s-70a471a3/"
     },
     {
-      "label": "Omdena",
-      "url": "https://www.omdena.com/"
+      "label": "Google Scholar",
+      "url": "https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&hl=en"
+    },
+    {
+      "label": "Interactive portfolio",
+      "url": "https://amdeep.github.io/AmDeep/"
     }
   ],
   "principles": [
