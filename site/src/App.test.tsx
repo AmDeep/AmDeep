@@ -100,6 +100,14 @@ describe("portfolio dashboard", () => {
     expect(within(work).queryByText("Fleet Telemetry & vLLM Ops")).not.toBeInTheDocument();
   });
 
+  it("lets an evidence signal chip filter related projects", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getAllByRole("button", { name: "Filter by Replay evidence" })[0]);
+
+    expect(screen.getByRole("button", { name: "Replay & fixtures" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/case studies shown/i)).toBeInTheDocument();
+  });
+
   it("updates filter-chip counts against the other active facet", () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
@@ -180,6 +188,27 @@ describe("portfolio dashboard", () => {
     expect(copiedUrl.hash).toBe("#work");
   });
 
+  it("shows and copies the repository-documented replay command", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Open technical case study for Fleet Telemetry & vLLM Ops" }));
+
+    expect(screen.getByRole("heading", { name: "Run from the repository README" })).toBeInTheDocument();
+    expect(screen.getByText(/python -m fleet_ops\.cli data\\telemetry\.jsonl --now 1700000060/)).toBeInTheDocument();
+    expect(screen.getByText(/does not connect to a live MQTT broker or fleet/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Copy documented command for Fleet Telemetry & vLLM Ops" }));
+
+    expect(writeText).toHaveBeenCalledWith(
+      '$env:PYTHONPATH = "src"\npython -m fleet_ops.cli data\\telemetry.jsonl --now 1700000060',
+    );
+    expect(await screen.findByText("Documented run command copied.")).toBeInTheDocument();
+  });
+
   it("browses previous and next case studies without closing the dialog", () => {
     const projects = (dataset as PortfolioData).projects;
     const first = projects[0];
@@ -215,6 +244,30 @@ describe("portfolio dashboard", () => {
     expect(screen.getByText(/not a live fleet/i)).toBeInTheDocument();
     expect(screen.getByText(/not a physical-device result/i)).toBeInTheDocument();
     expect(screen.getByText(/not a ranking or a performance claim/i)).toBeInTheDocument();
+  });
+
+  it("copies and restores a comparison link with repository evidence sources", () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const { unmount } = render(<App dataset={dataset as PortfolioData} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Add Fleet Telemetry & vLLM Ops to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add Edge IMU Anomaly Detector to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Copy comparison link" }));
+
+    const copiedUrl = new URL(writeText.mock.calls[0][0]);
+    expect(copiedUrl.searchParams.get("compare")).toBe("fleet-telemetry,edge-imu");
+    expect(copiedUrl.searchParams.get("view")).toBe("compare");
+
+    unmount();
+    window.history.replaceState({}, "", copiedUrl.toString());
+    render(<App dataset={dataset as PortfolioData} />);
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("heading", { name: "Compare selected case studies" })).toBeInTheDocument();
+    expect(within(dialog).getAllByRole("link", { name: "Repository README" })).toHaveLength(2);
   });
 
   it("closes an opened case study when browser back leaves the detail URL", async () => {

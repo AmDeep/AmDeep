@@ -3,6 +3,12 @@ export interface CaseStudyLink {
   href: string;
 }
 
+export interface ReproductionGuide {
+  shell: string;
+  command: string;
+  note: string;
+}
+
 export interface CaseStudy {
   challenge: string;
   design: string[];
@@ -10,6 +16,7 @@ export interface CaseStudy {
   signals: string[];
   boundary: string;
   links: CaseStudyLink[];
+  reproduction: ReproductionGuide;
 }
 
 /**
@@ -46,6 +53,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/AIAgents/blob/main/examples/idempotency/README.md",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: "python -m pip install -e \".[test]\"\npython -m pytest",
+      note: "The README requires Python 3.11+. These are repository-root test steps; the README also documents individual lab demos.",
+    },
   },
   "retrieval-labs": {
     challenge:
@@ -75,6 +87,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/RAGSystemLabs/blob/main/projects/faithfulness/README.md",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: "python -m pip install -e \".[test]\"\npython -m pytest -q\npython scripts\\verify_projects.py",
+      note: "The README requires Python 3.11+. Fixtures run locally; hosted model/service quality is not implied.",
+    },
   },
   "inference-portfolio": {
     challenge:
@@ -104,6 +121,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/inference-serving-portfolio/tree/main/03-serving-engines",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: "python scripts\\run_all_tests.py\npython scripts\\portfolio_audit.py",
+      note: "The README requires Python 3.10+ and says the experiments use the standard library. Checks do not imply a GPU-engine run.",
+    },
   },
   "ros2-navigation": {
     challenge:
@@ -133,6 +155,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/ros2-vllm-navigation-bridge/blob/main/docs/replay-output.svg",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: '$env:PYTHONPATH = "src"\npython -m navigation_bridge.cli data\\odom.jsonl --goal-x 2.0 --goal-y 1.0',
+      note: "Replays the checked-in odometry fixture and prints JSON Lines; it is not a physical-robot result.",
+    },
   },
   "manipulation-gateway": {
     challenge:
@@ -162,6 +189,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/manipulation-vllm-safety-gateway/blob/main/docs/replay-output.svg",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: '$env:PYTHONPATH = "src"\npython -m arm_gateway.cli data\\arm_request.json',
+      note: "The documented CLI is dry-run. Without a configured inference service it returns planner_unavailable rather than inventing a plan.",
+    },
   },
   "edge-vision": {
     challenge:
@@ -191,6 +223,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/edge-vision-vllm-inspector/blob/main/docs/replay-output.svg",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: "python -m inspector.cli data/frame.json --offline",
+      note: "Uses the checked-in frame fixture. Offline mode does not represent live camera or model inference.",
+    },
   },
   "fleet-telemetry": {
     challenge:
@@ -224,6 +261,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/fleet-telemetry-vllm-ops/tree/main/src/fleet_ops",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: '$env:PYTHONPATH = "src"\npython -m fleet_ops.cli data\\telemetry.jsonl --now 1700000060',
+      note: "Replays the checked-in telemetry dataset; this does not connect to a live MQTT broker or fleet.",
+    },
   },
   "edge-imu": {
     challenge:
@@ -257,5 +299,10 @@ export const caseStudies: Record<string, CaseStudy> = {
         href: "https://github.com/AmDeep/edge-imu-anomaly/blob/main/src/imu_edge/runtime_backends.py",
       },
     ],
+    reproduction: {
+      shell: "PowerShell",
+      command: '$env:PYTHONPATH = "src"\npython -m imu_edge.cli data\\imu.csv --window 8 --threshold 2.5',
+      note: "The included CSV is software replay data, not a physical-device measurement.",
+    },
   },
 };
