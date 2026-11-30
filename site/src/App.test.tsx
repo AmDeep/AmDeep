@@ -96,6 +96,22 @@ describe("portfolio dashboard", () => {
     expect(within(research).getByText("1 of 22 records shown")).toBeInTheDocument();
   });
 
+  it("switches career and research records into a filterable year timeline", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    fireEvent.click(screen.getByRole("button", { name: "Timeline view" }));
+
+    const timeline = screen.getByRole("region", { name: "Career and research timeline" });
+    expect(within(timeline).getByText("2026", { selector: "strong" })).toBeInTheDocument();
+    expect(within(timeline).getByText("PAiNT: Perspective-Aware AI Identity and Narrative Toolkit for Generating Labeled Digital Footprints")).toBeInTheDocument();
+    expect(within(timeline).getByText("No source date")).toBeInTheDocument();
+    expect(within(timeline).getByText("Neural Engineering Lead")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Roles/ }));
+    expect(screen.getByText("11 of 22 records shown")).toBeInTheDocument();
+    expect(within(timeline).queryByText("PAiNT: Perspective-Aware AI Identity and Narrative Toolkit for Generating Labeled Digital Footprints")).not.toBeInTheDocument();
+    expect(within(timeline).getByText("LLM Engineer")).toBeInTheDocument();
+  });
+
   it("copies a publication citation and recovers from empty research filters", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {

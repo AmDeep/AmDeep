@@ -155,11 +155,22 @@ def svg_shell(title: str, description: str, body: str, width: int, height: int) 
   <style>
     .sans{{font-family:Inter,'Segoe UI',Arial,sans-serif}}
     .mono{{font-family:'SFMono-Regular',Consolas,monospace}}
-    .signal{{opacity:.85;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.2s ease-in-out infinite}}
-    .pulse{{opacity:.82;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.8s ease-in-out infinite}}
-    .card-accent{{opacity:.9}}
-    @keyframes signal-beat{{0%,100%{{opacity:.45;transform:scale(.88)}}50%{{opacity:1;transform:scale(1.16)}}}}
-    @media (prefers-reduced-motion: reduce){{.signal,.pulse,.card-accent{{animation:none!important}}}}
+    .signal{{opacity:.8;transform-box:fill-box;transform-origin:center;animation:signal-beat 2.4s ease-in-out infinite}}
+    .pulse{{opacity:.72;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.2s ease-in-out infinite}}
+    .card-accent{{opacity:.9;animation:accent-glow 4s ease-in-out infinite}}
+    .orbit-ring{{transform-box:fill-box;transform-origin:center;animation:orbit 28s linear infinite}}
+    .orbit-ring--reverse{{animation-direction:reverse;animation-duration:38s}}
+    .float-node{{transform-box:fill-box;transform-origin:center;animation:float 4.4s ease-in-out infinite}}
+    .float-node--late{{animation-delay:-2.2s}}
+    .flow-trace{{stroke-dasharray:8 12;animation:trace-flow 5.5s linear infinite}}
+    .map-sweep{{transform-box:fill-box;transform-origin:center;animation:map-sweep 7s ease-in-out infinite}}
+    @keyframes signal-beat{{0%,100%{{opacity:.32;transform:scale(.82)}}50%{{opacity:1;transform:scale(1.34)}}}}
+    @keyframes orbit{{to{{transform:rotate(360deg)}}}}
+    @keyframes float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-6px)}}}}
+    @keyframes trace-flow{{to{{stroke-dashoffset:-80}}}}
+    @keyframes accent-glow{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
+    @keyframes map-sweep{{0%,100%{{opacity:.12;transform:translateX(-18px)}}50%{{opacity:.44;transform:translateX(18px)}}}}
+    @media (prefers-reduced-motion: reduce){{.signal,.pulse,.card-accent,.orbit-ring,.float-node,.flow-trace,.map-sweep{{animation:none!important}}}}
   </style>
   {body}
 </svg>
@@ -169,46 +180,77 @@ def svg_shell(title: str, description: str, body: str, width: int, height: int) 
 def render_hero(content: dict[str, Any]) -> str:
     body = f"""
   <defs>
-    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#17283E"/>
-      <stop offset="1" stop-color="#102A35"/>
+    <linearGradient id="hero-wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101B30"/>
+      <stop offset=".53" stop-color="#15243A"/>
+      <stop offset="1" stop-color="#102D36"/>
     </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="{GRID}" stroke-opacity=".45"/>
+    <radialGradient id="hero-glow">
+      <stop offset="0" stop-color="#55D6BE" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#55D6BE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="{GRID}" stroke-opacity=".42"/>
     </pattern>
   </defs>
-  <rect width="1200" height="340" rx="24" fill="url(#wash)"/>
-  <rect width="1200" height="340" rx="24" fill="url(#grid)"/>
-  <circle cx="1050" cy="82" r="120" fill="#55D6BE" opacity=".06"/>
-  <circle cx="1002" cy="258" r="150" fill="#82A8FF" opacity=".05"/>
-  <text x="68" y="92" class="mono" font-size="15" fill="{ACCENT}" letter-spacing="2">AMDEEP · TORONTO</text>
-  <text x="68" y="158" class="sans" font-size="52" font-weight="750" fill="{TEXT}">{esc(content['name'])}</text>
-  <text x="70" y="202" class="sans" font-size="24" font-weight="650" fill="{TEXT}">{esc(content['headline'])}</text>
-  <text x="70" y="238" class="sans" font-size="18" fill="{MUTED}">{esc(content['subheadline'])}</text>
-  <text x="70" y="280" class="sans" font-size="16" fill="{MUTED}">Inspectable systems · explicit boundaries · reproducible evidence</text>
-  <path d="M714 202H1098" stroke="#45617A" stroke-width="3" stroke-linecap="round"/>
-  <path d="M744 202H1030" stroke="{ACCENT}" stroke-width="2" stroke-dasharray="5 12" opacity=".7"/>
-  <circle cx="742" cy="202" r="11" fill="{ACCENT}" opacity=".18"/>
-  <circle class="signal" cx="742" cy="202" r="6" fill="{ACCENT}"/>
-  <g class="sans" text-anchor="middle">
-    <rect x="708" y="132" width="124" height="42" rx="12" fill="{PANEL}" stroke="{GRID}"/>
-    <text x="770" y="158" font-size="14" fill="{TEXT}">model output</text>
-    <rect x="850" y="132" width="124" height="42" rx="12" fill="{PANEL}" stroke="{GRID}"/>
-    <text x="912" y="158" font-size="14" fill="{TEXT}">validation</text>
-    <rect x="992" y="132" width="124" height="42" rx="12" fill="{PANEL}" stroke="{GRID}"/>
-    <text x="1054" y="158" font-size="14" fill="{TEXT}">bounded action</text>
+  <rect width="1200" height="390" rx="28" fill="url(#hero-wash)"/>
+  <rect width="1200" height="390" rx="28" fill="url(#hero-grid)"/>
+  <ellipse cx="937" cy="190" rx="255" ry="210" fill="url(#hero-glow)"/>
+  <path d="M654 0V390" stroke="#58718D" stroke-opacity=".28"/>
+  <text x="64" y="67" class="mono" font-size="13" fill="{ACCENT}" letter-spacing="2">AMDEEP SINGH · TORONTO</text>
+  <text x="64" y="131" class="sans" font-size="34" font-weight="760" fill="{TEXT}">{esc(content['headline'])}</text>
+  <text x="66" y="178" class="sans" font-size="19" fill="#C4D1E2">{esc(content['subheadline'])}</text>
+  <text x="66" y="224" class="sans" font-size="15" fill="{MUTED}">I build inspectable systems across AI, chemical</text>
+  <text x="66" y="247" class="sans" font-size="15" fill="{MUTED}">engineering, research, robotics, and edge computing.</text>
+  <g class="mono" font-size="10" letter-spacing=".7">
+    <rect x="64" y="292" width="143" height="32" rx="16" fill="#142D3A" stroke="#28675F"/>
+    <text x="135" y="312" text-anchor="middle" fill="#8EEBDA">EVIDENCE-LED</text>
+    <rect x="218" y="292" width="140" height="32" rx="16" fill="#19283F" stroke="#3C5A8C"/>
+    <text x="288" y="312" text-anchor="middle" fill="#B7C9FF">SYSTEMS THINKING</text>
+    <rect x="369" y="292" width="144" height="32" rx="16" fill="#30263E" stroke="#6D4C7E"/>
+    <text x="441" y="312" text-anchor="middle" fill="#E3B7F3">RESEARCH → BUILD</text>
   </g>
-  <circle class="pulse" cx="770" cy="202" r="4" fill="{ACCENT}"/>
-  <circle class="pulse" cx="912" cy="202" r="4" fill="#82A8FF"/>
-  <circle class="pulse" cx="1054" cy="202" r="4" fill="#FFB86B"/>
-  <text x="912" y="248" class="mono" font-size="12" text-anchor="middle" fill="{MUTED}">A recurring pattern in the selected projects</text>
+  <g class="orbit-ring" fill="none" stroke="#A2B8D3" stroke-opacity=".28">
+    <ellipse cx="927" cy="196" rx="208" ry="96" stroke-dasharray="2 9"/>
+    <ellipse cx="927" cy="196" rx="164" ry="136" stroke-dasharray="5 12"/>
+  </g>
+  <circle cx="927" cy="196" r="102" fill="#101B2A" stroke="#54728C" stroke-opacity=".62"/>
+  <circle cx="927" cy="196" r="86" fill="none" stroke="#55D6BE" stroke-opacity=".22" stroke-dasharray="1 8"/>
+  <circle class="pulse" cx="927" cy="196" r="58" fill="#55D6BE" opacity=".09"/>
+  <circle cx="927" cy="196" r="46" fill="#152A35" stroke="#55D6BE" stroke-opacity=".76"/>
+  <text x="927" y="191" class="mono" font-size="11" fill="#E9FAF7" text-anchor="middle">MODEL</text>
+  <text x="927" y="209" class="mono" font-size="11" fill="#8EEBDA" text-anchor="middle">→ SYSTEM</text>
+  <path class="flow-trace" d="M927 94C1030 82 1100 138 1094 200C1088 266 1024 306 927 298" fill="none" stroke="#55D6BE" stroke-width="3" stroke-linecap="round"/>
+  <path class="flow-trace" d="M927 298C830 306 766 266 760 200C754 138 824 82 927 94" fill="none" stroke="#8EADFF" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+  <g class="float-node">
+    <circle cx="927" cy="72" r="21" fill="#142A3A" stroke="#55D6BE" stroke-width="1.5"/>
+    <circle class="signal" cx="927" cy="72" r="5" fill="#80F1D9"/>
+    <text x="927" y="43" class="mono" font-size="10" fill="#C2D6E9" text-anchor="middle">APPLIED AI</text>
+  </g>
+  <g class="float-node float-node--late">
+    <circle cx="1097" cy="196" r="21" fill="#22253D" stroke="#8EADFF" stroke-width="1.5"/>
+    <circle class="signal" cx="1097" cy="196" r="5" fill="#A9BEFF"/>
+    <text x="1127" y="200" class="mono" font-size="9" fill="#C2D6E9">ROBOTICS</text>
+  </g>
+  <g class="float-node">
+    <circle cx="927" cy="320" r="21" fill="#30263B" stroke="#D69BFF" stroke-width="1.5"/>
+    <circle class="signal" cx="927" cy="320" r="5" fill="#E4B9FF"/>
+    <text x="927" y="360" class="mono" font-size="10" fill="#C2D6E9" text-anchor="middle">RESEARCH</text>
+  </g>
+  <g class="float-node float-node--late">
+    <circle cx="757" cy="196" r="21" fill="#342B22" stroke="#FFB86B" stroke-width="1.5"/>
+    <circle class="signal" cx="757" cy="196" r="5" fill="#FFD29E"/>
+    <text x="726" y="200" class="mono" font-size="9" fill="#C2D6E9" text-anchor="end">CHEM / BIO</text>
+  </g>
+  <rect class="map-sweep" x="681" y="16" width="480" height="360" rx="25" fill="none" stroke="#83DCCB" stroke-opacity=".18"/>
+  <text x="1140" y="367" class="mono" font-size="8" fill="#91A8BF" text-anchor="end">RETRIEVAL · CHEMISTRY · ROBOTICS · BIO</text>
 """
     return svg_shell(
         f"{content['name']} — {content['headline']}",
-        "A visual summary of applied AI, chemical engineering, research, and robotics work, with validation before action.",
+        "Animated system map linking applied AI, chemical and biological engineering, robotics, and research. The README links to the full interactive portfolio.",
         body,
         1200,
-        340,
+        390,
     )
 
 
@@ -288,6 +330,57 @@ def render_research_svg(content: dict[str, Any]) -> str:
     return svg_shell(
         "Selected research and publications",
         descriptions,
+        body,
+        width,
+        height,
+    )
+
+
+def render_experience_map(content: dict[str, Any]) -> str:
+    lanes = [
+        ("01", "APPLIED AI", "Agents · retrieval · inference", "#55D6BE"),
+        ("02", "CHEM & BIO", "Cheminformatics · biomanufacturing", "#FFB86B"),
+        ("03", "ROBOTICS", "ROS 2 · vision · edge systems", "#82A8FF"),
+        ("04", "RESEARCH & PRODUCT", "Publications · teaching · product", "#D69BFF"),
+    ]
+    width, height = 1200, 330
+    card_width, card_height, gap, left = 262, 172, 24, 48
+    cards = []
+    for index, (number, title, detail, color) in enumerate(lanes):
+        x = left + index * (card_width + gap)
+        cards.append(
+            f"""
+  <g>
+    <rect x="{x}" y="92" width="{card_width}" height="{card_height}" rx="20" fill="{PANEL}" stroke="{GRID}"/>
+    <rect class="card-accent" x="{x}" y="92" width="{card_width}" height="4" rx="2" fill="{color}"/>
+    <circle cx="{x + card_width - 30}" cy="123" r="18" fill="{color}" fill-opacity=".1" stroke="{color}" stroke-opacity=".55"/>
+    <text x="{x + card_width - 30}" y="127" class="mono" font-size="10" fill="{color}" text-anchor="middle">{number}</text>
+    <text x="{x + 22}" y="142" class="mono" font-size="10" fill="{color}" letter-spacing="1">{esc(title)}</text>
+    <text x="{x + 22}" y="177" class="sans" font-size="16" font-weight="700" fill="{TEXT}">{esc(detail.split(' · ')[0])}</text>
+    <text x="{x + 22}" y="202" class="sans" font-size="13" fill="{MUTED}">{esc(' · '.join(detail.split(' · ')[1:]))}</text>
+    <path d="M{x + 22} 226H{x + card_width - 22}" stroke="{GRID}" stroke-width="1"/>
+    <circle class="pulse" cx="{x + 24}" cy="247" r="4" fill="{color}"/>
+    <text x="{x + 38}" y="251" class="mono" font-size="9" fill="#AFC1D4">SOURCE-LINKED WORK</text>
+  </g>"""
+        )
+    body = f"""
+  <defs>
+    <linearGradient id="map-wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101826"/>
+      <stop offset="1" stop-color="#142337"/>
+    </linearGradient>
+  </defs>
+  <rect width="{width}" height="{height}" rx="24" fill="url(#map-wash)"/>
+  <text x="48" y="38" class="mono" font-size="12" fill="{ACCENT}" letter-spacing="1.6">ONE PROFILE · FOUR CONNECTED LANES</text>
+  <text x="48" y="63" class="sans" font-size="14" fill="{MUTED}">A visual index of the work represented across roles, research, and public projects.</text>
+  <path class="flow-trace" d="M85 80H1110" stroke="{ACCENT}" stroke-width="2" fill="none" opacity=".68"/>
+  <circle class="signal" cx="85" cy="80" r="4" fill="#9CF5E4"/>
+  {''.join(cards)}
+  <text x="1150" y="306" class="mono" font-size="9" fill="#8297AC" text-anchor="end">SELECT A LINK IN THE README TO EXPLORE EACH AREA</text>
+"""
+    return svg_shell(
+        f"{content['name']} — connected work areas",
+        "Four source-linked areas represented in the profile: applied AI, chemical and biological engineering, robotics, and research and product work.",
         body,
         width,
         height,
@@ -506,6 +599,8 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 <p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
 
+<p align="center"><a href="{PAGES_URL}"><img src="{RAW_BASE}/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
+
 ## Selected work
 
 {featured_table}
@@ -567,6 +662,7 @@ def render_all(
         "profile/hero.svg": render_hero(content),
         "profile/evidence.svg": render_evidence(content),
         "profile/research.svg": render_research_svg(content),
+        "profile/experience-map.svg": render_experience_map(content),
         "profile/approach.svg": render_approach(content),
     }
     for project in content["projects"]:

@@ -22,6 +22,10 @@ const categoryLabels: Record<ProfileRecordCategory, string> = {
   education: "Education",
 };
 
+function yearForRecord(record: ProfileRecord) {
+  return record.date?.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? "Undated";
+}
+
 function matchesRecord(record: ProfileRecord, query: string) {
   const searchable = [
     record.title,
@@ -41,6 +45,7 @@ function matchesRecord(record: ProfileRecord, query: string) {
 export default function ResearchSection() {
   const [selectedFilter, setSelectedFilter] = useState<(typeof filters)[number]["id"]>("all");
   const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"cards" | "timeline">("cards");
   const [copyFeedback, setCopyFeedback] = useState("");
   const reduced = useReducedMotion();
   const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -69,6 +74,19 @@ export default function ResearchSection() {
       ),
     [normalizedQuery],
   );
+
+  const timelineGroups = useMemo(() => {
+    const groups = new Map<string, ProfileRecord[]>();
+    for (const record of visibleRecords) {
+      const year = yearForRecord(record);
+      groups.set(year, [...(groups.get(year) ?? []), record]);
+    }
+    return [...groups.entries()].sort(([left], [right]) => {
+      if (left === "Undated") return 1;
+      if (right === "Undated") return -1;
+      return Number(right) - Number(left);
+    });
+  }, [visibleRecords]);
 
   const copyCitation = async (record: ProfileRecord) => {
     if (!record.citation) return;
@@ -144,6 +162,26 @@ export default function ResearchSection() {
             placeholder="Search titles, organizations, or authors"
           />
         </label>
+        <div
+          className="profile-records__view-switch"
+          role="group"
+          aria-label="Choose record layout"
+        >
+          <button
+            type="button"
+            aria-pressed={viewMode === "cards"}
+            onClick={() => setViewMode("cards")}
+          >
+            Card view
+          </button>
+          <button
+            type="button"
+            aria-pressed={viewMode === "timeline"}
+            onClick={() => setViewMode("timeline")}
+          >
+            Timeline view
+          </button>
+        </div>
       </div>
 
       <div className="profile-records__status">
@@ -161,69 +199,151 @@ export default function ResearchSection() {
       </div>
 
       {visibleRecords.length > 0 ? (
-        <motion.div className="profile-record-grid" layout>
-          <AnimatePresence initial={false} mode="popLayout">
-            {visibleRecords.map((record, index) => (
-              <motion.article
-                key={record.id}
-                className={`profile-record-card profile-record-card--${record.category}`}
-                layout
-                initial={reduced ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduced ? undefined : { opacity: 0, y: 8 }}
-                transition={{
-                  duration: reduced ? 0 : 0.24,
-                  delay: reduced ? 0 : Math.min(index % 4, 3) * 0.035,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                <div className="profile-record-card__top">
-                  <span className="profile-record-card__category">
-                    {categoryLabels[record.category]}
-                  </span>
-                  {record.date && (
-                    <span className="profile-record-card__date">{record.date}</span>
-                  )}
+        <AnimatePresence initial={false} mode="wait">
+          {viewMode === "cards" ? (
+            <motion.div
+              key="cards"
+              className="profile-record-grid"
+              layout
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: reduced ? 0 : 0.2 }}
+            >
+              <AnimatePresence initial={false} mode="popLayout">
+                {visibleRecords.map((record, index) => (
+                  <motion.article
+                    key={record.id}
+                    className={`profile-record-card profile-record-card--${record.category}`}
+                    layout
+                    initial={reduced ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduced ? undefined : { opacity: 0, y: 8 }}
+                    transition={{
+                      duration: reduced ? 0 : 0.24,
+                      delay: reduced ? 0 : Math.min(index % 4, 3) * 0.035,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <div className="profile-record-card__top">
+                      <span className="profile-record-card__category">
+                        {categoryLabels[record.category]}
+                      </span>
+                      {record.date && (
+                        <span className="profile-record-card__date">{record.date}</span>
+                      )}
+                    </div>
+                    {record.kind && (
+                      <span className="profile-record-card__kind">{record.kind}</span>
+                    )}
+                    <h3>{record.title}</h3>
+                    <p className="profile-record-card__organization">{record.organization}</p>
+                    {record.authors && (
+                      <p className="profile-record-card__authors">
+                        <strong>Authors</strong> {record.authors}
+                      </p>
+                    )}
+                    <p className="profile-record-card__summary">{record.summary}</p>
+                    <div className="profile-record-card__links">
+                      {record.links.map((link) => (
+                        <a
+                          key={`${record.id}-${link.href}`}
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${link.label} for ${record.title}`}
+                        >
+                          {link.label}
+                          <ArrowUpRight aria-hidden="true" size={13} />
+                        </a>
+                      ))}
+                      {record.citation && (
+                        <button
+                          type="button"
+                          onClick={() => void copyCitation(record)}
+                          aria-label={`Copy citation for ${record.title}`}
+                        >
+                          <Copy aria-hidden="true" size={13} />
+                          Copy citation
+                        </button>
+                      )}
+                    </div>
+                  </motion.article>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          ) : (
+            <motion.section
+              key="timeline"
+              className="profile-timeline"
+              aria-label="Career and research timeline"
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: reduced ? 0 : 0.2 }}
+            >
+              {timelineGroups.map(([year, records]) => (
+                <div className="profile-timeline__group" key={year}>
+                  <div className="profile-timeline__year">
+                    <strong>{year === "Undated" ? "No source date" : year}</strong>
+                    <span>{records.length} {records.length === 1 ? "record" : "records"}</span>
+                  </div>
+                  <div className="profile-timeline__events">
+                    {records.map((record, index) => (
+                      <motion.article
+                        key={record.id}
+                        className={`profile-timeline__event profile-timeline__event--${record.category}`}
+                        initial={reduced ? false : { opacity: 0, x: 12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: reduced ? 0 : 0.28,
+                          delay: reduced ? 0 : Math.min(index, 4) * 0.045,
+                        }}
+                      >
+                        <div className="profile-timeline__event-top">
+                          <span>{categoryLabels[record.category]}</span>
+                          {record.date && <time>{record.date}</time>}
+                        </div>
+                        <h3>{record.title}</h3>
+                        <p className="profile-timeline__organization">{record.organization}</p>
+                        <p className="profile-timeline__summary">{record.summary}</p>
+                        {record.authors && (
+                          <p className="profile-timeline__authors">
+                            <strong>Authors</strong> {record.authors}
+                          </p>
+                        )}
+                        <div className="profile-timeline__links">
+                          {record.links.map((link) => (
+                            <a
+                              key={`${record.id}-${link.href}`}
+                              href={link.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`${link.label} for ${record.title}`}
+                            >
+                              {link.label}
+                              <ArrowUpRight aria-hidden="true" size={12} />
+                            </a>
+                          ))}
+                          {record.citation && (
+                            <button
+                              type="button"
+                              onClick={() => void copyCitation(record)}
+                              aria-label={`Copy citation for ${record.title}`}
+                            >
+                              <Copy aria-hidden="true" size={12} />
+                              Copy citation
+                            </button>
+                          )}
+                        </div>
+                      </motion.article>
+                    ))}
+                  </div>
                 </div>
-                {record.kind && (
-                  <span className="profile-record-card__kind">{record.kind}</span>
-                )}
-                <h3>{record.title}</h3>
-                <p className="profile-record-card__organization">{record.organization}</p>
-                {record.authors && (
-                  <p className="profile-record-card__authors">
-                    <strong>Authors</strong> {record.authors}
-                  </p>
-                )}
-                <p className="profile-record-card__summary">{record.summary}</p>
-                <div className="profile-record-card__links">
-                  {record.links.map((link) => (
-                    <a
-                      key={`${record.id}-${link.href}`}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${link.label} for ${record.title}`}
-                    >
-                      {link.label}
-                      <ArrowUpRight aria-hidden="true" size={13} />
-                    </a>
-                  ))}
-                  {record.citation && (
-                    <button
-                      type="button"
-                      onClick={() => void copyCitation(record)}
-                      aria-label={`Copy citation for ${record.title}`}
-                    >
-                      <Copy aria-hidden="true" size={13} />
-                      Copy citation
-                    </button>
-                  )}
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              ))}
+            </motion.section>
+          )}
+        </AnimatePresence>
       ) : (
         <div className="empty-state profile-records__empty">
           <p>No career or research records match that search.</p>

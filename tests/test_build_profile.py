@@ -68,6 +68,22 @@ class ProfileBuilderTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertNotIn(text, readme)
 
+    def test_github_profile_uses_native_interaction_and_visual_index(self) -> None:
+        readme = self.outputs["README.md"]
+        self.assertIn("<details>", readme)
+        self.assertIn('href="https://amdeep.github.io/AmDeep/"', readme)
+        self.assertIn("profile/experience-map.svg", readme)
+        self.assertIn("profile/hero.svg", readme)
+        self.assertIn("profile/research.svg", readme)
+
+        hero = self.outputs["profile/hero.svg"]
+        experience_map = self.outputs["profile/experience-map.svg"]
+        for marker in ("orbit-ring", "flow-trace", "float-node", "prefers-reduced-motion"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, hero)
+        self.assertIn("flow-trace", experience_map)
+        self.assertIn("RESEARCH &amp; PRODUCT", experience_map)
+
     def test_all_readme_svg_references_are_generated(self) -> None:
         readme = self.outputs["README.md"]
         referenced = re.findall(

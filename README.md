@@ -10,6 +10,8 @@ I build AI and engineering systems that are easier to inspect, test, and trust�
 
 <p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
 
+<p align="center"><a href="https://amdeep.github.io/AmDeep/"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
+
 ## Selected work
 
 <table>
