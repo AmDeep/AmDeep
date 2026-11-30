@@ -862,7 +862,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={motionPaused ? "always" : "user"}>
     <div
       className="app-shell"
       id="top"

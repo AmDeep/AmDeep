@@ -1,6 +1,6 @@
 # Amardeep Singh
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/hero.svg" alt="Amardeep Singh, Applied AI engineer &amp; researcher working across applied AI, chemical engineering, research, and robotics in Toronto, Canada." width="100%"/></p>
+<p align="center"><img src="profile/hero.svg" alt="Amardeep Singh, Applied AI engineer &amp; researcher working across applied AI, chemical engineering, research, and robotics in Toronto, Canada." width="100%"/></p>
 
 I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.
 
@@ -10,34 +10,36 @@ I build AI and engineering systems that are easier to inspect, test, and trust�
 
 <p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
 
+<p align="center"><a href="https://amdeep.github.io/AmDeep/"><img src="profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
+
 ## Selected work
 
 <table>
-<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/AIAgents"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-agent-systems.svg" alt="Agent Systems Labs: 12 independent Python labs. Runnable patterns for reliable agent systems, organized as independent packages." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/AIAgents">Agent Systems Labs</a></strong><br/>Runnable patterns for reliable agent systems, organized as independent packages.<br/><em>Evidence:</em> Per-lab tests, architecture notes, and demo evidence.</p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/RAGSystemLabs"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-retrieval-labs.svg" alt="RAG Systems Labs: 15 focused projects. Retrieval engineering experiments that make system choices easier to compare." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/RAGSystemLabs">RAG Systems Labs</a></strong><br/>Retrieval engineering experiments that make system choices easier to compare.<br/><em>Evidence:</em> Local fixtures, tests, and injectable model/service dependencies.</p></td></tr>
-<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/inference-serving-portfolio"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-inference-portfolio.svg" alt="Inference Systems Portfolio: 12-stage portfolio. Inference and serving patterns paired with reproducible experiments." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/inference-serving-portfolio">Inference Systems Portfolio</a></strong><br/>Inference and serving patterns paired with reproducible experiments.<br/><em>Evidence:</em> Benchmark evidence, assumptions, limitations, and follow-up work.</p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-ros2-navigation.svg" alt="ROS 2 + vLLM Navigation Bridge: Semantic planning · bounded control. Turns a mission into structured waypoints for a deterministic local controller." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge">ROS 2 + vLLM Navigation Bridge</a></strong><br/>Turns a mission into structured waypoints for a deterministic local controller.<br/><em>Evidence:</em> Bounded Twist output and replay-focused safety checks.</p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/AIAgents"><img src="profile/project-agent-systems.svg" alt="Agent Systems Labs: 12 independent Python labs. Runnable patterns for reliable agent systems, organized as independent packages." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/AIAgents">Agent Systems Labs</a></strong><br/>Runnable patterns for reliable agent systems, organized as independent packages.<br/><em>Evidence:</em> Per-lab tests, architecture notes, and demo evidence.</p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/RAGSystemLabs"><img src="profile/project-retrieval-labs.svg" alt="RAG Systems Labs: 15 focused projects. Retrieval engineering experiments that make system choices easier to compare." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/RAGSystemLabs">RAG Systems Labs</a></strong><br/>Retrieval engineering experiments that make system choices easier to compare.<br/><em>Evidence:</em> Local fixtures, tests, and injectable model/service dependencies.</p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/inference-serving-portfolio"><img src="profile/project-inference-portfolio.svg" alt="Inference Systems Portfolio: 12-stage portfolio. Inference and serving patterns paired with reproducible experiments." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/inference-serving-portfolio">Inference Systems Portfolio</a></strong><br/>Inference and serving patterns paired with reproducible experiments.<br/><em>Evidence:</em> Benchmark evidence, assumptions, limitations, and follow-up work.</p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge"><img src="profile/project-ros2-navigation.svg" alt="ROS 2 + vLLM Navigation Bridge: Semantic planning · bounded control. Turns a mission into structured waypoints for a deterministic local controller." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge">ROS 2 + vLLM Navigation Bridge</a></strong><br/>Turns a mission into structured waypoints for a deterministic local controller.<br/><em>Evidence:</em> Bounded Twist output and replay-focused safety checks.</p></td></tr>
 </table>
 
 <details>
 <summary>More robotics and edge projects</summary>
 
-<a href="https://github.com/AmDeep/manipulation-vllm-safety-gateway"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-manipulation-gateway.svg" alt="Manipulation Safety Gateway: Typed targets · explicit rejection. A robot-arm planning boundary for validating proposed joint targets." width="100%"/></a>
+<a href="https://github.com/AmDeep/manipulation-vllm-safety-gateway"><img src="profile/project-manipulation-gateway.svg" alt="Manipulation Safety Gateway: Typed targets · explicit rejection. A robot-arm planning boundary for validating proposed joint targets." width="100%"/></a>
 
 **<a href="https://github.com/AmDeep/manipulation-vllm-safety-gateway">Manipulation Safety Gateway</a>** — A robot-arm planning boundary for validating proposed joint targets. **Evidence:** Out-of-limit proposals are rejected; actuator limits remain deterministic.
 
-<a href="https://github.com/AmDeep/edge-vision-vllm-inspector"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-edge-vision.svg" alt="Edge Vision Inspector: Edge capture · offline replay. An inspection pipeline that keeps capture metadata and robot state explicit." width="100%"/></a>
+<a href="https://github.com/AmDeep/edge-vision-vllm-inspector"><img src="profile/project-edge-vision.svg" alt="Edge Vision Inspector: Edge capture · offline replay. An inspection pipeline that keeps capture metadata and robot state explicit." width="100%"/></a>
 
 **<a href="https://github.com/AmDeep/edge-vision-vllm-inspector">Edge Vision Inspector</a>** — An inspection pipeline that keeps capture metadata and robot state explicit. **Evidence:** Semantic interpretation is optional; replay runs without a live model.
 
-<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-fleet-telemetry.svg" alt="Fleet Telemetry &amp; vLLM Ops: Replayable fleet health · grounded copilot. Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts." width="100%"/></a>
+<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops"><img src="profile/project-fleet-telemetry.svg" alt="Fleet Telemetry &amp; vLLM Ops: Replayable fleet health · grounded copilot. Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts." width="100%"/></a>
 
 **<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops">Fleet Telemetry &amp; vLLM Ops</a>** — Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts. **Evidence:** Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements.
 
-<a href="https://github.com/AmDeep/edge-imu-anomaly"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/project-edge-imu.svg" alt="Edge IMU Anomaly Detector: Windowed IMU features · deterministic scores. Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary." width="100%"/></a>
+<a href="https://github.com/AmDeep/edge-imu-anomaly"><img src="profile/project-edge-imu.svg" alt="Edge IMU Anomaly Detector: Windowed IMU features · deterministic scores. Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary." width="100%"/></a>
 
 **<a href="https://github.com/AmDeep/edge-imu-anomaly">Edge IMU Anomaly Detector</a>** — Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary. **Evidence:** CSV replay, JSONL output, CPU fallback, and runtime capability reporting.
 </details>
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
+<p align="center"><img src="profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
 
 ## Career
 
@@ -71,7 +73,7 @@ Role titles and dates follow the linked public profile; overlapping entries are 
 
 ## Publications
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/research.svg" alt="Four source-verified research records: one Data article, two clearly labeled arXiv preprints, and one Journal of Physics: Conference Series paper." width="100%"/></p>
+<p align="center"><img src="profile/research.svg" alt="Four source-verified research records: one Data article, two clearly labeled arXiv preprints, and one Journal of Physics: Conference Series paper." width="100%"/></p>
 
 My published work spans AI identity and digital traces, computer vision for microplastics, biofuel process optimization, and fluid simulation. Each record below links to its publisher or repository and keeps its publication type explicit.
 
@@ -103,13 +105,13 @@ Only these four records were matched to publisher or repository pages in this re
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/metrics.svg?v=20261130T060212Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
+<p align="center"><img src="profile/metrics.svg?v=20261130T060212Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
 <sub>Metrics cover owned public non-fork repositories and refresh through a best-effort scheduled workflow; they are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/approach.svg" alt="Engineering approach: gather context, produce a structured proposal, validate it, then verify with tests or replay." width="100%"/></p>
+<p align="center"><img src="profile/approach.svg" alt="Engineering approach: gather context, produce a structured proposal, validate it, then verify with tests or replay." width="100%"/></p>
 
 - Keep model outputs structured and inspectable.
 - Validate proposals before they cross a tool or actuator boundary.
