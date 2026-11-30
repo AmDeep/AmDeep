@@ -65,6 +65,59 @@ describe("portfolio dashboard", () => {
     expect(screen.getByText(/Recent activity counts repositories/i)).toBeInTheDocument();
   });
 
+  it("shows source-linked experience, publications, and project milestones", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+
+    const research = screen.getByRole("region", { name: "A track record you can follow." });
+    expect(within(research).getByText("LLM Engineer")).toBeInTheDocument();
+    expect(within(research).getByText("Neural Engineering Lead")).toBeInTheDocument();
+    expect(within(research).getByText("Themis · AI-assisted legal document drafting")).toBeInTheDocument();
+    expect(within(research).getByText("PAiNT: Perspective-Aware AI Identity and Narrative Toolkit for Generating Labeled Digital Footprints")).toBeInTheDocument();
+    expect(within(research).getByRole("link", { name: /Publisher article for PAiNT/ })).toHaveAttribute(
+      "href",
+      "https://www.mdpi.com/2306-5729/11/7/163",
+    );
+  });
+
+  it("filters and searches source-linked career and publication records", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const research = screen.getByRole("region", { name: "A track record you can follow." });
+
+    fireEvent.click(within(research).getByRole("button", { name: /Publications/ }));
+    expect(within(research).getByText("arXiv:2307.16289")).toBeInTheDocument();
+    expect(within(research).queryByText("UHN OpenLab")).not.toBeInTheDocument();
+    expect(within(research).getByText("4 of 22 records shown")).toBeInTheDocument();
+
+    fireEvent.change(
+      within(research).getByRole("searchbox", { name: /Search career and research records/ }),
+      { target: { value: "coffee" } },
+    );
+    expect(within(research).getByText("Simulation Of Coffee Stain Effects Using ANSYS Fluent")).toBeInTheDocument();
+    expect(within(research).getByText("1 of 22 records shown")).toBeInTheDocument();
+  });
+
+  it("copies a publication citation and recovers from empty research filters", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    render(<App dataset={dataset as PortfolioData} />);
+    const research = screen.getByRole("region", { name: "A track record you can follow." });
+
+    fireEvent.click(within(research).getByRole("button", { name: /Copy citation for PAiNT/ }));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("10.3390/data11070163"));
+    expect(await within(research).findByText(/Citation copied for PAiNT/)).toBeInTheDocument();
+
+    fireEvent.change(
+      within(research).getByRole("searchbox", { name: /Search career and research records/ }),
+      { target: { value: "not a real record" } },
+    );
+    expect(within(research).getByText("No career or research records match that search.")).toBeInTheDocument();
+    fireEvent.click(within(research).getByRole("button", { name: "Reset record filters" }));
+    expect(within(research).getByText("22 of 22 records shown")).toBeInTheDocument();
+  });
+
   it("changes the recent-push window without changing source data", async () => {
     render(<App dataset={dataset as PortfolioData} />);
     const snapshot = (dataset as PortfolioData).snapshot;
