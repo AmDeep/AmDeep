@@ -52,7 +52,7 @@ My background spans applied AI, chemical engineering, and biomanufacturing. The 
 
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/metrics.svg?v=20261130T041826Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/metrics.svg?v=20261130T052714Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
 <sub>Metrics cover owned public non-fork repositories. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
