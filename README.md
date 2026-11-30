@@ -1,12 +1,14 @@
 # Amardeep Singh
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/hero.svg" alt="Amardeep Singh, Applied AI engineer focused on retrieval, agents, inference, and robotics in Toronto, Canada." width="100%"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/hero.svg" alt="Amardeep Singh, Applied AI engineer &amp; researcher working across applied AI, chemical engineering, research, and robotics in Toronto, Canada." width="100%"/></p>
 
-I build AI systems that are easier to inspect, test, and trust—from retrieval and agent workflows to bounded robotics interfaces.
+I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.
 
-**Toronto, Canada · Retrieval · agent systems · inference · robotics**
+**Toronto, Canada · LLMs · chemical engineering · robotics · biomanufacturing**
 
-<a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://www.omdena.com/">Omdena</a>
+<a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://amdeep.github.io/AmDeep/">Interactive portfolio</a>
+
+<p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
 
 ## Selected work
 
@@ -37,24 +39,73 @@ I build AI systems that are easier to inspect, test, and trust—from retrieval 
 
 <p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
 
-## Research & career
+## Career
 
-My background spans applied AI, chemical engineering, and biomanufacturing. The source-linked timeline covers roles across UHN OpenLab, Binoloop, Great Learning, BioSyft, Ultraceuticals, RBC, Circa, Omdena, Nurovo, and earlier teams. Titles and dates link back to the public profile or organization page.
+**Current public role listings:** <a href="https://www.linkedin.com/in/a-s-70a471a3/">UHN OpenLab — LLM Engineer</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">Binoloop — Technical Project Manager</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">Great Learning — Instructor</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">Ultraceuticals / Fortem Biosciences — Cheminformatics · ML Engineer Lead</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">Omdena — Machine Learning Engineer</a>
 
-**Selected publications:** <a href="https://doi.org/10.3390/data11070163">PAiNT · Data (2026)</a> · <a href="https://arxiv.org/abs/2307.16289">Edge-based microplastic detection · arXiv (2023)</a> · <a href="https://arxiv.org/abs/2308.00717">Biofuel process optimization · arXiv (2023)</a> · <a href="https://doi.org/10.1088/1742-6596/1276/1/012004">Coffee-stain simulation · IOP (2019)</a>
+Role titles and dates follow the linked public profile; overlapping entries are shown as listed, not as a claim that each role was full-time. Nurovo’s team page does not give a date range.
 
-**Project milestone:** <a href="https://chem-eng.utoronto.ca/news/cheme-students-take-home-top-prizes-at-hatcherys-2020-demo-day">Themis co-founder</a>; The University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.
+<details>
+<summary>Full source-linked career history · 11 role listings</summary>
 
-<p><a href="https://amdeep.github.io/AmDeep/#research"><strong>Explore the interactive career, projects, and publications timeline →</strong></a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a></p>
+- **LLM Engineer** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">UHN OpenLab</a> · Dec 2025 – Present. RAG-enhanced conversation tools, evaluation benchmarks, and multimodal input/output work with research and medical teams. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Technical Project Manager** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">Binoloop</a> · Jan 2025 – Present. Product coordination, user flows, technical documentation, and AI/ML work. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Instructor** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">Great Learning</a> · Dec 2024 – Present. Instruction and project mentoring across Python, ML, RAG/LLMs, computer vision, MLOps, and agentic AI. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Research &amp; Development Engineer** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">BioSyft</a> · Dec 2024 – May 2026. R&amp;D, data analysis, testing, ML/AI, and technical documentation. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Founding Data Scientist** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">Umbo Energy</a> · Nov 2024 – Feb 2025. Role title and dates follow the public LinkedIn entry. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Head of Engineering** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">nurtur</a> · Feb 2024 – Dec 2024. Role title and dates follow the public LinkedIn entry. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Cheminformatics · ML Engineer Lead** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">Ultraceuticals / Fortem Biosciences</a> · Jan 2022 – Present. Drug-discovery and docking methods, computational chemistry, and code modules. The company team page separately uses “AI Alchemist.” (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://www.ultraceuticals.in/about#team">Company team page</a>)
+- **Data Engineer** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">RBC</a> · Jan 2022 – Nov 2024. Airflow workflows, automation, operational data work, and documentation. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Head of Product** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">Circa</a> · Dec 2021 – Oct 2023. Product development and software related to lifecycle, energy, and carbon analysis. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Machine Learning Engineer** — <a href="https://www.linkedin.com/in/a-s-70a471a3/">Omdena</a> · Jan 2020 – Present. ML/data projects, data collection and cleaning, research, and pipeline generation. (<a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a>)
+- **Neural Engineering Lead** — <a href="https://nurovo.com/development-team">Nurovo</a> · Dates not listed. Listed on the development-team page; no tenure dates or responsibilities are provided there. (<a href="https://nurovo.com/development-team">Company team page</a>)
+
+</details>
+
+### Education
+
+- **MEng · Chemical Engineering &amp; Applied Chemistry**, <a href="https://chem-eng.utoronto.ca/news/grad-shout-out-amardeep-singh/">University of Toronto</a> — Biomanufacturing emphasis; described in the 2021 graduate spotlight.
+- **Bachelor of Engineering**, <a href="https://www.linkedin.com/in/a-s-70a471a3/">University of Toronto</a> — Degree and institution as listed on LinkedIn.
+- **Bachelor of Engineering**, <a href="https://www.linkedin.com/in/a-s-70a471a3/">BITS Pilani, Dubai Campus</a> — Degree and institution as listed on LinkedIn.
+
+
+## Publications
+
+<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/research.svg" alt="Four source-verified research records: one Data article, two clearly labeled arXiv preprints, and one Journal of Physics: Conference Series paper." width="100%"/></p>
+
+My published work spans AI identity and digital traces, computer vision for microplastics, biofuel process optimization, and fluid simulation. Each record below links to its publisher or repository and keeps its publication type explicit.
+
+- **PAiNT: Perspective-Aware AI Identity and Narrative Toolkit for Generating Labeled Digital Footprints** — *Data · 11(7), 163 · 2026* · Research article. J. Shin et al.; Amardeep Singh is a coauthor. <a href="https://www.mdpi.com/2306-5729/11/7/163">Publisher article</a> · <a href="https://doi.org/10.3390/data11070163">DOI</a>
+- **Implementing Edge Based Object Detection For Microplastic Debris** — *arXiv:2307.16289 · 2023* · Preprint · course report. Amardeep Singh, Charles Jia, and Donald Kirk. <a href="https://arxiv.org/abs/2307.16289">arXiv record</a> · <a href="https://doi.org/10.48550/arXiv.2307.16289">DOI</a>
+- **The Study and Optimization Of Production/Fermentation Processes In Biofuel Production** — *arXiv:2308.00717 · 2023* · Preprint. Amardeep Singh. <a href="https://arxiv.org/abs/2308.00717">arXiv record</a> · <a href="https://doi.org/10.48550/arXiv.2308.00717">DOI</a>
+- **Simulation Of Coffee Stain Effects Using ANSYS Fluent** — *Journal of Physics: Conference Series · 1276(1), 012004 · 2019* · Conference-series paper. Amardeep Singh. <a href="https://iopscience.iop.org/article/10.1088/1742-6596/1276/1/012004">IOP publisher</a> · <a href="https://doi.org/10.1088/1742-6596/1276/1/012004">DOI</a>
+
+Only these four records were matched to publisher or repository pages in this review; Google Scholar may list additional entries. <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Open the full Google Scholar profile</a>.
+
+<p><a href="https://amdeep.github.io/AmDeep/#research"><strong>Explore the interactive profile archive →</strong></a></p>
+
+## Projects & recognition
+
+- **<a href="https://chem-eng.utoronto.ca/news/cheme-students-take-home-top-prizes-at-hatcherys-2020-demo-day">Themis co-founder</a>:** The University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.
+- **<a href="https://www.greenforcare.eu/joing4c/amardeep-singh/">R42 · SuperBio ML platform MVP</a>:** Green4C’s profile describes work toward an automated ML platform MVP for biology researchers. _(Profile-hosted account)_
+
+<details>
+<summary>Earlier portfolio project listings · no award claims included</summary>
+
+- **Altereco** — Earlier portfolio listing: sustainable-finance application focused on greener shopping alternatives. (<a href="https://amdeep.github.io/">earlier portfolio</a>)
+- **Snowbirds Travel Assistant** — Earlier portfolio listing: travel-assistant concept designed for snowbirds. (<a href="https://amdeep.github.io/">earlier portfolio</a>)
+
+</details>
 
 
 ## Live repository signals
 
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
+<p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/metrics.svg?v=20261130T052714Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
-<sub>Metrics cover owned public non-fork repositories. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
+<sub>Metrics cover owned public non-fork repositories and refresh through a best-effort scheduled workflow; they are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
@@ -67,13 +118,14 @@ My background spans applied AI, chemical engineering, and biomanufacturing. The 
 ## Areas of focus
 
 **Applied AI:** agent systems · retrieval-augmented generation · inference and serving<br/>
+**Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
 **Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
 
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 
 ## Looking for
 
-Interested in applied AI, retrieval, inference, and robotics problems where reliability matters.
+Interested in opportunities that combine applied AI, research, and engineering.
 
 ---
 

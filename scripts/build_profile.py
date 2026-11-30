@@ -48,6 +48,8 @@ def validate_content(content: dict[str, Any]) -> None:
         "headline",
         "subheadline",
         "intro",
+        "career",
+        "education",
         "projects",
         "research",
     )
@@ -55,7 +57,15 @@ def validate_content(content: dict[str, Any]) -> None:
     if missing:
         raise ValueError(f"Missing required profile fields: {', '.join(missing)}")
     research = content["research"]
-    for key in ("summary", "publications", "milestone", "timeline_url", "scholar_url"):
+    for key in (
+        "summary",
+        "publications",
+        "milestone",
+        "additional_milestones",
+        "portfolio_archive_projects",
+        "timeline_url",
+        "scholar_url",
+    ):
         if not research.get(key):
             raise ValueError(f"Research profile is missing {key}.")
     if not research["publications"]:
@@ -67,6 +77,51 @@ def validate_content(content: dict[str, Any]) -> None:
     for key in ("timeline_url", "scholar_url"):
         if not research[key].startswith("https://"):
             raise ValueError(f"Research {key} must use HTTPS.")
+    if len(content["career"]) < 11:
+        raise ValueError("The public career record is incomplete; expected 11 source-linked roles.")
+    for role in content["career"]:
+        for key in ("organization", "role", "dates", "summary", "source_url", "source_label"):
+            if not role.get(key):
+                raise ValueError(f"Career role is missing {key}: {role.get('organization', 'unknown')}")
+        for key in ("source_url", "secondary_url"):
+            if role.get(key) and not role[key].startswith("https://"):
+                raise ValueError(f"Career source links must use HTTPS: {role['organization']}")
+    if not content["education"]:
+        raise ValueError("At least one education record is required.")
+    for education in content["education"]:
+        for key in ("degree", "institution", "note", "source_url"):
+            if not education.get(key):
+                raise ValueError(f"Education record is missing {key}.")
+        if not education["source_url"].startswith("https://"):
+            raise ValueError("Education source links must use HTTPS.")
+    for publication in research["publications"]:
+        for key in (
+            "title",
+            "short_title",
+            "label",
+            "year",
+            "kind",
+            "authors",
+            "record_label",
+            "summary",
+            "doi_url",
+        ):
+            if not publication.get(key):
+                raise ValueError(f"Publication record is missing {key}.")
+        for key in ("url", "doi_url"):
+            if not publication[key].startswith("https://"):
+                raise ValueError("Publication links must use HTTPS.")
+    milestone_records = [research["milestone"], *research["additional_milestones"]]
+    for milestone in milestone_records:
+        if not milestone.get("label") or not milestone.get("detail"):
+            raise ValueError("Every project milestone needs a label and evidence-based summary.")
+        if not milestone.get("url", "").startswith("https://"):
+            raise ValueError("Milestone source links must use HTTPS.")
+    for project in research["portfolio_archive_projects"]:
+        if not project.get("title") or not project.get("detail"):
+            raise ValueError("Earlier project listings need a title and source description.")
+        if not project.get("url", "").startswith("https://"):
+            raise ValueError("Earlier portfolio links must use HTTPS.")
     projects = content["projects"]
     if not projects:
         raise ValueError("At least one featured project is required.")
@@ -100,9 +155,11 @@ def svg_shell(title: str, description: str, body: str, width: int, height: int) 
   <style>
     .sans{{font-family:Inter,'Segoe UI',Arial,sans-serif}}
     .mono{{font-family:'SFMono-Regular',Consolas,monospace}}
-    .signal{{opacity:.85}}
-    .pulse{{opacity:.82}}
+    .signal{{opacity:.85;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.2s ease-in-out infinite}}
+    .pulse{{opacity:.82;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.8s ease-in-out infinite}}
     .card-accent{{opacity:.9}}
+    @keyframes signal-beat{{0%,100%{{opacity:.45;transform:scale(.88)}}50%{{opacity:1;transform:scale(1.16)}}}}
+    @media (prefers-reduced-motion: reduce){{.signal,.pulse,.card-accent{{animation:none!important}}}}
   </style>
   {body}
 </svg>
@@ -148,7 +205,7 @@ def render_hero(content: dict[str, Any]) -> str:
 """
     return svg_shell(
         f"{content['name']} — {content['headline']}",
-        "A visual summary of applied AI work across retrieval, agent systems, inference, and robotics, with validation before action.",
+        "A visual summary of applied AI, chemical engineering, research, and robotics work, with validation before action.",
         body,
         1200,
         340,
@@ -181,6 +238,56 @@ def render_evidence(content: dict[str, Any]) -> str:
     return svg_shell(
         "Project scope evidence",
         "Documented project counts: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio. These are repository scope counts, not deployment metrics.",
+        body,
+        width,
+        height,
+    )
+
+
+def render_research_svg(content: dict[str, Any]) -> str:
+    publications = content["research"]["publications"]
+    width, height = 1200, 430
+    card_width, card_height = 532, 156
+    left, top, column_gap, row_gap = 52, 72, 32, 24
+    colors = ["#55D6BE", "#82A8FF", "#FFB86B", "#D69BFF"]
+    cards = []
+    for index, publication in enumerate(publications):
+        column = index % 2
+        row = index // 2
+        x = left + column * (card_width + column_gap)
+        y = top + row * (card_height + row_gap)
+        color = colors[index % len(colors)]
+        cards.append(
+            f"""
+  <g>
+    <rect x="{x}" y="{y}" width="{card_width}" height="{card_height}" rx="18" fill="{PANEL}" stroke="{GRID}"/>
+    <rect x="{x}" y="{y}" width="5" height="{card_height}" rx="3" fill="{color}"/>
+    <circle class="pulse" cx="{x + card_width - 24}" cy="{y + 24}" r="5" fill="{color}"/>
+    <text x="{x + 22}" y="{y + 30}" class="mono" font-size="11" fill="{color}" letter-spacing="1">{esc(publication['year'])} · {esc(publication['kind'].upper())}</text>
+    <text x="{x + 22}" y="{y + 67}" class="sans" font-size="19" font-weight="700" fill="{TEXT}">{esc(publication['short_title'])}</text>
+    <text x="{x + 22}" y="{y + 98}" class="sans" font-size="13" fill="{MUTED}">{esc(publication['label'])}</text>
+    <text x="{x + 22}" y="{y + 128}" class="sans" font-size="12" fill="{MUTED}">{esc(publication['authors'])}</text>
+  </g>"""
+        )
+    body = f"""
+  <defs>
+    <linearGradient id="research-wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17283E"/>
+      <stop offset="1" stop-color="#101826"/>
+    </linearGradient>
+  </defs>
+  <rect width="{width}" height="{height}" rx="22" fill="url(#research-wash)"/>
+  <text x="52" y="38" class="mono" font-size="12" fill="{ACCENT}" letter-spacing="1.5">RESEARCH · FOUR PRIMARY RECORDS</text>
+  {''.join(cards)}
+  <text x="52" y="416" class="sans" font-size="11" fill="{MUTED}">Preprints are identified as preprints; select a text link in the README for each source.</text>
+"""
+    descriptions = "; ".join(
+        f"{publication['title']} ({publication['label']}, {publication['kind']})"
+        for publication in publications
+    )
+    return svg_shell(
+        "Selected research and publications",
+        descriptions,
         body,
         width,
         height,
@@ -263,25 +370,105 @@ def readme_project_cell(project: dict[str, Any]) -> str:
     )
 
 
-def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -> str:
-    featured = [project for project in content["projects"] if project.get("featured")]
-    supporting = [project for project in content["projects"] if not project.get("featured")]
-    research = content["research"]
-    selected_publications = " · ".join(
-        html_link(publication["url"], publication["label"])
-        for publication in research["publications"]
+def render_career_block(content: dict[str, Any]) -> str:
+    career = content["career"]
+    current = [role for role in career if "Present" in role["dates"]]
+    current_links = " · ".join(
+        html_link(
+            role["source_url"],
+            f"{role['organization']} — {role['role']}",
+        )
+        for role in current
     )
+    role_rows = []
+    for role in career:
+        organization = html_link(role["source_url"], role["organization"])
+        source = html_link(role["source_url"], role["source_label"])
+        secondary = ""
+        if role.get("secondary_url"):
+            secondary = f" · {html_link(role['secondary_url'], role['secondary_label'])}"
+        role_rows.append(
+            f"- **{esc(role['role'])}** — {organization} · {esc(role['dates'])}. "
+            f"{esc(role['summary'])} ({source}{secondary})"
+        )
+    education_rows = "\n".join(
+        f"- **{esc(item['degree'])}**, {html_link(item['source_url'], item['institution'])} — {esc(item['note'])}"
+        for item in content["education"]
+    )
+    return f"""## Career
+
+**Current public role listings:** {current_links}
+
+Role titles and dates follow the linked public profile; overlapping entries are shown as listed, not as a claim that each role was full-time. Nurovo’s team page does not give a date range.
+
+<details>
+<summary>Full source-linked career history · {len(career)} role listings</summary>
+
+{chr(10).join(role_rows)}
+
+</details>
+
+### Education
+
+{education_rows}
+"""
+
+
+def render_publications_block(content: dict[str, Any]) -> str:
+    research = content["research"]
+    publication_rows = []
+    for publication in research["publications"]:
+        publication_rows.append(
+            f"- **{esc(publication['title'])}** — *{esc(publication['label'])}* · "
+            f"{esc(publication['kind'])}. {esc(publication['authors'])}. "
+            f"{html_link(publication['url'], publication['record_label'])} · "
+            f"{html_link(publication['doi_url'], 'DOI')}"
+        )
+    archive_rows = "\n".join(
+        f"- **{esc(project['title'])}** — {esc(project['detail'])} "
+        f"({html_link(project['url'], 'earlier portfolio')})"
+        for project in research["portfolio_archive_projects"]
+    )
+    milestone_rows = []
     milestone = research["milestone"]
-    research_block = f"""## Research & career
+    milestone_rows.append(
+        f"- **{html_link(milestone['url'], milestone['label'])}:** {esc(milestone['detail'])}"
+    )
+    for milestone in research["additional_milestones"]:
+        milestone_rows.append(
+            f"- **{html_link(milestone['url'], milestone['label'])}:** "
+            f"{esc(milestone['detail'])} _({esc(milestone['source_note'])})_"
+        )
+    return f"""## Publications
+
+<p align="center"><img src="{RAW_BASE}/research.svg" alt="Four source-verified research records: one Data article, two clearly labeled arXiv preprints, and one Journal of Physics: Conference Series paper." width="100%"/></p>
 
 {esc(research['summary'])}
 
-**Selected publications:** {selected_publications}
+{chr(10).join(publication_rows)}
 
-**Project milestone:** {html_link(milestone['url'], milestone['label'])}; {esc(milestone['detail'])}
+Only these four records were matched to publisher or repository pages in this review; Google Scholar may list additional entries. <a href="{esc(research['scholar_url'])}">Open the full Google Scholar profile</a>.
 
-<p><a href="{esc(research['timeline_url'])}"><strong>Explore the interactive career, projects, and publications timeline →</strong></a> · {html_link(research['scholar_url'], 'Google Scholar')}</p>
+<p><a href="{esc(research['timeline_url'])}"><strong>Explore the interactive profile archive →</strong></a></p>
+
+## Projects & recognition
+
+{chr(10).join(milestone_rows)}
+
+<details>
+<summary>Earlier portfolio project listings · no award claims included</summary>
+
+{archive_rows}
+
+</details>
 """
+
+
+def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -> str:
+    featured = [project for project in content["projects"] if project.get("featured")]
+    supporting = [project for project in content["projects"] if not project.get("featured")]
+    career_block = render_career_block(content)
+    publications_block = render_publications_block(content)
     rows = []
     for start in range(0, len(featured), 2):
         pair = featured[start : start + 2]
@@ -309,7 +496,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
     metrics_url = f"{RAW_BASE}/metrics.svg?v={esc(metrics_version)}"
     return f"""# {esc(content['name'])}
 
-<p align="center"><img src="{RAW_BASE}/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} focused on retrieval, agents, inference, and robotics in {esc(content['location'])}." width="100%"/></p>
+<p align="center"><img src="{RAW_BASE}/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} working across applied AI, chemical engineering, research, and robotics in {esc(content['location'])}." width="100%"/></p>
 
 {esc(content['intro'])}
 
@@ -317,21 +504,26 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 {links}
 
+<p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
+
 ## Selected work
 
 {featured_table}
 {supporting_block}
 <p align="center"><img src="{RAW_BASE}/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
 
-{research_block}
+{career_block}
+
+{publications_block}
 
 ## Live repository signals
 
 <p align="center"><a href="{PAGES_URL}"><strong>Open the interactive portfolio dashboard →</strong></a></p>
+<p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
 
 <p align="center"><img src="{metrics_url}" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
-<sub>Metrics cover owned public non-fork repositories. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
+<sub>Metrics cover owned public non-fork repositories and refresh through a best-effort scheduled workflow; they are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
@@ -342,6 +534,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 ## Areas of focus
 
 **Applied AI:** agent systems · retrieval-augmented generation · inference and serving<br/>
+**Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
 **Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
 
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
@@ -373,6 +566,7 @@ def render_all(
         "README.md": render_readme(content, metrics_version),
         "profile/hero.svg": render_hero(content),
         "profile/evidence.svg": render_evidence(content),
+        "profile/research.svg": render_research_svg(content),
         "profile/approach.svg": render_approach(content),
     }
     for project in content["projects"]:

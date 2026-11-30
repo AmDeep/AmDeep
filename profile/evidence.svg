@@ -4,9 +4,11 @@
   <style>
     .sans{font-family:Inter,'Segoe UI',Arial,sans-serif}
     .mono{font-family:'SFMono-Regular',Consolas,monospace}
-    .signal{opacity:.85}
-    .pulse{opacity:.82}
+    .signal{opacity:.85;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.2s ease-in-out infinite}
+    .pulse{opacity:.82;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.8s ease-in-out infinite}
     .card-accent{opacity:.9}
+    @keyframes signal-beat{0%,100%{opacity:.45;transform:scale(.88)}50%{opacity:1;transform:scale(1.16)}}
+    @media (prefers-reduced-motion: reduce){.signal,.pulse,.card-accent{animation:none!important}}
   </style>
   
   <rect width="1200" height="270" rx="22" fill="#101826"/>

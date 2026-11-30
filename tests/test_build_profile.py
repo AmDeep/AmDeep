@@ -27,6 +27,8 @@ class ProfileBuilderTests(unittest.TestCase):
     def test_profile_content_has_unique_project_ids_and_links(self) -> None:
         validate_content(self.content)
         self.assertEqual(len(self.content["projects"]), 8)
+        self.assertEqual(len(self.content["career"]), 11)
+        self.assertEqual(len(self.content["education"]), 3)
         self.assertEqual(
             len({project["id"] for project in self.content["projects"]}),
             len(self.content["projects"]),
@@ -90,14 +92,24 @@ class ProfileBuilderTests(unittest.TestCase):
     def test_readme_includes_source_linked_research_and_timeline(self) -> None:
         readme = self.outputs["README.md"]
         research = self.content["research"]
-        self.assertIn("## Research & career", readme)
+        self.assertIn("## Career", readme)
+        self.assertIn("## Publications", readme)
+        self.assertIn("## Projects & recognition", readme)
+        self.assertIn("profile/research.svg", readme)
+        self.assertIn("Full source-linked career history · 11 role listings", readme)
+        for role in self.content["career"]:
+            with self.subTest(role=role["organization"]):
+                self.assertIn(role["organization"], readme)
+                self.assertIn(html.escape(role["role"], quote=True), readme)
         for publication in research["publications"]:
             with self.subTest(publication=publication["label"]):
                 self.assertIn(publication["url"], readme)
                 self.assertIn(publication["label"], readme)
+                self.assertIn(publication["title"], readme)
         self.assertIn(research["milestone"]["url"], readme)
         self.assertIn(research["timeline_url"], readme)
         self.assertIn(html.escape(research["scholar_url"], quote=True), readme)
+        self.assertIn("no award claims included", readme)
 
     def test_long_running_svg_motion_is_disabled_or_respects_reduced_motion(self) -> None:
         for name, text in self.outputs.items():

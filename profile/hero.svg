@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="svg-title svg-description">
-  <title id="svg-title">Amardeep Singh — Applied AI engineer</title>
-  <desc id="svg-description">A visual summary of applied AI work across retrieval, agent systems, inference, and robotics, with validation before action.</desc>
+  <title id="svg-title">Amardeep Singh — Applied AI engineer &amp; researcher</title>
+  <desc id="svg-description">A visual summary of applied AI, chemical engineering, research, and robotics work, with validation before action.</desc>
   <style>
     .sans{font-family:Inter,'Segoe UI',Arial,sans-serif}
     .mono{font-family:'SFMono-Regular',Consolas,monospace}
-    .signal{opacity:.85}
-    .pulse{opacity:.82}
+    .signal{opacity:.85;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.2s ease-in-out infinite}
+    .pulse{opacity:.82;transform-box:fill-box;transform-origin:center;animation:signal-beat 3.8s ease-in-out infinite}
     .card-accent{opacity:.9}
+    @keyframes signal-beat{0%,100%{opacity:.45;transform:scale(.88)}50%{opacity:1;transform:scale(1.16)}}
+    @media (prefers-reduced-motion: reduce){.signal,.pulse,.card-accent{animation:none!important}}
   </style>
   
   <defs>
@@ -24,8 +26,8 @@
   <circle cx="1002" cy="258" r="150" fill="#82A8FF" opacity=".05"/>
   <text x="68" y="92" class="mono" font-size="15" fill="#55D6BE" letter-spacing="2">AMDEEP · TORONTO</text>
   <text x="68" y="158" class="sans" font-size="52" font-weight="750" fill="#F3F6FB">Amardeep Singh</text>
-  <text x="70" y="202" class="sans" font-size="24" font-weight="650" fill="#F3F6FB">Applied AI engineer</text>
-  <text x="70" y="238" class="sans" font-size="18" fill="#A9B8CC">Retrieval · agent systems · inference · robotics</text>
+  <text x="70" y="202" class="sans" font-size="24" font-weight="650" fill="#F3F6FB">Applied AI engineer &amp; researcher</text>
+  <text x="70" y="238" class="sans" font-size="18" fill="#A9B8CC">LLMs · chemical engineering · robotics · biomanufacturing</text>
   <text x="70" y="280" class="sans" font-size="16" fill="#A9B8CC">Inspectable systems · explicit boundaries · reproducible evidence</text>
   <path d="M714 202H1098" stroke="#45617A" stroke-width="3" stroke-linecap="round"/>
   <path d="M744 202H1030" stroke="#55D6BE" stroke-width="2" stroke-dasharray="5 12" opacity=".7"/>
