@@ -33,6 +33,7 @@ import {
 } from "motion/react";
 import { caseStudies } from "./data/caseStudies";
 import profileData from "./data/profile.json";
+import ResearchSection from "./ResearchSection";
 import type {
   PortfolioData,
   PortfolioProject,
@@ -113,6 +114,13 @@ const sectionCommands = [
     title: "Engineering approach",
     description: "Inspect the principles behind the projects.",
     target: "principles",
+  },
+  {
+    id: "section-research",
+    kind: "section" as const,
+    title: "Career and research",
+    description: "Browse source-linked roles, publications, and project milestones.",
+    target: "research",
   },
   {
     id: "section-signals",
@@ -878,6 +886,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
           aria-label="Main navigation"
         >
           <a href="#work" onClick={() => setMobileMenuOpen(false)}>Selected work</a>
+          <a href="#research" onClick={() => setMobileMenuOpen(false)}>Career & research</a>
           <a href="#signals" onClick={() => setMobileMenuOpen(false)}>Live signals</a>
           <a href="#repositories" onClick={() => setMobileMenuOpen(false)}>Repository explorer</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
@@ -1197,6 +1206,8 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
             </div>
           )}
         </section>
+
+        <ResearchSection />
 
         <section className="principles section-wrap" aria-labelledby="principles-title">
           <div className="principles-card">

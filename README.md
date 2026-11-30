@@ -37,6 +37,17 @@ I build AI systems that are easier to inspect, test, and trust—from retrieval 
 
 <p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
 
+## Research & career
+
+My background spans applied AI, chemical engineering, and biomanufacturing. The source-linked timeline covers roles across UHN OpenLab, Binoloop, Great Learning, BioSyft, Ultraceuticals, RBC, Circa, Omdena, Nurovo, and earlier teams. Titles and dates link back to the public profile or organization page.
+
+**Selected publications:** <a href="https://doi.org/10.3390/data11070163">PAiNT · Data (2026)</a> · <a href="https://arxiv.org/abs/2307.16289">Edge-based microplastic detection · arXiv (2023)</a> · <a href="https://arxiv.org/abs/2308.00717">Biofuel process optimization · arXiv (2023)</a> · <a href="https://doi.org/10.1088/1742-6596/1276/1/012004">Coffee-stain simulation · IOP (2019)</a>
+
+**Project milestone:** <a href="https://chem-eng.utoronto.ca/news/cheme-students-take-home-top-prizes-at-hatcherys-2020-demo-day">Themis co-founder</a>; The University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.
+
+<p><a href="https://amdeep.github.io/AmDeep/#research"><strong>Explore the interactive career, projects, and publications timeline →</strong></a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a></p>
+
+
 ## Live repository signals
 
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>

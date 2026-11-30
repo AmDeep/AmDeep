@@ -6,6 +6,34 @@
   "subheadline": "Retrieval · agent systems · inference · robotics",
   "intro": "I build AI systems that are easier to inspect, test, and trust—from retrieval and agent workflows to bounded robotics interfaces.",
   "open_to": "Interested in applied AI, retrieval, inference, and robotics problems where reliability matters.",
+  "research": {
+    "summary": "My background spans applied AI, chemical engineering, and biomanufacturing. The source-linked timeline covers roles across UHN OpenLab, Binoloop, Great Learning, BioSyft, Ultraceuticals, RBC, Circa, Omdena, Nurovo, and earlier teams. Titles and dates link back to the public profile or organization page.",
+    "publications": [
+      {
+        "label": "PAiNT · Data (2026)",
+        "url": "https://doi.org/10.3390/data11070163"
+      },
+      {
+        "label": "Edge-based microplastic detection · arXiv (2023)",
+        "url": "https://arxiv.org/abs/2307.16289"
+      },
+      {
+        "label": "Biofuel process optimization · arXiv (2023)",
+        "url": "https://arxiv.org/abs/2308.00717"
+      },
+      {
+        "label": "Coffee-stain simulation · IOP (2019)",
+        "url": "https://doi.org/10.1088/1742-6596/1276/1/012004"
+      }
+    ],
+    "milestone": {
+      "label": "Themis co-founder",
+      "detail": "The University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.",
+      "url": "https://chem-eng.utoronto.ca/news/cheme-students-take-home-top-prizes-at-hatcherys-2020-demo-day"
+    },
+    "timeline_url": "https://amdeep.github.io/AmDeep/#research",
+    "scholar_url": "https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&hl=en"
+  },
   "links": [
     {
       "label": "GitHub",
