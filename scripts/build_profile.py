@@ -42,10 +42,31 @@ def load_content(path: Path = CONTENT_PATH) -> dict[str, Any]:
 
 
 def validate_content(content: dict[str, Any]) -> None:
-    required = ("name", "username", "headline", "subheadline", "intro", "projects")
+    required = (
+        "name",
+        "username",
+        "headline",
+        "subheadline",
+        "intro",
+        "projects",
+        "research",
+    )
     missing = [key for key in required if not content.get(key)]
     if missing:
         raise ValueError(f"Missing required profile fields: {', '.join(missing)}")
+    research = content["research"]
+    for key in ("summary", "publications", "milestone", "timeline_url", "scholar_url"):
+        if not research.get(key):
+            raise ValueError(f"Research profile is missing {key}.")
+    if not research["publications"]:
+        raise ValueError("At least one selected publication is required.")
+    research_links = list(research["publications"]) + [research["milestone"]]
+    for link in research_links:
+        if not link.get("label") or not link.get("url", "").startswith("https://"):
+            raise ValueError("Research publications and milestones need labeled HTTPS links.")
+    for key in ("timeline_url", "scholar_url"):
+        if not research[key].startswith("https://"):
+            raise ValueError(f"Research {key} must use HTTPS.")
     projects = content["projects"]
     if not projects:
         raise ValueError("At least one featured project is required.")
@@ -245,6 +266,22 @@ def readme_project_cell(project: dict[str, Any]) -> str:
 def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -> str:
     featured = [project for project in content["projects"] if project.get("featured")]
     supporting = [project for project in content["projects"] if not project.get("featured")]
+    research = content["research"]
+    selected_publications = " · ".join(
+        html_link(publication["url"], publication["label"])
+        for publication in research["publications"]
+    )
+    milestone = research["milestone"]
+    research_block = f"""## Research & career
+
+{esc(research['summary'])}
+
+**Selected publications:** {selected_publications}
+
+**Project milestone:** {html_link(milestone['url'], milestone['label'])}; {esc(milestone['detail'])}
+
+<p><a href="{esc(research['timeline_url'])}"><strong>Explore the interactive career, projects, and publications timeline →</strong></a> · {html_link(research['scholar_url'], 'Google Scholar')}</p>
+"""
     rows = []
     for start in range(0, len(featured), 2):
         pair = featured[start : start + 2]
@@ -285,6 +322,8 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 {featured_table}
 {supporting_block}
 <p align="center"><img src="{RAW_BASE}/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
+
+{research_block}
 
 ## Live repository signals
 
@@ -348,9 +387,13 @@ def main() -> int:
         action="store_true",
         help="fail if generated README or SVGs differ from the checked-in versions",
     )
+    parser.add_argument(
+        "--metrics-version",
+        help="override the metrics SVG cache-busting version used in README output",
+    )
     args = parser.parse_args()
     try:
-        outputs = render_all(load_content())
+        outputs = render_all(load_content(), args.metrics_version)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"Profile generation failed: {exc}", file=sys.stderr)
         return 1

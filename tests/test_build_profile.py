@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import re
 import sys
 import unittest
@@ -85,6 +86,18 @@ class ProfileBuilderTests(unittest.TestCase):
             with self.subTest(project=project["repo"]):
                 self.assertIn(project["url"], readme)
                 self.assertIn(f"profile/project-{project['id']}.svg", self.outputs)
+
+    def test_readme_includes_source_linked_research_and_timeline(self) -> None:
+        readme = self.outputs["README.md"]
+        research = self.content["research"]
+        self.assertIn("## Research & career", readme)
+        for publication in research["publications"]:
+            with self.subTest(publication=publication["label"]):
+                self.assertIn(publication["url"], readme)
+                self.assertIn(publication["label"], readme)
+        self.assertIn(research["milestone"]["url"], readme)
+        self.assertIn(research["timeline_url"], readme)
+        self.assertIn(html.escape(research["scholar_url"], quote=True), readme)
 
     def test_long_running_svg_motion_is_disabled_or_respects_reduced_motion(self) -> None:
         for name, text in self.outputs.items():

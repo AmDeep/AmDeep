@@ -41,17 +41,18 @@ I build AI systems that are easier to inspect, test, and trust—from retrieval 
 
 My background spans applied AI, chemical engineering, and biomanufacturing. The source-linked timeline covers roles across UHN OpenLab, Binoloop, Great Learning, BioSyft, Ultraceuticals, RBC, Circa, Omdena, Nurovo, and earlier teams. Titles and dates link back to the public profile or organization page.
 
-**Selected publications:** [PAiNT · Data (2026)](https://doi.org/10.3390/data11070163) · [Edge-based microplastic detection · arXiv (2023)](https://arxiv.org/abs/2307.16289) · [Biofuel process optimization · arXiv (2023)](https://arxiv.org/abs/2308.00717) · [Coffee-stain simulation · IOP (2019)](https://doi.org/10.1088/1742-6596/1276/1/012004)
+**Selected publications:** <a href="https://doi.org/10.3390/data11070163">PAiNT · Data (2026)</a> · <a href="https://arxiv.org/abs/2307.16289">Edge-based microplastic detection · arXiv (2023)</a> · <a href="https://arxiv.org/abs/2308.00717">Biofuel process optimization · arXiv (2023)</a> · <a href="https://doi.org/10.1088/1742-6596/1276/1/012004">Coffee-stain simulation · IOP (2019)</a>
 
-**Project milestone:** Themis co-founder; the University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.
+**Project milestone:** <a href="https://chem-eng.utoronto.ca/news/cheme-students-take-home-top-prizes-at-hatcherys-2020-demo-day">Themis co-founder</a>; The University of Toronto reports that the team won the $20,000 Hatchery Prize in 2020.
 
 <p><a href="https://amdeep.github.io/AmDeep/#research"><strong>Explore the interactive career, projects, and publications timeline →</strong></a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a></p>
+
 
 ## Live repository signals
 
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/metrics.svg?v=20261129T184059Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile/metrics.svg?v=20261130T041826Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
 <sub>Metrics cover owned public non-fork repositories. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
