@@ -19,7 +19,6 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PATH = ROOT / "profile-content.json"
-RAW_BASE = "https://raw.githubusercontent.com/AmDeep/AmDeep/main/profile"
 PAGES_URL = "https://amdeep.github.io/AmDeep/"
 BACKGROUND = "#101826"
 PANEL = "#172438"
@@ -453,7 +452,7 @@ def html_link(url: str, label: str) -> str:
 
 
 def readme_project_cell(project: dict[str, Any]) -> str:
-    image = f"{RAW_BASE}/project-{project['id']}.svg"
+    image = f"profile/project-{project['id']}.svg"
     return (
         '<td width="50%" valign="top">'
         f'<a href="{esc(project["url"])}"><img src="{image}" alt="{esc(project["name"])}: {esc(project["scope"])}. {esc(project["summary"])}" width="100%"/></a>'
@@ -534,7 +533,7 @@ def render_publications_block(content: dict[str, Any]) -> str:
         )
     return f"""## Publications
 
-<p align="center"><img src="{RAW_BASE}/research.svg" alt="Four source-verified research records: one Data article, two clearly labeled arXiv preprints, and one Journal of Physics: Conference Series paper." width="100%"/></p>
+<p align="center"><img src="profile/research.svg" alt="Four source-verified research records: one Data article, two clearly labeled arXiv preprints, and one Journal of Physics: Conference Series paper." width="100%"/></p>
 
 {esc(research['summary'])}
 
@@ -573,7 +572,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
     supporting_block = ""
     if supporting:
         cards = "\n\n".join(
-            f'<a href="{esc(project["url"])}"><img src="{RAW_BASE}/project-{project["id"]}.svg" alt="{esc(project["name"])}: {esc(project["scope"])}. {esc(project["summary"])}" width="100%"/></a>\n\n'
+            f'<a href="{esc(project["url"])}"><img src="profile/project-{project["id"]}.svg" alt="{esc(project["name"])}: {esc(project["scope"])}. {esc(project["summary"])}" width="100%"/></a>\n\n'
             f'**{html_link(project["url"], project["name"])}** — {esc(project["summary"])} '
             f'**Evidence:** {esc(project["evidence"])}'
             for project in supporting
@@ -586,10 +585,10 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
         )
     links = " · ".join(html_link(link["url"], link["label"]) for link in content["links"])
     principles = "\n".join(f"- {esc(item)}" for item in content["principles"])
-    metrics_url = f"{RAW_BASE}/metrics.svg?v={esc(metrics_version)}"
+    metrics_url = f"profile/metrics.svg?v={esc(metrics_version)}"
     return f"""# {esc(content['name'])}
 
-<p align="center"><img src="{RAW_BASE}/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} working across applied AI, chemical engineering, research, and robotics in {esc(content['location'])}." width="100%"/></p>
+<p align="center"><img src="profile/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} working across applied AI, chemical engineering, research, and robotics in {esc(content['location'])}." width="100%"/></p>
 
 {esc(content['intro'])}
 
@@ -599,13 +598,13 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 <p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
 
-<p align="center"><a href="{PAGES_URL}"><img src="{RAW_BASE}/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
+<p align="center"><a href="{PAGES_URL}"><img src="profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
 
 ## Selected work
 
 {featured_table}
 {supporting_block}
-<p align="center"><img src="{RAW_BASE}/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
+<p align="center"><img src="profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
 
 {career_block}
 
@@ -622,7 +621,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 ## How I work
 
-<p align="center"><img src="{RAW_BASE}/approach.svg" alt="Engineering approach: gather context, produce a structured proposal, validate it, then verify with tests or replay." width="100%"/></p>
+<p align="center"><img src="profile/approach.svg" alt="Engineering approach: gather context, produce a structured proposal, validate it, then verify with tests or replay." width="100%"/></p>
 
 {principles}
 

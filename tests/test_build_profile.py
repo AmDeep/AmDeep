@@ -86,8 +86,12 @@ class ProfileBuilderTests(unittest.TestCase):
 
     def test_all_readme_svg_references_are_generated(self) -> None:
         readme = self.outputs["README.md"]
+        self.assertNotIn(
+            "raw.githubusercontent.com/AmDeep/AmDeep/main/profile/",
+            readme,
+        )
         referenced = re.findall(
-            r"https://raw\.githubusercontent\.com/AmDeep/AmDeep/main/profile/([^\" ]+\.svg)",
+            r'<img src="(?:\./)?profile/([^"? ]+\.svg)(?:\?v=[^"]+)?',
             readme,
         )
         self.assertGreaterEqual(len(referenced), 8)
