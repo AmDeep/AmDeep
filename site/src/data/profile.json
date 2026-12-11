@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-10T10:02:44Z",
+  "generatedAt": "2026-12-11T03:21:41Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 125,
+    "originalPublicRepositories": 126,
     "stars": 14,
     "forks": 6,
     "primaryLanguageCount": 13,
-    "repositoriesPushed7d": 2,
+    "repositoriesPushed7d": 3,
     "repositoriesPushed30d": 6,
-    "repositoriesPushed90d": 37,
-    "lastPushAt": "2026-12-09T21:48:00Z",
+    "repositoriesPushed90d": 38,
+    "lastPushAt": "2026-12-10T20:49:21Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 2
+        "repositories": 3
       }
     ]
   },
@@ -253,9 +253,22 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-09T21:48:00Z",
+      "pushedAt": "2026-12-10T20:49:21Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-11-29T04:29:36Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "ai-governance-portfolio",
+      "description": "AI recruitment governance portfolio: inventory, impact assessment, policy, human oversight, incident tabletop and regulatory map.",
+      "url": "https://github.com/AmDeep/ai-governance-portfolio",
+      "language": "CSS",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-10T15:29:31Z",
+      "createdAt": "2026-12-10T15:03:27Z",
+      "updatedAt": "2026-12-10T15:03:37Z",
       "archived": false,
       "topics": []
     },
