@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-16T19:48:43Z",
+  "generatedAt": "2026-12-17T01:12:50Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -14,10 +14,10 @@
     "stars": 14,
     "forks": 6,
     "primaryLanguageCount": 13,
-    "repositoriesPushed7d": 2,
-    "repositoriesPushed30d": 6,
+    "repositoriesPushed7d": 3,
+    "repositoriesPushed30d": 7,
     "repositoriesPushed90d": 18,
-    "lastPushAt": "2026-12-16T09:53:13Z",
+    "lastPushAt": "2026-12-17T00:17:13Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -106,12 +106,12 @@
       {
         "key": "2026-11",
         "label": "Nov",
-        "repositories": 5
+        "repositories": 4
       },
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 3
+        "repositories": 4
       }
     ]
   },
@@ -247,13 +247,26 @@
   ],
   "repositories": [
     {
+      "name": "EEG-Analysis-Review",
+      "description": "",
+      "url": "https://github.com/AmDeep/EEG-Analysis-Review",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-17T00:17:13Z",
+      "createdAt": "2026-08-09T21:13:47Z",
+      "updatedAt": "2026-11-11T03:06:41Z",
+      "archived": false,
+      "topics": []
+    },
+    {
       "name": "AmDeep",
       "description": "",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-16T09:53:13Z",
+      "pushedAt": "2026-12-16T19:48:45Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-11-29T04:29:36Z",
       "archived": false,
@@ -321,19 +334,6 @@
       "pushedAt": "2026-11-18T22:31:40Z",
       "createdAt": "2026-11-18T22:24:09Z",
       "updatedAt": "2026-11-18T22:31:45Z",
-      "archived": false,
-      "topics": []
-    },
-    {
-      "name": "EEG-Analysis-Review",
-      "description": "",
-      "url": "https://github.com/AmDeep/EEG-Analysis-Review",
-      "language": "HTML",
-      "stars": 2,
-      "forks": 0,
-      "pushedAt": "2026-11-11T02:10:10Z",
-      "createdAt": "2026-08-09T21:13:47Z",
-      "updatedAt": "2026-11-11T03:06:41Z",
       "archived": false,
       "topics": []
     },
