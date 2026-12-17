@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-17T01:12:50Z",
+  "generatedAt": "2026-12-17T07:23:44Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 3,
     "repositoriesPushed30d": 7,
     "repositoriesPushed90d": 18,
-    "lastPushAt": "2026-12-17T00:17:13Z",
+    "lastPushAt": "2026-12-17T01:12:52Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -247,6 +247,19 @@
   ],
   "repositories": [
     {
+      "name": "AmDeep",
+      "description": "",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-17T01:12:52Z",
+      "createdAt": "2026-07-21T21:27:36Z",
+      "updatedAt": "2026-11-29T04:29:36Z",
+      "archived": false,
+      "topics": []
+    },
+    {
       "name": "EEG-Analysis-Review",
       "description": "",
       "url": "https://github.com/AmDeep/EEG-Analysis-Review",
@@ -256,19 +269,6 @@
       "pushedAt": "2026-12-17T00:17:13Z",
       "createdAt": "2026-08-09T21:13:47Z",
       "updatedAt": "2026-11-11T03:06:41Z",
-      "archived": false,
-      "topics": []
-    },
-    {
-      "name": "AmDeep",
-      "description": "",
-      "url": "https://github.com/AmDeep/AmDeep",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-16T19:48:45Z",
-      "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-11-29T04:29:36Z",
       "archived": false,
       "topics": []
     },
