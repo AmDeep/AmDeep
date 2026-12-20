@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-20T19:41:21Z",
+  "generatedAt": "2026-12-20T22:53:33Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 126,
+    "originalPublicRepositories": 130,
     "stars": 15,
     "forks": 6,
-    "primaryLanguageCount": 13,
-    "repositoriesPushed7d": 2,
-    "repositoriesPushed30d": 5,
-    "repositoriesPushed90d": 16,
-    "lastPushAt": "2026-12-20T15:48:25Z",
+    "primaryLanguageCount": 14,
+    "repositoriesPushed7d": 6,
+    "repositoriesPushed30d": 9,
+    "repositoriesPushed90d": 20,
+    "lastPushAt": "2026-12-20T22:49:32Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 4
+        "repositories": 8
       }
     ]
   },
@@ -247,13 +247,65 @@
   ],
   "repositories": [
     {
+      "name": "rattle-windowed-stream",
+      "description": "Source-level Rattle demo of contract-driven event-time window handling.",
+      "url": "https://github.com/AmDeep/rattle-windowed-stream",
+      "language": "Starlark",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-20T22:49:32Z",
+      "createdAt": "2026-12-20T22:49:09Z",
+      "updatedAt": "2026-12-20T22:49:46Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "rattle-agent-policy-lab",
+      "description": "Source-level Rattle demo of agent action budgets and tool allowlists.",
+      "url": "https://github.com/AmDeep/rattle-agent-policy-lab",
+      "language": "Starlark",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-20T22:49:08Z",
+      "createdAt": "2026-12-20T22:48:55Z",
+      "updatedAt": "2026-12-20T22:49:17Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "rust-stream-reliability",
+      "description": "A streaming JSONL event rollup with strict validation and bounded state in Rust.",
+      "url": "https://github.com/AmDeep/rust-stream-reliability",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-20T22:48:53Z",
+      "createdAt": "2026-12-20T22:48:41Z",
+      "updatedAt": "2026-12-20T22:48:57Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "rust-agent-control-plane",
+      "description": "A deterministic, approval-aware agent tool runtime in Rust.",
+      "url": "https://github.com/AmDeep/rust-agent-control-plane",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-20T22:48:39Z",
+      "createdAt": "2026-12-20T22:48:28Z",
+      "updatedAt": "2026-12-20T22:48:44Z",
+      "archived": false,
+      "topics": []
+    },
+    {
       "name": "AmDeep",
       "description": "",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-20T15:48:25Z",
+      "pushedAt": "2026-12-20T19:41:22Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-11-29T04:29:36Z",
       "archived": false,
