@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-22T00:46:31Z",
+  "generatedAt": "2026-12-22T07:06:57Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 130,
+    "originalPublicRepositories": 131,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 6,
-    "repositoriesPushed30d": 9,
-    "repositoriesPushed90d": 20,
-    "lastPushAt": "2026-12-21T18:12:12Z",
+    "repositoriesPushed7d": 7,
+    "repositoriesPushed30d": 10,
+    "repositoriesPushed90d": 21,
+    "lastPushAt": "2026-12-22T05:49:04Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -28,11 +28,11 @@
         "repositories": 28
       },
       {
-        "name": "C++",
-        "repositories": 11
+        "name": "TypeScript",
+        "repositories": 12
       },
       {
-        "name": "TypeScript",
+        "name": "C++",
         "repositories": 11
       },
       {
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 8
+        "repositories": 9
       }
     ]
   },
@@ -247,13 +247,34 @@
   ],
   "repositories": [
     {
+      "name": "impactful-pcb-projects",
+      "description": "Open-hardware PCB prototypes for solar monitoring, air quality, and water sensing.",
+      "url": "https://github.com/AmDeep/impactful-pcb-projects",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T05:49:04Z",
+      "createdAt": "2026-12-22T05:10:06Z",
+      "updatedAt": "2026-12-22T05:11:28Z",
+      "archived": false,
+      "topics": [
+        "air-quality",
+        "kicad",
+        "open-hardware",
+        "pcb-design",
+        "solar-monitoring",
+        "tscircuit",
+        "water-quality"
+      ]
+    },
+    {
       "name": "AmDeep",
       "description": "",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-21T18:12:12Z",
+      "pushedAt": "2026-12-22T00:46:32Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-11-29T04:29:36Z",
       "archived": false,
