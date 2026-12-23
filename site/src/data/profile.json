@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-23T00:50:01Z",
+  "generatedAt": "2026-12-23T06:48:17Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 131,
+    "originalPublicRepositories": 132,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 7,
-    "repositoriesPushed30d": 10,
-    "repositoriesPushed90d": 21,
-    "lastPushAt": "2026-12-22T21:41:36Z",
+    "repositoriesPushed7d": 8,
+    "repositoriesPushed30d": 11,
+    "repositoriesPushed90d": 22,
+    "lastPushAt": "2026-12-23T02:38:41Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -25,7 +25,7 @@
       },
       {
         "name": "Python",
-        "repositories": 28
+        "repositories": 29
       },
       {
         "name": "TypeScript",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 9
+        "repositories": 10
       }
     ]
   },
@@ -253,9 +253,22 @@
       "language": "HTML",
       "stars": 2,
       "forks": 0,
-      "pushedAt": "2026-12-22T21:41:36Z",
+      "pushedAt": "2026-12-23T02:38:41Z",
       "createdAt": "2026-08-09T21:13:47Z",
       "updatedAt": "2026-11-11T03:06:41Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "inference-systems-portfolio",
+      "description": "Runnable reference projects for inference kernels, scheduling, caching, quantization, and serving benchmarks.",
+      "url": "https://github.com/AmDeep/inference-systems-portfolio",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-23T01:40:19Z",
+      "createdAt": "2026-12-23T01:28:12Z",
+      "updatedAt": "2026-12-23T01:28:54Z",
       "archived": false,
       "topics": []
     },
@@ -266,7 +279,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-22T20:47:37Z",
+      "pushedAt": "2026-12-23T00:50:02Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-11-29T04:29:36Z",
       "archived": false,
