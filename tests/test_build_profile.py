@@ -132,6 +132,9 @@ class ProfileBuilderTests(unittest.TestCase):
         self.assertIn("does not require a personal access token", text)
         self.assertIn("contents: write", text)
         self.assertIn("github-light", text)
+        self.assertIn("github actions are enabled", text)
+        self.assertIn("capsule-render and scribesvg", text)
+        self.assertIn("github pet, git bonsai, repoverse, devquest, cortex, and gitskins", text)
 
     def test_all_readme_svg_references_are_generated(self) -> None:
         readme = self.outputs["README.md"]

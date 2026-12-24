@@ -17,6 +17,15 @@ The profile now follows a compact sequence: animated hero, typing intro, short b
 
 The README keeps one contribution animation and a small number of focused visuals. It does not add a visitor counter, third-party stats service, pet, bonsai, RepoVerse, game overlay, or extra theme framework: those options add tracking, recurring maintenance, or visual noise without improving the evidence-led portfolio.
 
+## Reviewed alternatives not added
+
+- **capsule-render and ScribeSVG:** the self-hosted animated hero and one typing line already fill those roles.
+- **GitHub Readme Stats, streak-stat hosts, lowlighter/metrics, cool-readme, and trophy cards:** the repository already generates its own metrics and streak cards; adding another provider would duplicate counts and introduce rate limits or extra token handling.
+- **Man0dya graphs, github-motion, GitHub Gravity, profile-motion, and 3D contribution effects:** the contribution snake is the single selected graph animation, keeping the README focused and lightweight.
+- **GitHub Pet, Git Bonsai, RepoVerse, DevQuest, Cortex, and GitSkins:** the portfolio dashboard already provides project search, evidence filters, case studies, comparison, and a keyboard command palette. Extra themed widgets would repeat those interactions and weaken the professional presentation.
+- **Visitor counters, Spotify/Last.fm, WakaTime, and daily badges:** these are optional, add tracking or extra account data, and do not improve the profile's evidence of engineering work.
+- **Additional frontend packages:** the existing React, Motion, Recharts, and Lucide packages already cover the dashboard's transitions, charts, and icons; the README assets use SVG and do not need another runtime dependency.
+
 ## What updates automatically
 
 - Dark and light versions of `profile/metrics.svg` and `profile/languages.svg` refresh with the repository snapshot workflow, which polls about every five minutes. GitHub may delay scheduled runs.
@@ -34,6 +43,10 @@ The README keeps one contribution animation and a small number of focused visual
 The workflow uses the repository-scoped `GITHUB_TOKEN`; it does not require a personal access token or an added secret. It needs `contents: write` permission to publish the `output` branch. If the workflow receives a write-permission error, check **Settings → Actions → General → Workflow permissions** and allow read/write access for Actions.
 
 To refresh the repository metrics and portfolio dashboard manually, run **Refresh live profile metrics and dashboard** from the same Actions tab.
+
+## Enable Actions if needed
+
+GitHub Actions are enabled for this repository and the profile workflows are active. If Actions are disabled, open **Settings → Actions → General → Actions permissions**, allow the required actions (`Platane/snk` and `peaceiris/actions-gh-pages`), and save. Then confirm the repository's workflow permission allows read/write access so the generated SVGs can be published to `output`.
 
 ## Change the theme or profile identity
 
