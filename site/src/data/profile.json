@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-24T14:22:35Z",
+  "generatedAt": "2026-12-24T16:36:36Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 132,
+    "originalPublicRepositories": 134,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 8,
-    "repositoriesPushed30d": 11,
-    "repositoriesPushed90d": 22,
-    "lastPushAt": "2026-12-24T12:23:29Z",
+    "repositoriesPushed7d": 10,
+    "repositoriesPushed30d": 13,
+    "repositoriesPushed90d": 24,
+    "lastPushAt": "2026-12-24T16:36:21Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -28,12 +28,12 @@
         "repositories": 29
       },
       {
-        "name": "TypeScript",
+        "name": "C++",
         "repositories": 12
       },
       {
-        "name": "C++",
-        "repositories": 11
+        "name": "TypeScript",
+        "repositories": 12
       },
       {
         "name": "JavaScript",
@@ -48,8 +48,8 @@
         "repositories": 5
       },
       {
-        "name": "R",
-        "repositories": 3
+        "name": "Rust",
+        "repositories": 4
       }
     ],
     "monthlyLatestPushes": [
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 10
+        "repositories": 12
       }
     ]
   },
@@ -253,9 +253,35 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-24T12:23:29Z",
+      "pushedAt": "2026-12-24T16:36:21Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-11-29T04:29:36Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "digitwise-negation-seven",
+      "description": "Rust, C++17, and Julia implementations and reproducible tests for divisibility-by-seven methods.",
+      "url": "https://github.com/AmDeep/digitwise-negation-seven",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-24T16:27:46Z",
+      "createdAt": "2026-12-24T16:20:24Z",
+      "updatedAt": "2026-12-24T16:20:47Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "options-derivatives-lab",
+      "description": "Reproducible Rust and C++17 educational simulations for derivatives pricing and risk.",
+      "url": "https://github.com/AmDeep/options-derivatives-lab",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-24T16:00:05Z",
+      "createdAt": "2026-12-24T15:59:43Z",
+      "updatedAt": "2026-12-24T16:00:09Z",
       "archived": false,
       "topics": []
     },
