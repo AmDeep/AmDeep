@@ -367,6 +367,18 @@ describe("portfolio dashboard", () => {
     expect(within(work).queryByText("Agent Systems Labs")).not.toBeInTheDocument();
   });
 
+  it("moves through the hero system stages with arrow keys", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const stages = screen.getByRole("group", { name: /Use arrow keys to move through context/i });
+    const context = within(stages).getByRole("button", { name: "Context" });
+    fireEvent.keyDown(context, { key: "ArrowRight" });
+
+    expect(within(stages).getByRole("button", { name: "Proposal" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(stages).getByRole("button", { name: "Context" })).not.toHaveFocus();
+    expect(screen.getByRole("button", { name: /Explore Agent systems work/i })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /Selected pipeline stage: Proposal, 2 of 4/i })).toBeInTheDocument();
+  });
+
   it("lets readers pause the decorative motion", () => {
     render(<App dataset={dataset as PortfolioData} />);
     fireEvent.click(screen.getByRole("button", { name: "Pause motion" }));

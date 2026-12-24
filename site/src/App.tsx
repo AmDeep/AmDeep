@@ -579,6 +579,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
 
   const activeStage =
     systemStages.find((stage) => stage.id === activeStageId) ?? systemStages[2];
+  const activeStageIndex = systemStages.findIndex((stage) => stage.id === activeStage.id);
   const selectedProject = dialog?.kind === "project" ? dialog.project : null;
   const selectedCase = selectedProject ? caseStudies[selectedProject.id] : undefined;
   const selectedProjectIndex = selectedProject
@@ -992,7 +993,32 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               <Workflow aria-hidden="true" size={29} />
               <span>MODEL<br />TO ACTION</span>
             </div>
-            <div className="visual-stages" role="group" aria-label="Select a system stage">
+            <div
+              className="visual-stages"
+              role="group"
+              aria-label="Select a system stage. Use arrow keys to move through context, proposal, validation, and bounded action."
+              onKeyDown={(event) => {
+                const keyDelta: Record<string, number> = {
+                  ArrowRight: 1,
+                  ArrowDown: 1,
+                  ArrowLeft: -1,
+                  ArrowUp: -1,
+                };
+                const delta = keyDelta[event.key];
+                if (delta === undefined) return;
+                const buttons = Array.from(
+                  event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),
+                );
+                const focusedIndex = buttons.indexOf(event.target as HTMLButtonElement);
+                if (focusedIndex < 0) return;
+                event.preventDefault();
+                const nextIndex =
+                  (focusedIndex + delta + systemStages.length) % systemStages.length;
+                const nextStage = systemStages[nextIndex];
+                buttons[nextIndex]?.focus();
+                selectSystemStage(nextStage);
+              }}
+            >
               {systemStages.map((stage) => {
                 const Icon = iconForStage[stage.id] ?? Code2;
                 const position = {
@@ -1017,6 +1043,19 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
             </div>
             <div className="visual-signal" aria-hidden="true" />
             <div className="visual-caption">
+              <div
+                className="visual-caption__stage"
+                role="group"
+                aria-label={`Selected pipeline stage: ${activeStage.label}, ${activeStageIndex + 1} of ${systemStages.length}`}
+              >
+                <span>PIPELINE</span>
+                <span className="visual-stage-meter" aria-hidden="true">
+                  <span style={{ "--stage-progress": (activeStageIndex + 1) / systemStages.length } as CSSProperties} />
+                </span>
+                <span className="visual-caption__stage-count">
+                  {String(activeStageIndex + 1).padStart(2, "0")} / {String(systemStages.length).padStart(2, "0")}
+                </span>
+              </div>
               <p aria-live="polite">{activeStage.description}</p>
               <button type="button" onClick={showRelatedWork}>
                 Explore {activeStage.category} work <ArrowRight aria-hidden="true" size={13} />
