@@ -28,16 +28,13 @@ TYPING_SVG_URL = (
     "Agent+systems+%C2%B7+RAG+%C2%B7+Robotics+%C2%B7+Inference;"
     "Toronto+%C2%B7+Applied+AI+%26+Engineering"
 )
-SKILL_ICONS_URL = (
-    "https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&theme=dark"
-)
-SKILL_ICONS_LIGHT_URL = (
-    "https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&theme=light"
-)
-FOCUS_BADGES = [
+STACK_BADGES = [
+    ("https://img.shields.io/badge/Python%20%2B%20PyTorch-Model%20development-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=101826", "Python and PyTorch model development"),
+    ("https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-DEA584?style=flat-square&logo=rust&logoColor=white&labelColor=101826", "Rust, C++, and Julia for systems and simulation"),
+    ("https://img.shields.io/badge/TypeScript%20%2F%20React-Interactive%20web-3178C6?style=flat-square&logo=react&logoColor=white&labelColor=101826", "TypeScript and React interactive web"),
+    ("https://img.shields.io/badge/Docker%20%2F%20Linux-Deployment-2496ED?style=flat-square&logo=docker&logoColor=white&labelColor=101826", "Docker and Linux deployment"),
     ("https://img.shields.io/badge/RAG-Retrieval%20systems-55D6BE?style=flat-square&labelColor=101826", "RAG retrieval systems"),
     ("https://img.shields.io/badge/ROS_2-Robotics-82A8FF?style=flat-square&labelColor=101826", "ROS 2 robotics"),
-    ("https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-FFB86B?style=flat-square&labelColor=101826", "Rust, C++, and Julia systems and simulation"),
 ]
 CONTRIBUTION_ASSET_BASE = "https://raw.githubusercontent.com/AmDeep/AmDeep/output"
 BACKGROUND = "#101826"
@@ -615,7 +612,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
     snake_dark_url = f"{CONTRIBUTION_ASSET_BASE}/github-contribution-grid-snake-dark.svg?v={esc(metrics_version)}"
     badge_row = " ".join(
         f'<img src="{esc(url)}" alt="{esc(alt)}"/>'
-        for url, alt in FOCUS_BADGES
+        for url, alt in STACK_BADGES
     )
     return f"""# {esc(content['name'])}
 
@@ -631,12 +628,6 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 **{esc(content['location'])} · {esc(content['subheadline'])}**
 
 ## Skills & tools
-
-<p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="{esc(SKILL_ICONS_URL)}"/>
-  <source media="(prefers-color-scheme: light)" srcset="{esc(SKILL_ICONS_LIGHT_URL)}"/>
-  <img src="{esc(SKILL_ICONS_URL)}" alt="Technology icons for Python, PyTorch, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/>
-</picture></p>
 
 <p align="center">{badge_row}</p>
 

@@ -13,13 +13,7 @@ I build AI and engineering systems that are easier to inspect, test, and trustâ€
 
 ## Skills & tools
 
-<p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&amp;theme=dark"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&amp;theme=light"/>
-  <img src="https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&amp;theme=dark" alt="Technology icons for Python, PyTorch, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/>
-</picture></p>
-
-<p align="center"><img src="https://img.shields.io/badge/RAG-Retrieval%20systems-55D6BE?style=flat-square&amp;labelColor=101826" alt="RAG retrieval systems"/> <img src="https://img.shields.io/badge/ROS_2-Robotics-82A8FF?style=flat-square&amp;labelColor=101826" alt="ROS 2 robotics"/> <img src="https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-FFB86B?style=flat-square&amp;labelColor=101826" alt="Rust, C++, and Julia systems and simulation"/></p>
+<p align="center"><img src="https://img.shields.io/badge/Python%20%2B%20PyTorch-Model%20development-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white&amp;labelColor=101826" alt="Python and PyTorch model development"/> <img src="https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-DEA584?style=flat-square&amp;logo=rust&amp;logoColor=white&amp;labelColor=101826" alt="Rust, C++, and Julia for systems and simulation"/> <img src="https://img.shields.io/badge/TypeScript%20%2F%20React-Interactive%20web-3178C6?style=flat-square&amp;logo=react&amp;logoColor=white&amp;labelColor=101826" alt="TypeScript and React interactive web"/> <img src="https://img.shields.io/badge/Docker%20%2F%20Linux-Deployment-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white&amp;labelColor=101826" alt="Docker and Linux deployment"/> <img src="https://img.shields.io/badge/RAG-Retrieval%20systems-55D6BE?style=flat-square&amp;labelColor=101826" alt="RAG retrieval systems"/> <img src="https://img.shields.io/badge/ROS_2-Robotics-82A8FF?style=flat-square&amp;labelColor=101826" alt="ROS 2 robotics"/></p>
 
 ## Live repository signals
 
