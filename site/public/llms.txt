@@ -1,0 +1,37 @@
+# Amardeep Singh — Engineering Portfolio
+
+> Amardeep Singh is an applied AI and systems engineer in Toronto. This site links public projects, research, implementation evidence, reproduction notes, and stated limitations.
+
+## Profile
+- [Portfolio home](https://amdeep.github.io/AmDeep/)
+- [GitHub](https://github.com/AmDeep)
+- [LinkedIn](https://www.linkedin.com/in/a-s-70a471a3/)
+- [Email](mailto:amardeeps5201@gmail.com)
+- [Google Scholar](https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&hl=en)
+- [Résumé (PDF)](https://amdeep.github.io/AmDeep/resume.pdf)
+
+## Engineering areas
+- Applied AI and machine learning, retrieval and agent systems
+- Backend and full-stack product engineering, data systems, cloud delivery
+- Robotics, research engineering, and technical evaluation
+
+## Opportunities
+- Senior/Staff engineering, applied AI/ML, systems architecture, forward-deployed and founding engineering
+- Robotics, technical leadership, consulting, and fractional engineering
+
+## Project pages
+- [Agent Systems Labs](https://amdeep.github.io/AmDeep/projects/agent-systems/): Runnable patterns for reliable agent systems, organized as independent packages. Maturity: Tested project suite. Source: https://github.com/AmDeep/AIAgents
+- [RAG Systems Labs](https://amdeep.github.io/AmDeep/projects/retrieval-labs/): Retrieval engineering experiments that make system choices easier to compare. Maturity: Tested project suite. Source: https://github.com/AmDeep/RAGSystemLabs
+- [Inference Systems Portfolio](https://amdeep.github.io/AmDeep/projects/inference-portfolio/): Inference and serving patterns paired with reproducible experiments. Maturity: Tested project suite. Source: https://github.com/AmDeep/inference-serving-portfolio
+- [Interactive Engineering Portfolio](https://amdeep.github.io/AmDeep/projects/interactive-portfolio/): A searchable engineering portfolio with crawlable project deep-dives, public repository signals, and interactive technical demonstrations. Maturity: Tested web application. Source: https://github.com/AmDeep/AmDeep
+- [EEG Pain-Response Analysis](https://amdeep.github.io/AmDeep/projects/eeg-analysis/): A reproducible EEG feature pipeline for exploratory pain/no-pain classification with subject-held-out evaluation. Maturity: Exploratory research. Source: https://github.com/AmDeep/EEG-Analysis-Review
+- [ROS 2 + vLLM Navigation Bridge](https://amdeep.github.io/AmDeep/projects/ros2-navigation/): Turns a mission into structured waypoints for a deterministic local controller. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/ros2-vllm-navigation-bridge
+- [Manipulation Safety Gateway](https://amdeep.github.io/AmDeep/projects/manipulation-gateway/): A robot-arm planning boundary for validating proposed joint targets. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/manipulation-vllm-safety-gateway
+- [Edge Vision Inspector](https://amdeep.github.io/AmDeep/projects/edge-vision/): An inspection pipeline that keeps capture metadata and robot state explicit. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/edge-vision-vllm-inspector
+- [Fleet Telemetry & vLLM Ops](https://amdeep.github.io/AmDeep/projects/fleet-telemetry/): Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/fleet-telemetry-vllm-ops
+- [Edge IMU Anomaly Detector](https://amdeep.github.io/AmDeep/projects/edge-imu/): Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/edge-imu-anomaly
+
+## Reading notes
+- Project pages separate repository evidence from simulations and do not imply production deployment or measured impact unless the linked source states it.
+- The EEG demonstration uses synthetic samples; it is not clinical evidence.
+- The robotics scene uses illustrative kinematics, not calibrated dimensions or a hardware result.

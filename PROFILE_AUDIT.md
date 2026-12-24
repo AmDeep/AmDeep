@@ -2,7 +2,7 @@
 
 ## What was checked
 
-The public `AmDeep/AmDeep` repository, its profile README, generated SVGs, Python generators, tests, and GitHub Actions workflows were reviewed. The eight featured repositories were also checked against their README descriptions so that project claims in the profile remain within the evidence those repositories publish.
+The public `AmDeep/AmDeep` repository, its profile README, generated SVGs, Python generators, tests, GitHub Actions workflows, and portfolio site were reviewed. Nine curated repositories were checked against their README descriptions so that project claims remain within the evidence those repositories publish.
 
 ## Confirmed discrepancies
 
@@ -12,16 +12,19 @@ The public `AmDeep/AmDeep` repository, its profile README, generated SVGs, Pytho
 4. **The visible stats path and the older updating workflow disagreed.** The older workflow generated an unused `assets/metrics.svg`, while the README used third-party stats, streak, activity-graph, and profile-view services. The activity-graph endpoint returned “This deployment is temporarily paused” during that audit. The current README uses self-hosted repository/language metrics and a public-contribution workflow instead of those stats endpoints.
 5. **The generator and test files were duplicated.** Root-level and `scripts/` copies of `build_profile.py`, `render_metrics.py`, and the metrics tests were byte-for-byte identical. The existing test suite passed three tests, but none exercised the main profile generator or checked that every README image existed.
 6. **The profile spent space on unreliable/low-signal widgets.** It repeated broad tool lists and multiple charts, while the most verifiable evidence was in the project repositories. The revised README leads with evidence-linked work and the engineering decisions those repositories demonstrate.
-7. **The public profile lacked a direct hiring contact.** The GitHub account metadata had no bio or website URL. AmDeep supplied a LinkedIn profile URL, which is now included in the generated README, dashboard, and structured profile metadata. No email address was inferred or added.
+7. **The public profile lacked direct hiring links.** LinkedIn was already in the profile source; the refresh adds direct email and a public résumé link alongside GitHub, LinkedIn, Scholar, and the portfolio.
 
 ## What the replacement changes
 
-- Rebuilds the profile as a proof-led review path: a clear role, eight evidence-based project cards, engineering approach, current repository signals, and links to the source.
+- Rebuilds the profile as a proof-led review path: broader engineering positioning, 10 evidence-based project cards, maturity labels, engineering approach, live repository signals, CI/deployment links, and direct source links.
 - Removes the old unsupported contribution-count graphic and third-party stats widgets. The contribution snake and streak cards now come from the public contribution calendar.
 - Adds self-hosted light/dark repository and language cards, contribution streaks, and accessible descriptions; the contribution snake also switches with the viewer's theme. Focused stack badges sit below the bio. The interactive dashboard already provides reduced-motion support, a page-wide pause control, responsive project artwork, project search/filters/comparison, chart ranges, and a keyboard command palette.
-- Adds a separate responsive dashboard with evidence-led project case studies, keyboard command search, interactive system stages, mobile navigation, repository sorting and recovery states, a recent-push selector, language mix, and a 12-month chart. Chart code is lazy-loaded and split from the first page bundle.
-- Adds server-rendered profile content, canonical/social metadata, a share card, `robots.txt`, a sitemap, and a `Person` JSON-LD record.
-- Keeps portfolio claims scoped to documented repository contents. The 12/15/12 figures are counts of documented labs/projects/stages, not deployment, usage, or business-impact metrics.
+- Adds a responsive dashboard with a searchable repository universe, category/maturity filters, a searchable toolbox, interactive case studies, source-linked engineering decisions, command search, recent-push and language views, and project comparison.
+- Adds five interactive technical walkthroughs: RAG stages, agent controls, EEG evaluation splits, a synthetic signal with computed features, and an interactive 3D arm scene. The EEG and robot views state that they are synthetic/illustrative and not clinical or hardware results. The 3D code is loaded only when a visitor opens that walkthrough.
+- Adds static HTML deep-dives for each curated project, with unique titles/descriptions/canonicals, Open Graph and X cards, SoftwareSourceCode and BreadcrumbList JSON-LD, readable evidence, methods, decisions, reproduction instructions, source links, and limitations.
+- Adds configured canonical URLs, Person/WebSite/ProfilePage/FAQPage schema, `robots.txt`, a project sitemap, and experimental `llms.txt`. Crawler access remains open to all user agents; no AI-specific training policy was changed.
+- Publishes the approved résumé as `resume.pdf` and adds direct email, LinkedIn, GitHub, Scholar, portfolio, and résumé links. No contact-form backend or visitor analytics were added.
+- Keeps portfolio claims scoped to documented repository contents. The 12/15/12 figures are counts of documented labs/projects/stages, not deployment, usage, or business-impact metrics. Project maturity labels distinguish tested suites, replay-tested prototypes, and exploratory research.
 - Adds Python data/SVG tests and expanded React interaction tests, plus CI validation for the generated README, dashboard, static-rendered content, and production build.
 
 ## Live-data behavior and limits
@@ -39,9 +42,13 @@ The public `AmDeep/AmDeep` repository, its profile README, generated SVGs, Pytho
 
 ## Dashboard stack and interaction
 
-The dashboard is a static client-side app; it does not run JavaScript inside the GitHub profile README itself. It uses React 19.3.0, TypeScript 7.0.2, Vite 8.4.0, Recharts 3.11.1 for data visuals, Motion 14.14.0 for restrained transitions, and Lucide React 1.81.0 for interface icons. Vitest 5.1.0 and Testing Library cover core interactions. Versions are locked in `site/package-lock.json`.
+The portfolio uses React 19.3.0, TypeScript 7.0.2, Vite 8.4.0, Recharts 3.11.1, Motion 14.14.0, Lucide React 1.81.0, and Three.js 0.188.0. The 3D scene is a dynamic import and uses a low-power WebGL renderer. Vitest 5.1.0, Testing Library, and axe-core cover interactions, kinematics, and initial-page accessibility structure. Versions are locked in `site/package-lock.json`.
 
 The layout is original, not copied from another developer. It applies broad portfolio guidance—clear positioning, a curated set of projects, direct evidence links, and accessible motion—while using a distinct visual system. Motion respects `prefers-reduced-motion`, and the page-level pause control also stops looping project artwork; charts remain code-split from the main bundle.
+
+## Repository discoverability metadata
+
+Descriptions and GitHub topics were added or refined for the profile repository and its nine curated project repositories: `AmDeep`, `AIAgents`, `RAGSystemLabs`, `inference-serving-portfolio`, `EEG-Analysis-Review`, `ros2-vllm-navigation-bridge`, `manipulation-vllm-safety-gateway`, `edge-vision-vllm-inspector`, `fleet-telemetry-vllm-ops`, and `edge-imu-anomaly`. Repository names and links were not changed.
 
 ## Evidence used for project descriptions
 
@@ -52,11 +59,13 @@ The layout is original, not copied from another developer. It applies broad port
 - `manipulation-vllm-safety-gateway`: README describes validating proposed joint targets and rejecting invalid targets while keeping actuator limits deterministic.
 - `edge-vision-vllm-inspector`: README describes capture metadata, robot state, optional semantic interpretation, and offline replay.
 
-## Suggested GitHub account bio
+## Suggested GitHub account bio and website
 
-`Applied AI engineer | Retrieval, agents & robotics | Toronto`
+`Applied AI & systems engineer | Software, data, research & robotics | Toronto`
 
-This is a suggestion only; changing the account bio is a separate profile-settings action and is not part of these repository files.
+Website: https://amdeep.github.io/AmDeep/
+
+The repository README, description, topics, and homepage URL use this broader positioning. The account-level bio and profile website are separate GitHub profile settings and were not changed with the repository updates.
 
 ## References
 

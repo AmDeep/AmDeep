@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="svg-title svg-description">
-  <title id="svg-title">Amardeep Singh — Applied AI engineer &amp; researcher</title>
+  <title id="svg-title">Amardeep Singh — Applied AI &amp; systems engineer</title>
   <desc id="svg-description">Animated system map linking applied AI, chemical and biological engineering, robotics, and research. The README links to the full interactive portfolio.</desc>
   <style>
     .sans{font-family:Inter,'Segoe UI',Arial,sans-serif}
@@ -41,8 +41,8 @@
   <ellipse cx="937" cy="190" rx="255" ry="210" fill="url(#hero-glow)"/>
   <path d="M654 0V390" stroke="#58718D" stroke-opacity=".28"/>
   <text x="64" y="67" class="mono" font-size="13" fill="#55D6BE" letter-spacing="2">AMDEEP SINGH · TORONTO</text>
-  <text x="64" y="131" class="sans" font-size="34" font-weight="760" fill="#F3F6FB">Applied AI engineer &amp; researcher</text>
-  <text x="66" y="178" class="sans" font-size="19" fill="#C4D1E2">LLMs · chemical engineering · robotics · biomanufacturing</text>
+  <text x="64" y="131" class="sans" font-size="34" font-weight="760" fill="#F3F6FB">Applied AI &amp; systems engineer</text>
+  <text x="66" y="178" class="sans" font-size="19" fill="#C4D1E2">ML · data systems · robotics · research engineering</text>
   <text x="66" y="224" class="sans" font-size="15" fill="#A9B8CC">I build inspectable systems across AI, chemical</text>
   <text x="66" y="247" class="sans" font-size="15" fill="#A9B8CC">engineering, research, robotics, and edge computing.</text>
   <g class="mono" font-size="10" letter-spacing=".7">

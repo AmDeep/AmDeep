@@ -1,6 +1,6 @@
 # Profile visuals and refresh guide
 
-The profile now follows a compact sequence: animated hero, typing intro, short bio, skill badges, theme-aware public stats, contribution activity, then deeper project and career details, with social links at the end.
+The profile now follows a compact sequence: animated hero, positioning statement, direct résumé/email/LinkedIn links, live validation and repository signals, project and career details, then research and contact. The deployed portfolio complements the README with searchable projects, maturity and toolbox filters, static project deep-dives, and interactive technical walkthroughs.
 
 ## Components selected
 
@@ -12,10 +12,13 @@ The profile now follows a compact sequence: animated hero, typing intro, short b
 | Repository and language cards | `scripts/fetch_profile_metrics.py` | Generates accessible light/dark SVGs from public repository metadata; no rate-limited stats-card service. |
 | Streak cards | `scripts/render_contribution_streak.py` | Calculates public contribution streaks from GitHub GraphQL and publishes light/dark cards. |
 | Contribution animation | `Platane/snk@v3` in GitHub Actions | Produces a familiar contribution-calendar animation with light and dark palettes. |
-| Interactive portfolio | React, `motion`, `recharts`, and `lucide-react` | Powers reduced-motion-aware animation, charts, project filtering/search, case-study dialogs, project comparison, and the keyboard command palette. |
+| Interactive portfolio | React, `motion`, `recharts`, `lucide-react`, and Three.js | Powers reduced-motion-aware animation, charts, category/maturity/tool filtering, case-study dialogs, project comparison, a keyboard command palette, and an on-demand low-power 3D robotics scene. |
+| Searchable project pages | Build-time server rendering in `site/scripts/prerender.mjs` | Creates HTML per curated project with unique metadata, source links, implementation details, engineering decisions, evidence, reproduction steps, and limits. |
+| Search metadata | Configured canonical URL, JSON-LD, sitemap, `robots.txt`, and `llms.txt` | Gives crawlers and answer engines readable content and direct source paths; `llms.txt` is supplemental and makes no ranking promise. |
+| Accessibility checks | Keyboard interaction tests and `axe-core` | Checks initial-page structure and accessible naming in automated tests; contrast still requires a rendered-browser review. |
 | Publishing | `peaceiris/actions-gh-pages@v4` | Publishes only generated SVG assets to the dedicated `output` branch. |
 
-The README keeps one contribution animation and a small number of focused visuals. It does not add a visitor counter, third-party stats service, pet, bonsai, RepoVerse, game overlay, or extra theme framework: those options add tracking, recurring maintenance, or visual noise without improving the evidence-led portfolio.
+The résumé PDF is publicly served at `https://amdeep.github.io/AmDeep/resume.pdf`, and the site includes direct email and LinkedIn links. Crawling remains open to all user agents as it was before this update. No visitor counter, analytics tracker, or contact-form backend was added.
 
 ## Reviewed alternatives not added
 
@@ -24,7 +27,7 @@ The README keeps one contribution animation and a small number of focused visual
 - **Man0dya graphs, github-motion, GitHub Gravity, profile-motion, and 3D contribution effects:** the contribution snake is the single selected graph animation, keeping the README focused and lightweight.
 - **GitHub Pet, Git Bonsai, RepoVerse, DevQuest, Cortex, and GitSkins:** the portfolio dashboard already provides project search, evidence filters, case studies, comparison, and a keyboard command palette. Extra themed widgets would repeat those interactions and weaken the professional presentation.
 - **Visitor counters, Spotify/Last.fm, WakaTime, and daily badges:** these are optional, add tracking or extra account data, and do not improve the profile's evidence of engineering work.
-- **Additional frontend packages:** the existing React, Motion, Recharts, and Lucide packages already cover the dashboard's transitions, charts, and icons; the README assets use SVG and do not need another runtime dependency.
+- **Additional frontend packages:** Three.js is used only for the actual 3D robot-arm walkthrough; the scene loads when selected and uses a low device-pixel ratio and low-power renderer hints. The rest of the page continues to use React, Motion, Recharts, and Lucide.
 
 ## What updates automatically
 
@@ -32,6 +35,17 @@ The README keeps one contribution animation and a small number of focused visual
 - The contribution snake and streak cards are generated daily and when the profile README changes. They use public contribution data only and publish to the dedicated `output` branch.
 - The language graphic counts each owned public non-fork repository once by GitHub's primary-language label. It does not represent code volume or time spent.
 - The contribution graphic and streak cards use the public contribution calendar. Private contribution data is not requested.
+- The profile repository refresh rebuilds the portfolio and regenerates project HTML, sitemap, crawler rules, and `llms.txt`. Project descriptions and maturity labels remain curated in `profile-content.json`.
+
+## Update the portfolio and recruiter links
+
+- Edit curated role, résumé, and featured-project details in `profile-content.json`.
+- Set the canonical base URL in `site/site-config.json`; the Vite build uses that value for the base path, canonical links, JSON-LD, sitemap, and project URLs.
+- Project deep-dive content and documented trade-offs live in `site/src/data/caseStudies.ts`. The site build emits one static HTML page per matching project.
+- The résumé source is stored as `site/public/resume.pdf` and copied from the source CV only with explicit approval.
+- Descriptions and topics are curated for the profile repository and the nine repositories represented in the portfolio.
+- Run `python scripts/fetch_profile_metrics.py` to refresh public repository metadata and the generated profile README. The `refresh-profile` workflow runs on changes and on its scheduled poll.
+- The build rewrites `site/public/robots.txt` as an allow-all policy plus the configured sitemap URL; review this file if crawler access policy changes.
 
 ## Run the contribution workflow manually
 

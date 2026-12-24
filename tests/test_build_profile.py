@@ -26,7 +26,7 @@ class ProfileBuilderTests(unittest.TestCase):
 
     def test_profile_content_has_unique_project_ids_and_links(self) -> None:
         validate_content(self.content)
-        self.assertEqual(len(self.content["projects"]), 8)
+        self.assertEqual(len(self.content["projects"]), 10)
         self.assertEqual(len(self.content["career"]), 11)
         self.assertEqual(len(self.content["education"]), 3)
         self.assertEqual(
@@ -76,7 +76,11 @@ class ProfileBuilderTests(unittest.TestCase):
         self.assertIn("readme-typing-svg.demolab.com", readme)
         self.assertIn("img.shields.io/badge/Python", readme)
         self.assertIn("img.shields.io/badge/Rust", readme)
-        self.assertIn("Building+inspectable+AI+systems", readme)
+        self.assertIn("Applied+AI+%26+systems+engineering", readme)
+        self.assertIn("validate-profile.yml/badge.svg", readme)
+        self.assertIn("refresh-profile.yml/badge.svg", readme)
+        self.assertIn("mailto:amardeeps5201@gmail.com", readme)
+        self.assertIn("https://amdeep.github.io/AmDeep/resume.pdf", readme)
         self.assertIn("profile/languages.svg", readme)
         self.assertIn("profile/metrics-light.svg", readme)
         self.assertIn("profile/languages-light.svg", readme)
@@ -205,6 +209,13 @@ class ProfileBuilderTests(unittest.TestCase):
         evidence = self.outputs["profile/evidence.svg"]
         self.assertIn("PROJECT SCOPE, NOT VANITY METRICS", evidence)
         self.assertIn("not deployment volume or user impact", evidence)
+
+    def test_project_maturity_is_visible_for_every_featured_project(self) -> None:
+        readme = self.outputs["README.md"]
+        for project in self.content["projects"]:
+            with self.subTest(project=project["id"]):
+                self.assertTrue(project["maturity"])
+                self.assertIn(f"Project maturity:</em> {project['maturity']}", readme)
 
 
 if __name__ == "__main__":

@@ -12,8 +12,10 @@ export interface ReproductionGuide {
 export interface CaseStudy {
   challenge: string;
   design: string[];
+  decisions: string[];
   evidence: string[];
   signals: string[];
+  technologies: string[];
   boundary: string;
   links: CaseStudyLink[];
   reproduction: ReproductionGuide;
@@ -32,11 +34,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Twelve independently packaged Python labs, each with package metadata, a namespaced module, a command, tests, architecture-diagram source, and captured demo evidence.",
       "Examples cover strict tool parsing, authorization before credential access, bounded retry budgets, idempotency, and independent completion checks.",
     ],
+    decisions: [
+      "Keep labs independently inspectable so one pattern can be tested without launching the full portfolio.",
+      "Inject model and service dependencies so the core workflow runs against local fixtures.",
+    ],
     evidence: [
       "The authorization example denies access before credential use.",
       "The idempotency lab records results for replay, while the completion gate checks postconditions independently.",
     ],
     signals: ["Automated tests", "Replay", "Safety gate"],
+    technologies: ["Python", "Package-per-lab design", "pytest", "Idempotency"],
     boundary:
       "The README describes a lab suite and its artifacts; it does not claim production deployment, customer usage, or measured business impact.",
     links: [
@@ -66,11 +73,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Fifteen focused projects are independently packaged, tested, and documented with their contracts and limitations.",
       "Model and hosted-service dependencies are injected; checked-in fixtures run locally.",
     ],
+    decisions: [
+      "Compare retrieval stages against repeatable local inputs instead of tying the demonstrations to one hosted provider.",
+      "Keep reranking and evaluation visible as separate stages so retrieval and answer grounding can be inspected independently.",
+    ],
     evidence: [
       "The project map includes hybrid search, reranking, GraphRAG, faithfulness checks, and explicit context precision/recall evaluation.",
       "The README documents local test and verifier commands.",
     ],
     signals: ["Automated tests", "Evaluation"],
+    technologies: ["Python", "Hybrid search", "Reranking", "GraphRAG", "Evaluation fixtures"],
     boundary:
       "The repository demonstrates runnable experiments and evaluation fixtures; it does not claim production retrieval quality, hosted-service performance, or customer outcomes.",
     links: [
@@ -100,11 +112,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Twelve independent project stages cover capacity arithmetic, event traces, quantization evaluation, cache replay, batching simulation, routing, latency/cost analysis, and serving patterns.",
       "The README labels evidence status by stage instead of presenting every experiment as a benchmark.",
     ],
+    decisions: [
+      "Present serving patterns as separate experiments so configuration changes remain attributable.",
+      "Keep measurements beside their environment and limitations rather than reporting benchmark values without context.",
+    ],
     evidence: [
       "The stage map distinguishes CPU timing, analytical models, synthetic traces, fixture-only evaluation, and live-engine work.",
       "A shared regression suite and portfolio audit script are documented.",
     ],
     signals: ["Automated tests", "Evaluation", "Benchmarks"],
+    technologies: ["Python", "Quantization", "Batching", "Cache replay", "Serving patterns"],
     boundary:
       "The README states that no GPU engine run was performed on the development host and that some GPU measurements remain unrun. No production benchmark is implied.",
     links: [
@@ -127,6 +144,52 @@ export const caseStudies: Record<string, CaseStudy> = {
       note: "The README requires Python 3.10+ and says the experiments use the standard library. Checks do not imply a GPU-engine run.",
     },
   },
+  "interactive-portfolio": {
+    challenge:
+      "Make a broad engineering profile easy to evaluate through searchable evidence, direct source links, clear project maturity, and readable project pages.",
+    design: [
+      "A React and TypeScript portfolio combines category, maturity, and documented-tool filters with project comparison and source-linked case studies.",
+      "The build server-renders the home page and emits a separate static page for each curated project with canonical/social metadata and structured data.",
+      "Public GitHub metadata refreshes the README and project snapshot; the project viewer and technical walkthroughs remain usable without a server-side API.",
+    ],
+    decisions: [
+      "Keep source-backed project descriptions, evidence, reproduction steps, and limits in the page rather than hiding them inside canvas content.",
+      "Load the Three.js robotics scene only when a visitor opens that walkthrough and limit the renderer to a low device-pixel ratio.",
+      "Generate repository metrics from public API data and fail closed on missing or invalid responses instead of publishing invented zero values.",
+    ],
+    evidence: [
+      "The repository documents 25 Python tests, 33 dashboard tests, a production build, and static metadata/sitemap checks.",
+      "GitHub Actions runs profile validation and builds and publishes the portfolio on profile changes.",
+      "The site contains project pages, a generated sitemap, `robots.txt`, an experimental `llms.txt`, and the approved public résumé.",
+    ],
+    signals: ["Automated tests", "Static generation", "GitHub Actions", "Accessibility"],
+    technologies: ["React", "TypeScript", "Vite", "Three.js", "Recharts", "Motion", "Vitest", "GitHub Actions"],
+    boundary:
+      "The site is a published static portfolio. Repository counts describe public GitHub metadata; the EEG and robotics walkthroughs remain synthetic or illustrative and are not clinical, hardware, or business-impact results.",
+    links: [
+      {
+        label: "Portfolio README",
+        href: "https://github.com/AmDeep/AmDeep/blob/main/README.md",
+      },
+      {
+        label: "Live portfolio",
+        href: "https://amdeep.github.io/AmDeep/",
+      },
+      {
+        label: "Profile refresh and Pages workflow",
+        href: "https://github.com/AmDeep/AmDeep/blob/main/.github/workflows/refresh-profile.yml",
+      },
+      {
+        label: "Static project-page generator",
+        href: "https://github.com/AmDeep/AmDeep/blob/main/site/scripts/prerender.mjs",
+      },
+    ],
+    reproduction: {
+      shell: "Bash",
+      command: "cd site\nnpm ci\nnpm test\nnpm run build\nnpm run check:site",
+      note: "Requires Node.js 24. The build generates static portfolio routes and metadata; it does not execute a live model or connect to physical hardware.",
+    },
+  },
   "ros2-navigation": {
     challenge:
       "Translate a natural-language mission into a waypoint without letting a language model issue motor commands.",
@@ -134,11 +197,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "A vLLM adapter can produce a structured waypoint; a deterministic local controller converts it to bounded Twist-compatible output.",
       "The model adapter stays outside the control loop, with replay checks and an obstacle-stop boundary documented in the repository.",
     ],
+    decisions: [
+      "Separate language interpretation from the deterministic controller; the controller consumes structured waypoints, not free-form text.",
+      "Bound output commands and validate them in replay before connecting a live robot.",
+    ],
     evidence: [
       "The repository publishes an architecture diagram and replay-output artifact.",
       "The README documents replay and ROS 2 execution paths separately.",
     ],
     signals: ["Replay", "Safety gate"],
+    technologies: ["ROS 2", "vLLM adapter", "Structured waypoints", "Twist-compatible control"],
     boundary:
       "The fixture is replay input, not a physical-robot result. The README explicitly keeps model interpretation out of the motor-command path.",
     links: [
@@ -168,11 +236,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "The gateway validates request schemas, configured joint limits, maximum joint-space steps, and an explicit execute flag.",
       "The default CLI is dry-run and returns a JSON decision; invalid or unavailable planning produces an explicit rejection state.",
     ],
+    decisions: [
+      "Treat proposed targets as untrusted input and validate joint and step bounds before planning.",
+      "Keep actuator limits deterministic and outside the proposal-generation path.",
+    ],
     evidence: [
       "The README describes a deterministic validation path before any actuator adapter.",
       "Architecture and replay-output artifacts are linked from the repository.",
     ],
     signals: ["Replay", "Safety gate"],
+    technologies: ["Python", "vLLM adapter", "Joint-space limits", "Dry-run planning"],
     boundary:
       "The repository does not claim a production robot adapter or hardware emergency-stop integration; the README identifies those as separate deployment work.",
     links: [
@@ -202,11 +275,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "The pipeline moves from frame metadata to a typed task request, optional vLLM JSON plan, safety gate, and inspection result.",
       "Offline replay is documented separately from live camera and inference integrations.",
     ],
+    decisions: [
+      "Preserve capture metadata and robot state through the inspection path so outputs remain reviewable.",
+      "Make semantic interpretation optional so offline replay checks the pipeline without a live model.",
+    ],
     evidence: [
       "The README links architecture and offline replay artifacts.",
       "It documents a strict JSON response shape and explicitly states which data must come from real inputs.",
     ],
     signals: ["Replay", "Safety gate", "Edge runtime"],
+    technologies: ["Python", "vLLM adapter", "Typed task requests", "Offline replay"],
     boundary:
       "The checked-in frame is a replay fixture, not a live camera measurement. The README does not claim GPU execution on the development machine.",
     links: [
@@ -236,11 +314,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "The monitor validates timestamp, battery, position, fault, and optional temperature fields, then derives freshness, battery, and error health.",
       "A vLLM prompt is built from computed facts; replay, MQTT adapter, and Prometheus export are distinct paths.",
     ],
+    decisions: [
+      "Compute fleet-health facts from validated telemetry before constructing optional copilot context.",
+      "Keep replay, MQTT ingestion, and Prometheus export as distinct paths with different live-system requirements.",
+    ],
     evidence: [
       "The repository documents a replay CLI, architecture diagram, and replay-output artifact.",
       "It includes Jetson tegrastats parsing and Prometheus-format metric export.",
     ],
     signals: ["Replay", "Observability", "Grounded copilot"],
+    technologies: ["Python", "MQTT adapter", "Prometheus metrics", "Jetson telemetry", "vLLM"],
     boundary:
       "The checked-in fixture is replay data, not a live fleet. Production MQTT requires TLS, authentication, topic authorization, QoS/session policy, and an explicit clock strategy.",
     links: [
@@ -274,11 +357,16 @@ export const caseStudies: Record<string, CaseStudy> = {
       "The pipeline reads timestamped acceleration and angular-velocity samples, computes window features, and emits evidence with deterministic scores.",
       "Runtime capability detection separates the CPU fallback from optional CuPy or ONNX Runtime deployment paths.",
     ],
+    decisions: [
+      "Keep deterministic scoring available on the CPU and detect optional accelerators as separate runtime capabilities.",
+      "Use replay data to inspect the pipeline without implying physical-sensor validation.",
+    ],
     evidence: [
       "The README documents a CSV replay command, JSON Lines output, and architecture/replay artifacts.",
       "A capability report identifies available runtimes; no model weights are bundled.",
     ],
     signals: ["Replay", "Edge runtime", "Deterministic scoring"],
+    technologies: ["Python", "CSV replay", "CuPy optional backend", "ONNX Runtime optional backend"],
     boundary:
       "The included CSV is software replay data, not a physical-device result. The repository does not claim trained-model accuracy or hardware benchmark performance.",
     links: [
@@ -303,6 +391,46 @@ export const caseStudies: Record<string, CaseStudy> = {
       shell: "PowerShell",
       command: '$env:PYTHONPATH = "src"\npython -m imu_edge.cli data\\imu.csv --window 8 --threshold 2.5',
       note: "The included CSV is software replay data, not a physical-device measurement.",
+    },
+  },
+  "eeg-analysis": {
+    challenge:
+      "Evaluate pain/no-pain EEG features while keeping participant separation and fold-specific preprocessing explicit.",
+    design: [
+      "The repository documents OpenNeuro ds005284 with 26 Biosemi subjects and a reproducible feature pipeline over C3, CZ, and C4.",
+      "Its leakage-aware LOSO path fits scaling, variance filtering, and ANOVA-F feature selection on training folds only.",
+      "The README documents time-domain, spectral, multiscale, nonlinear, and connectivity feature families.",
+    ],
+    decisions: [
+      "Use leave-one-subject-out evaluation to keep each held-out participant outside the training set.",
+      "Fit scaling, variance filtering, and ANOVA-F selection on each training fold only to prevent preprocessing leakage.",
+    ],
+    evidence: [
+      "The public README links the leakage-safe ablation script and describes the held-out-subject evaluation protocol.",
+      "Published repository notes report qualitative comparisons, but do not provide exact AUC values in the summary.",
+    ],
+    signals: ["Automated tests", "Evaluation"],
+    technologies: ["Python", "OpenNeuro ds005284", "Biosemi EEG", "LOSO validation", "Feature engineering"],
+    boundary:
+      "This is exploratory research, not a clinically validated test or medical decision system. The interactive signal example on this site is synthetic and contains no participant data.",
+    links: [
+      {
+        label: "Repository README",
+        href: "https://github.com/AmDeep/EEG-Analysis-Review/blob/main/README.md",
+      },
+      {
+        label: "Leakage-safe ablation script",
+        href: "https://github.com/AmDeep/EEG-Analysis-Review/blob/main/Amar/06_biomarker_loso_ablation.py",
+      },
+      {
+        label: "OpenNeuro dataset ds005284",
+        href: "https://openneuro.org/datasets/ds005284",
+      },
+    ],
+    reproduction: {
+      shell: "Bash",
+      command: "python -m pip install -r Amar/requirements.txt\npython Amar/06_biomarker_loso_ablation.py",
+      note: "The repository requires Python 3.10+ and access to the dataset files or its documented downloader. Reproducing the analysis does not establish clinical validity.",
     },
   },
 };

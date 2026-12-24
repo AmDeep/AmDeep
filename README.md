@@ -1,39 +1,44 @@
 # Amardeep Singh
 
 <!-- Header: custom animated SVG, followed by the lightweight typing SVG. -->
-<p align="center"><img src="profile/hero.svg" alt="Amardeep Singh, Applied AI engineer &amp; researcher working across applied AI, chemical engineering, research, and robotics in Toronto, Canada." width="100%"/></p>
+<p align="center"><img src="profile/hero.svg" alt="Amardeep Singh, Applied AI &amp; systems engineer working across applied AI, software systems, data engineering, research, and robotics in Toronto, Canada." width="100%"/></p>
 
-<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=20&amp;duration=2800&amp;pause=850&amp;color=55D6BE&amp;center=true&amp;vCenter=true&amp;width=1000&amp;lines=Building+inspectable+AI+systems;Model+output+%E2%86%92+validated+action;Agent+systems+%C2%B7+RAG+%C2%B7+Robotics+%C2%B7+Inference;Toronto+%C2%B7+Applied+AI+%26+Engineering" alt="Cycling profile headline: Building inspectable AI systems; model output to validated action; agent systems, RAG, robotics, and inference; Toronto, applied AI, and engineering." width="100%"/></p>
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=20&amp;duration=2800&amp;pause=850&amp;color=55D6BE&amp;center=true&amp;vCenter=true&amp;width=1000&amp;lines=Applied+AI+%26+systems+engineering;Research+%E2%86%92+tested+software;RAG+%C2%B7+Agents+%C2%B7+Data+%C2%B7+Robotics;Toronto+%C2%B7+Research+engineering" alt="Cycling profile headline: Applied AI and systems engineering; research to tested software; RAG, agents, data, and robotics; Toronto, research engineering." width="100%"/></p>
 
 ## About
 
-I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.
+I design and build software from research and architecture through implementation and evaluation. My work spans applied AI/ML, retrieval and agents, backend and full-stack product systems, data engineering, cloud delivery, and robotics—with source-linked evidence and clear limits.
 
-**Toronto, Canada · LLMs · chemical engineering · robotics · biomanufacturing**
+**Toronto, Canada · ML · data systems · robotics · research engineering**
 
 ## Skills & tools
 
 <p align="center"><img src="https://img.shields.io/badge/Python%20%2B%20PyTorch-Model%20development-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white&amp;labelColor=101826" alt="Python and PyTorch model development"/> <img src="https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-DEA584?style=flat-square&amp;logo=rust&amp;logoColor=white&amp;labelColor=101826" alt="Rust, C++, and Julia for systems and simulation"/> <img src="https://img.shields.io/badge/TypeScript%20%2F%20React-Interactive%20web-3178C6?style=flat-square&amp;logo=react&amp;logoColor=white&amp;labelColor=101826" alt="TypeScript and React interactive web"/> <img src="https://img.shields.io/badge/Docker%20%2F%20Linux-Deployment-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white&amp;labelColor=101826" alt="Docker and Linux deployment"/> <img src="https://img.shields.io/badge/RAG-Retrieval%20systems-55D6BE?style=flat-square&amp;labelColor=101826" alt="RAG retrieval systems"/> <img src="https://img.shields.io/badge/ROS_2-Robotics-82A8FF?style=flat-square&amp;labelColor=101826" alt="ROS 2 robotics"/></p>
 
+## Live validation
+
+[![Profile validation](https://github.com/AmDeep/AmDeep/actions/workflows/validate-profile.yml/badge.svg?branch=main)](https://github.com/AmDeep/AmDeep/actions/workflows/validate-profile.yml)
+[![Portfolio refresh and Pages deploy](https://github.com/AmDeep/AmDeep/actions/workflows/refresh-profile.yml/badge.svg?branch=main)](https://github.com/AmDeep/AmDeep/actions/workflows/refresh-profile.yml)
+
 ## Live repository signals
 
 <!-- These self-hosted charts use public repository metadata only. -->
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/metrics.svg?v=20261224T191806Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="profile/metrics-light.svg?v=20261224T191806Z"/>
-  <img src="profile/metrics.svg?v=20261224T191806Z" alt="Owned public repository count, total stars, primary language count, repositories pushed within 30 days, and a 12-month chart grouped by each repository's latest push date." width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/metrics.svg?v=20261224T200029Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile/metrics-light.svg?v=20261224T200029Z"/>
+  <img src="profile/metrics.svg?v=20261224T200029Z" alt="Owned public repository count, total stars, primary language count, repositories pushed within 30 days, and a 12-month chart grouped by each repository's latest push date." width="100%"/>
 </picture></p>
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/languages.svg?v=20261224T191806Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg?v=20261224T191806Z"/>
-  <img src="profile/languages.svg?v=20261224T191806Z" alt="Top primary programming languages by repository count. This counts repositories, not lines of code." width="560"/>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/languages.svg?v=20261224T200029Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg?v=20261224T200029Z"/>
+  <img src="profile/languages.svg?v=20261224T200029Z" alt="Top primary programming languages by repository count. This counts repositories, not lines of code." width="560"/>
 </picture></p>
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T191806Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak.svg?v=20261224T191806Z"/>
-  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T191806Z" alt="Public GitHub contribution summary showing the current streak, longest streak in the past year, and contribution total for the past year." width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T200029Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak.svg?v=20261224T200029Z"/>
+  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T200029Z" alt="Public GitHub contribution summary showing the current streak, longest streak in the past year, and contribution total for the past year." width="100%"/>
 </picture></p>
 
 <sub>Repository metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub may delay scheduled runs. Monthly bars group each repository by its latest push date, not commit volume. Language counts use one primary-language label per repository. Contribution cards use public data only; private contribution data is not requested.</sub>
@@ -41,14 +46,14 @@ I build AI and engineering systems that are easier to inspect, test, and trust�
 ## Contribution activity
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T191806Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake.svg?v=20261224T191806Z"/>
-  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T191806Z" alt="Animated visualization of AmDeep's public GitHub contribution calendar, refreshed daily. It shows public contribution days, not repository push counts." width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T200029Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake.svg?v=20261224T200029Z"/>
+  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T200029Z" alt="Animated visualization of AmDeep's public GitHub contribution calendar, refreshed daily. It shows public contribution days, not repository push counts." width="100%"/>
 </picture></p>
 
 ## Interactive portfolio
 
-The dashboard supports project search and evidence filters, linked technical case studies, comparison of up to three projects, repository search and sorting, 7/30/90-day metric ranges, and a keyboard command palette (`Ctrl/⌘+K`). Motion respects reduced-motion settings and can be paused.
+The portfolio provides searchable project and repository explorers with category, maturity, and documented-tool filters; comparison of up to three projects; interactive system walkthroughs; source-linked case studies; and dedicated static pages for curated projects. It also includes live public-repository metrics, career and research records, and direct contact links. Motion respects reduced-motion settings and can be paused.
 
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><img src="profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
@@ -60,8 +65,9 @@ The dashboard supports project search and evidence filters, linked technical cas
 ## Selected work
 
 <table>
-<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/AIAgents"><img src="profile/project-agent-systems.svg" alt="Agent Systems Labs: 12 independent Python labs. Runnable patterns for reliable agent systems, organized as independent packages." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/AIAgents">Agent Systems Labs</a></strong><br/>Runnable patterns for reliable agent systems, organized as independent packages.<br/><em>Evidence:</em> Per-lab tests, architecture notes, and demo evidence.</p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/RAGSystemLabs"><img src="profile/project-retrieval-labs.svg" alt="RAG Systems Labs: 15 focused projects. Retrieval engineering experiments that make system choices easier to compare." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/RAGSystemLabs">RAG Systems Labs</a></strong><br/>Retrieval engineering experiments that make system choices easier to compare.<br/><em>Evidence:</em> Local fixtures, tests, and injectable model/service dependencies.</p></td></tr>
-<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/inference-serving-portfolio"><img src="profile/project-inference-portfolio.svg" alt="Inference Systems Portfolio: 12-stage portfolio. Inference and serving patterns paired with reproducible experiments." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/inference-serving-portfolio">Inference Systems Portfolio</a></strong><br/>Inference and serving patterns paired with reproducible experiments.<br/><em>Evidence:</em> Benchmark evidence, assumptions, limitations, and follow-up work.</p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge"><img src="profile/project-ros2-navigation.svg" alt="ROS 2 + vLLM Navigation Bridge: Semantic planning · bounded control. Turns a mission into structured waypoints for a deterministic local controller." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge">ROS 2 + vLLM Navigation Bridge</a></strong><br/>Turns a mission into structured waypoints for a deterministic local controller.<br/><em>Evidence:</em> Bounded Twist output and replay-focused safety checks.</p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/AIAgents"><img src="profile/project-agent-systems.svg" alt="Agent Systems Labs: 12 independent Python labs. Runnable patterns for reliable agent systems, organized as independent packages." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/AIAgents">Agent Systems Labs</a></strong><br/>Runnable patterns for reliable agent systems, organized as independent packages.<br/><em>Project maturity:</em> Tested project suite<br/><em>Evidence:</em> Per-lab tests, architecture notes, and demo evidence.<br/><a href="https://amdeep.github.io/AmDeep/projects/agent-systems/">Project deep dive</a></p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/RAGSystemLabs"><img src="profile/project-retrieval-labs.svg" alt="RAG Systems Labs: 15 focused projects. Retrieval engineering experiments that make system choices easier to compare." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/RAGSystemLabs">RAG Systems Labs</a></strong><br/>Retrieval engineering experiments that make system choices easier to compare.<br/><em>Project maturity:</em> Tested project suite<br/><em>Evidence:</em> Local fixtures, tests, and injectable model/service dependencies.<br/><a href="https://amdeep.github.io/AmDeep/projects/retrieval-labs/">Project deep dive</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/inference-serving-portfolio"><img src="profile/project-inference-portfolio.svg" alt="Inference Systems Portfolio: 12-stage portfolio. Inference and serving patterns paired with reproducible experiments." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/inference-serving-portfolio">Inference Systems Portfolio</a></strong><br/>Inference and serving patterns paired with reproducible experiments.<br/><em>Project maturity:</em> Tested project suite<br/><em>Evidence:</em> Benchmark evidence, assumptions, limitations, and follow-up work.<br/><a href="https://amdeep.github.io/AmDeep/projects/inference-portfolio/">Project deep dive</a></p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/AmDeep"><img src="profile/project-interactive-portfolio.svg" alt="Interactive Engineering Portfolio: React · TypeScript · static project pages. A searchable engineering portfolio with crawlable project deep-dives, public repository signals, and interactive technical demonstrations." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/AmDeep">Interactive Engineering Portfolio</a></strong><br/>A searchable engineering portfolio with crawlable project deep-dives, public repository signals, and interactive technical demonstrations.<br/><em>Project maturity:</em> Tested web application<br/><em>Evidence:</em> Production build, interaction and kinematics tests, and static metadata/sitemap checks.<br/><a href="https://amdeep.github.io/AmDeep/projects/interactive-portfolio/">Project deep dive</a></p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/AmDeep/EEG-Analysis-Review"><img src="profile/project-eeg-analysis.svg" alt="EEG Pain-Response Analysis: Leakage-aware EEG analysis · 26 subjects. A reproducible EEG feature pipeline for exploratory pain/no-pain classification with subject-held-out evaluation." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/EEG-Analysis-Review">EEG Pain-Response Analysis</a></strong><br/>A reproducible EEG feature pipeline for exploratory pain/no-pain classification with subject-held-out evaluation.<br/><em>Project maturity:</em> Exploratory research<br/><em>Evidence:</em> LOSO validation fits scaling, variance filtering, and feature selection on training folds only.<br/><a href="https://amdeep.github.io/AmDeep/projects/eeg-analysis/">Project deep dive</a></p></td><td width="50%" valign="top"><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge"><img src="profile/project-ros2-navigation.svg" alt="ROS 2 + vLLM Navigation Bridge: Semantic planning · bounded control. Turns a mission into structured waypoints for a deterministic local controller." width="100%"/></a><p><strong><a href="https://github.com/AmDeep/ros2-vllm-navigation-bridge">ROS 2 + vLLM Navigation Bridge</a></strong><br/>Turns a mission into structured waypoints for a deterministic local controller.<br/><em>Project maturity:</em> Replay-tested prototype<br/><em>Evidence:</em> Bounded Twist output and replay-focused safety checks.<br/><a href="https://amdeep.github.io/AmDeep/projects/ros2-navigation/">Project deep dive</a></p></td></tr>
 </table>
 
 <details>
@@ -69,19 +75,19 @@ The dashboard supports project search and evidence filters, linked technical cas
 
 <a href="https://github.com/AmDeep/manipulation-vllm-safety-gateway"><img src="profile/project-manipulation-gateway.svg" alt="Manipulation Safety Gateway: Typed targets · explicit rejection. A robot-arm planning boundary for validating proposed joint targets." width="100%"/></a>
 
-**<a href="https://github.com/AmDeep/manipulation-vllm-safety-gateway">Manipulation Safety Gateway</a>** — A robot-arm planning boundary for validating proposed joint targets. **Evidence:** Out-of-limit proposals are rejected; actuator limits remain deterministic.
+**<a href="https://github.com/AmDeep/manipulation-vllm-safety-gateway">Manipulation Safety Gateway</a>** — A robot-arm planning boundary for validating proposed joint targets. **Evidence:** Out-of-limit proposals are rejected; actuator limits remain deterministic. · <a href="https://amdeep.github.io/AmDeep/projects/manipulation-gateway/">Project deep dive</a>
 
 <a href="https://github.com/AmDeep/edge-vision-vllm-inspector"><img src="profile/project-edge-vision.svg" alt="Edge Vision Inspector: Edge capture · offline replay. An inspection pipeline that keeps capture metadata and robot state explicit." width="100%"/></a>
 
-**<a href="https://github.com/AmDeep/edge-vision-vllm-inspector">Edge Vision Inspector</a>** — An inspection pipeline that keeps capture metadata and robot state explicit. **Evidence:** Semantic interpretation is optional; replay runs without a live model.
+**<a href="https://github.com/AmDeep/edge-vision-vllm-inspector">Edge Vision Inspector</a>** — An inspection pipeline that keeps capture metadata and robot state explicit. **Evidence:** Semantic interpretation is optional; replay runs without a live model. · <a href="https://amdeep.github.io/AmDeep/projects/edge-vision/">Project deep dive</a>
 
 <a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops"><img src="profile/project-fleet-telemetry.svg" alt="Fleet Telemetry &amp; vLLM Ops: Replayable fleet health · grounded copilot. Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts." width="100%"/></a>
 
-**<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops">Fleet Telemetry &amp; vLLM Ops</a>** — Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts. **Evidence:** Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements.
+**<a href="https://github.com/AmDeep/fleet-telemetry-vllm-ops">Fleet Telemetry &amp; vLLM Ops</a>** — Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts. **Evidence:** Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements. · <a href="https://amdeep.github.io/AmDeep/projects/fleet-telemetry/">Project deep dive</a>
 
 <a href="https://github.com/AmDeep/edge-imu-anomaly"><img src="profile/project-edge-imu.svg" alt="Edge IMU Anomaly Detector: Windowed IMU features · deterministic scores. Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary." width="100%"/></a>
 
-**<a href="https://github.com/AmDeep/edge-imu-anomaly">Edge IMU Anomaly Detector</a>** — Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary. **Evidence:** CSV replay, JSONL output, CPU fallback, and runtime capability reporting.
+**<a href="https://github.com/AmDeep/edge-imu-anomaly">Edge IMU Anomaly Detector</a>** — Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary. **Evidence:** CSV replay, JSONL output, CPU fallback, and runtime capability reporting. · <a href="https://amdeep.github.io/AmDeep/projects/edge-imu/">Project deep dive</a>
 </details>
 
 <p align="center"><img src="profile/evidence.svg" alt="Documented portfolio scope: 12 agent labs, 15 retrieval projects, and a 12-stage inference portfolio; these are repository scope counts, not deployment metrics." width="100%"/></p>
@@ -145,7 +151,7 @@ Only these four records were matched to publisher or repository pages in this re
 </details>
 
 
-<p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
+<p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide · Three.js (the low-power WebGL arm scene loads on demand). The README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
 
 ## How I work
 
@@ -158,18 +164,18 @@ Only these four records were matched to publisher or repository pages in this re
 ## Areas of focus
 
 **Applied AI:** agent systems · retrieval-augmented generation · inference and serving<br/>
-**Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
-**Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
+**Software and data:** backend and product engineering · data pipelines · cloud and deployment work<br/>
+**Research and advanced engineering:** machine-learning evaluation · robotics/physical AI · chemical engineering · biomanufacturing · cheminformatics
 
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 
 ## Looking for
 
-Interested in opportunities that combine applied AI, research, and engineering.
+Interested in Senior and Staff software engineering, applied AI/ML, AI systems architecture, forward-deployed and founding engineering, robotics, technical leadership, and consulting or fractional engineering engagements.
 
 ## Contact & profiles
 
-<a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://amdeep.github.io/AmDeep/">Interactive portfolio</a>
+<a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="mailto:amardeeps5201@gmail.com">Email</a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://amdeep.github.io/AmDeep/">Interactive portfolio</a> · <a href="https://amdeep.github.io/AmDeep/resume.pdf">Résumé (PDF)</a>
 
 ---
 

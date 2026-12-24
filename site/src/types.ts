@@ -29,6 +29,7 @@ export interface PortfolioProject {
   url: string;
   category: string;
   scope: string;
+  maturity: string;
   summary: string;
   evidence: string;
   featured: boolean;

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-24T19:18:06Z",
+  "generatedAt": "2026-12-24T20:00:29Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 10,
     "repositoriesPushed30d": 13,
     "repositoriesPushed90d": 24,
-    "lastPushAt": "2026-12-24T19:17:54Z",
+    "lastPushAt": "2026-12-24T19:19:52Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -123,6 +123,7 @@
       "url": "https://github.com/AmDeep/AIAgents",
       "category": "Agent systems",
       "scope": "12 independent Python labs",
+      "maturity": "Tested project suite",
       "summary": "Runnable patterns for reliable agent systems, organized as independent packages.",
       "evidence": "Per-lab tests, architecture notes, and demo evidence.",
       "featured": true,
@@ -139,6 +140,7 @@
       "url": "https://github.com/AmDeep/RAGSystemLabs",
       "category": "Retrieval",
       "scope": "15 focused projects",
+      "maturity": "Tested project suite",
       "summary": "Retrieval engineering experiments that make system choices easier to compare.",
       "evidence": "Local fixtures, tests, and injectable model/service dependencies.",
       "featured": true,
@@ -155,6 +157,7 @@
       "url": "https://github.com/AmDeep/inference-serving-portfolio",
       "category": "Inference",
       "scope": "12-stage portfolio",
+      "maturity": "Tested project suite",
       "summary": "Inference and serving patterns paired with reproducible experiments.",
       "evidence": "Benchmark evidence, assumptions, limitations, and follow-up work.",
       "featured": true,
@@ -165,12 +168,47 @@
       "pushedAt": "2026-10-14T07:17:07Z"
     },
     {
+      "id": "interactive-portfolio",
+      "name": "Interactive Engineering Portfolio",
+      "repo": "AmDeep",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "category": "Product software",
+      "scope": "React · TypeScript · static project pages",
+      "maturity": "Tested web application",
+      "summary": "A searchable engineering portfolio with crawlable project deep-dives, public repository signals, and interactive technical demonstrations.",
+      "evidence": "Production build, interaction and kinematics tests, and static metadata/sitemap checks.",
+      "featured": true,
+      "color": "#5ED9C5",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-24T19:19:52Z"
+    },
+    {
+      "id": "eeg-analysis",
+      "name": "EEG Pain-Response Analysis",
+      "repo": "EEG-Analysis-Review",
+      "url": "https://github.com/AmDeep/EEG-Analysis-Review",
+      "category": "Research engineering",
+      "scope": "Leakage-aware EEG analysis · 26 subjects",
+      "maturity": "Exploratory research",
+      "summary": "A reproducible EEG feature pipeline for exploratory pain/no-pain classification with subject-held-out evaluation.",
+      "evidence": "LOSO validation fits scaling, variance filtering, and feature selection on training folds only.",
+      "featured": true,
+      "color": "#B8E986",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-23T02:38:41Z"
+    },
+    {
       "id": "ros2-navigation",
       "name": "ROS 2 + vLLM Navigation Bridge",
       "repo": "ros2-vllm-navigation-bridge",
       "url": "https://github.com/AmDeep/ros2-vllm-navigation-bridge",
       "category": "Robotics",
       "scope": "Semantic planning · bounded control",
+      "maturity": "Replay-tested prototype",
       "summary": "Turns a mission into structured waypoints for a deterministic local controller.",
       "evidence": "Bounded Twist output and replay-focused safety checks.",
       "featured": true,
@@ -187,6 +225,7 @@
       "url": "https://github.com/AmDeep/manipulation-vllm-safety-gateway",
       "category": "Robotics",
       "scope": "Typed targets · explicit rejection",
+      "maturity": "Replay-tested prototype",
       "summary": "A robot-arm planning boundary for validating proposed joint targets.",
       "evidence": "Out-of-limit proposals are rejected; actuator limits remain deterministic.",
       "featured": false,
@@ -203,6 +242,7 @@
       "url": "https://github.com/AmDeep/edge-vision-vllm-inspector",
       "category": "Edge vision",
       "scope": "Edge capture · offline replay",
+      "maturity": "Replay-tested prototype",
       "summary": "An inspection pipeline that keeps capture metadata and robot state explicit.",
       "evidence": "Semantic interpretation is optional; replay runs without a live model.",
       "featured": false,
@@ -219,6 +259,7 @@
       "url": "https://github.com/AmDeep/fleet-telemetry-vllm-ops",
       "category": "Robotics",
       "scope": "Replayable fleet health · grounded copilot",
+      "maturity": "Replay-tested prototype",
       "summary": "Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts.",
       "evidence": "Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements.",
       "featured": false,
@@ -235,6 +276,7 @@
       "url": "https://github.com/AmDeep/edge-imu-anomaly",
       "category": "Edge sensing",
       "scope": "Windowed IMU features · deterministic scores",
+      "maturity": "Replay-tested prototype",
       "summary": "Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary.",
       "evidence": "CSV replay, JSONL output, CPU fallback, and runtime capability reporting.",
       "featured": false,
@@ -248,16 +290,24 @@
   "repositories": [
     {
       "name": "AmDeep",
-      "description": "",
+      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-24T19:17:54Z",
+      "pushedAt": "2026-12-24T19:19:52Z",
       "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-11-29T04:29:36Z",
+      "updatedAt": "2026-12-24T19:57:31Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "applied-ai",
+        "data-engineering",
+        "machine-learning",
+        "portfolio",
+        "research",
+        "robotics",
+        "software-engineering"
+      ]
     },
     {
       "name": "digitwise-negation-seven",
@@ -287,16 +337,23 @@
     },
     {
       "name": "EEG-Analysis-Review",
-      "description": "",
+      "description": "Exploratory EEG feature analysis for pain/no-pain classification, using subject-held-out validation and fold-scoped preprocessing.",
       "url": "https://github.com/AmDeep/EEG-Analysis-Review",
       "language": "HTML",
       "stars": 2,
       "forks": 0,
       "pushedAt": "2026-12-23T02:38:41Z",
       "createdAt": "2026-08-09T21:13:47Z",
-      "updatedAt": "2026-11-11T03:06:41Z",
+      "updatedAt": "2026-12-24T19:57:57Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "biomedical-signal-processing",
+        "eeg",
+        "machine-learning",
+        "python",
+        "research",
+        "signal-processing"
+      ]
     },
     {
       "name": "inference-systems-portfolio",
@@ -425,29 +482,44 @@
     },
     {
       "name": "AIAgents",
-      "description": "Runnable reference patterns for reliable agent systems",
+      "description": "Independent Python labs for reliable agent workflows, with tests, architecture notes, and replayable demos.",
       "url": "https://github.com/AmDeep/AIAgents",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-11-18T22:31:40Z",
       "createdAt": "2026-11-18T22:24:02Z",
-      "updatedAt": "2026-11-18T22:31:44Z",
+      "updatedAt": "2026-12-24T19:57:50Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "agent-systems",
+        "python",
+        "reliability",
+        "safety",
+        "testing",
+        "tool-use"
+      ]
     },
     {
       "name": "RAGSystemLabs",
-      "description": "Retrieval-augmented generation engineering labs",
+      "description": "Hands-on retrieval experiments for hybrid search, reranking, GraphRAG, and evaluation with local fixtures.",
       "url": "https://github.com/AmDeep/RAGSystemLabs",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-11-18T22:31:40Z",
       "createdAt": "2026-11-18T22:24:09Z",
-      "updatedAt": "2026-11-18T22:31:45Z",
+      "updatedAt": "2026-12-24T19:57:52Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "evaluation",
+        "graph-rag",
+        "information-retrieval",
+        "python",
+        "rag",
+        "reranking",
+        "retrieval-augmented-generation"
+      ]
     },
     {
       "name": "William-Healthwise",
@@ -516,16 +588,24 @@
     },
     {
       "name": "inference-serving-portfolio",
-      "description": "Twelve-stage inference systems engineering portfolio with reproducible experiments, production serving patterns, and honest benchmark evidence.",
+      "description": "Reproducible inference and serving experiments with benchmark evidence, stated assumptions, and limits.",
       "url": "https://github.com/AmDeep/inference-serving-portfolio",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-10-14T07:17:07Z",
       "createdAt": "2026-10-13T05:31:01Z",
-      "updatedAt": "2026-10-14T07:17:10Z",
+      "updatedAt": "2026-12-24T19:57:55Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "batching",
+        "benchmarking",
+        "inference",
+        "llm",
+        "model-serving",
+        "python",
+        "quantization"
+      ]
     },
     {
       "name": "renataltest",
@@ -594,68 +674,110 @@
     },
     {
       "name": "ros2-vllm-navigation-bridge",
-      "description": "",
+      "description": "ROS 2 navigation bridge that maps mission proposals to structured waypoints and bounded Twist output.",
       "url": "https://github.com/AmDeep/ros2-vllm-navigation-bridge",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-09-12T05:14:59Z",
       "createdAt": "2026-09-12T05:02:04Z",
-      "updatedAt": "2026-09-12T05:15:02Z",
+      "updatedAt": "2026-12-24T19:58:00Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "navigation",
+        "replay-testing",
+        "robotics",
+        "ros2",
+        "safety",
+        "vllm",
+        "waypoints"
+      ]
     },
     {
       "name": "manipulation-vllm-safety-gateway",
-      "description": "",
+      "description": "Robot-arm target-validation gateway with deterministic joint limits, dry-run planning, and explicit rejection paths.",
       "url": "https://github.com/AmDeep/manipulation-vllm-safety-gateway",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-09-12T05:14:57Z",
       "createdAt": "2026-09-12T05:01:59Z",
-      "updatedAt": "2026-09-12T05:15:00Z",
+      "updatedAt": "2026-12-24T19:58:03Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "dry-run",
+        "joint-limits",
+        "python",
+        "robotic-manipulation",
+        "robotics",
+        "safety",
+        "validation"
+      ]
     },
     {
       "name": "fleet-telemetry-vllm-ops",
-      "description": "",
+      "description": "Replayable fleet-health monitoring with telemetry validation, Prometheus metrics, and grounded optional copilot context.",
       "url": "https://github.com/AmDeep/fleet-telemetry-vllm-ops",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-09-12T05:14:55Z",
       "createdAt": "2026-09-12T05:01:53Z",
-      "updatedAt": "2026-09-12T05:14:58Z",
+      "updatedAt": "2026-12-24T19:58:08Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "fleet-management",
+        "jetson",
+        "mqtt",
+        "observability",
+        "prometheus",
+        "python",
+        "robotics",
+        "telemetry"
+      ]
     },
     {
       "name": "edge-vision-vllm-inspector",
-      "description": "",
+      "description": "Edge-vision inspection pipeline with typed task requests, explicit capture metadata, and offline replay.",
       "url": "https://github.com/AmDeep/edge-vision-vllm-inspector",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-09-12T05:14:52Z",
       "createdAt": "2026-09-12T05:01:48Z",
-      "updatedAt": "2026-09-12T05:14:56Z",
+      "updatedAt": "2026-12-24T19:58:05Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "computer-vision",
+        "edge-computing",
+        "edge-vision",
+        "model-inspection",
+        "offline-replay",
+        "python",
+        "robotics"
+      ]
     },
     {
       "name": "edge-imu-anomaly",
-      "description": "",
+      "description": "Deterministic IMU anomaly-scoring pipeline with CSV replay, optional accelerated runtimes, and capability reporting.",
       "url": "https://github.com/AmDeep/edge-imu-anomaly",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-09-12T05:14:50Z",
       "createdAt": "2026-09-12T05:01:43Z",
-      "updatedAt": "2026-09-12T05:14:54Z",
+      "updatedAt": "2026-12-24T19:58:10Z",
       "archived": false,
-      "topics": []
+      "topics": [
+        "anomaly-detection",
+        "cupy",
+        "edge-computing",
+        "imu",
+        "onnx-runtime",
+        "python",
+        "sensor-data",
+        "signal-processing"
+      ]
     },
     {
       "name": "stm32-adc-dma",

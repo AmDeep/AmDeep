@@ -33,7 +33,10 @@ import {
 } from "motion/react";
 import { caseStudies } from "./data/caseStudies";
 import profileData from "./data/profile.json";
+import RepositoryUniverse from "./RepositoryUniverse";
 import ResearchSection from "./ResearchSection";
+import TechnicalLabs from "./TechnicalLabs";
+import { portfolioSiteUrl, projectPageUrl } from "./siteConfig";
 import type {
   PortfolioData,
   PortfolioProject,
@@ -135,6 +138,20 @@ const sectionCommands = [
     title: "Repository explorer",
     description: "Search and filter the public repository list.",
     target: "repositories",
+  },
+  {
+    id: "section-universe",
+    kind: "section" as const,
+    title: "Repository universe",
+    description: "Explore curated projects by category, language, and documented methods.",
+    target: "repository-universe",
+  },
+  {
+    id: "section-labs",
+    kind: "section" as const,
+    title: "Interactive engineering labs",
+    description: "Explore retrieval, agent, evaluation, EEG, and robotics walkthroughs.",
+    target: "labs",
   },
   {
     id: "section-contact",
@@ -392,6 +409,13 @@ function ProjectCard({
         >
           Technical case study <ArrowRight aria-hidden="true" size={15} />
         </button>
+        <a
+          className="project-card__deep-dive project-card__deep-dive--page"
+          href={projectPageUrl(project.id)}
+          aria-label={`Open the static project page for ${project.name}`}
+        >
+          Project page <ArrowUpRight aria-hidden="true" size={15} />
+        </a>
         <button
           className={`project-card__compare${isCompared ? " is-selected" : ""}`}
           type="button"
@@ -888,6 +912,8 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
         >
           <a href="#work" onClick={() => setMobileMenuOpen(false)}>Selected work</a>
           <a href="#research" onClick={() => setMobileMenuOpen(false)}>Career & research</a>
+          <a href="#repository-universe" onClick={() => setMobileMenuOpen(false)}>Project map</a>
+          <a href="#labs" onClick={() => setMobileMenuOpen(false)}>Interactive labs</a>
           <a href="#signals" onClick={() => setMobileMenuOpen(false)}>Live signals</a>
           <a href="#repositories" onClick={() => setMobileMenuOpen(false)}>Repository explorer</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
@@ -944,14 +970,14 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               PUBLIC PORTFOLIO · TORONTO
             </div>
             <h1 id="hero-title">
-              Applied AI,
+              Applied AI &amp;
               <br />
-              <span>built for the real world.</span>
+              <span>systems engineering.</span>
             </h1>
             <p className="hero__lede">
-              I build inspectable systems across retrieval, agent workflows,
-              inference, and robotics—where model output needs to meet explicit
-              boundaries and evidence.
+              I build inspectable software across applied AI/ML, backend and full-stack product
+              engineering, data systems, retrieval and agents, cloud delivery, and robotics—connecting
+              research and architecture to tested implementations with clear evidence and limits.
             </p>
             <div className="hero__actions">
               <a className="button button--primary" href="#work">
@@ -973,10 +999,17 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               >
                 Connect on LinkedIn <ArrowUpRight aria-hidden="true" size={15} />
               </a>
+              <a
+                className="button button--quiet"
+                href={new URL("resume.pdf", portfolioSiteUrl).toString()}
+                download="Amardeep-Singh-Resume.pdf"
+              >
+                Download résumé <ArrowDown aria-hidden="true" size={15} />
+              </a>
             </div>
             <div className="hero__focus">
               <span>FOCUS</span>
-              <p>Retrieval · Agent Systems · Inference · Robotics · Edge Vision</p>
+              <p>Applied ML · Data · Product software · Retrieval · Agents · Inference · Robotics · Research</p>
             </div>
           </div>
           <motion.div
@@ -1246,6 +1279,12 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
           )}
         </section>
 
+        <div className="section-wrap">
+          <RepositoryUniverse projects={dataset.projects} onOpenProject={openProject} />
+        </div>
+
+        <TechnicalLabs />
+
         <ResearchSection />
 
         <section className="principles section-wrap" aria-labelledby="principles-title">
@@ -1428,17 +1467,72 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
           )}
         </section>
 
+        <section className="profile-faq section-wrap" id="faq" aria-labelledby="faq-title">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">PROFILE GUIDE</p>
+              <h2 id="faq-title">Common questions.</h2>
+            </div>
+            <p className="section-aside">
+              Short answers link the public project evidence to the engineering areas shown here.
+            </p>
+          </div>
+          <div className="profile-faq__items">
+            <details>
+              <summary>What kinds of systems does Amardeep build?</summary>
+              <p>
+                Software across applied AI, machine learning, retrieval, agent workflows, data engineering,
+                inference, robotics, and research engineering.
+              </p>
+            </details>
+            <details>
+              <summary>How can I review the portfolio projects?</summary>
+              <p>
+                Each project page links to its public repository, documented implementation evidence,
+                reproduction steps, and stated limitations.
+              </p>
+            </details>
+            <details>
+              <summary>What opportunities is Amardeep open to?</summary>
+              <p>
+                Senior and Staff engineering, applied AI/ML, systems architecture, forward-deployed and founding
+                engineering, robotics, technical leadership, and consulting or fractional engineering engagements.
+              </p>
+            </details>
+            <details>
+              <summary>Are the EEG and robotics demonstrations based on live data or hardware?</summary>
+              <p>
+                No. The EEG trace is synthetic, and the robotics view uses illustrative 3D kinematics.
+                Neither uses participant data nor connects to physical hardware.
+              </p>
+            </details>
+            <details>
+              <summary>How can I contact Amardeep?</summary>
+              <p>
+                Use the direct email or LinkedIn link, or download the résumé from the contact section.
+              </p>
+            </details>
+          </div>
+        </section>
+
         <section className="contact-cta section-wrap" id="contact" aria-labelledby="contact-title">
           <div>
             <p className="eyebrow">HIRING OR COLLABORATING?</p>
             <h2 id="contact-title">Let’s talk about systems that need evidence.</h2>
             <p>
-              For applied AI, retrieval, inference, or robotics conversations, reach me on LinkedIn.
+              Open to Senior/Staff software, applied AI/ML, systems architecture, forward-deployed and founding roles,
+              robotics, and fractional technical leadership. Reach me by email or LinkedIn.
             </p>
           </div>
           <div className="contact-cta__actions">
             <a
               className="button button--primary"
+              href="mailto:amardeeps5201@gmail.com"
+            >
+              Email Amardeep <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+            <a
+              className="button button--quiet"
               href="https://www.linkedin.com/in/a-s-70a471a3/"
               target="_blank"
               rel="noreferrer"
@@ -1452,6 +1546,13 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
               rel="noreferrer"
             >
               Inspect the code <GitBranch aria-hidden="true" size={15} />
+            </a>
+            <a
+              className="button button--quiet"
+              href={new URL("resume.pdf", portfolioSiteUrl).toString()}
+              download="Amardeep-Singh-Resume.pdf"
+            >
+              Download résumé <ArrowDown aria-hidden="true" size={15} />
             </a>
           </div>
         </section>
@@ -1696,6 +1797,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                 <ProjectArtwork project={selectedProject} />
                 <div>
                   <span className="case-study-scope">{selectedProject.scope}</span>
+                  <span className="case-study-maturity">Maturity · {selectedProject.maturity}</span>
                   <p>{selectedCase.challenge}</p>
                 </div>
               </div>
@@ -1707,11 +1809,25 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                     {selectedCase.design.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                 </section>
+                <section aria-labelledby="case-decisions-title">
+                  <p className="eyebrow">ENGINEERING INSIGHTS</p>
+                  <h3 id="case-decisions-title">Decisions and trade-offs</h3>
+                  <ul>
+                    {selectedCase.decisions.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
                 <section aria-labelledby="case-evidence-title">
                   <p className="eyebrow">REVIEWABLE PROOF</p>
                   <h3 id="case-evidence-title">What to inspect</h3>
                   <ul>
                     {selectedCase.evidence.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+                <section aria-labelledby="case-technologies-title">
+                  <p className="eyebrow">TOOLBOX</p>
+                  <h3 id="case-technologies-title">Documented tools and methods</h3>
+                  <ul className="case-study-tech-list">
+                    {selectedCase.technologies.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                 </section>
                 <section className="case-study-boundary" aria-labelledby="case-boundary-title">
@@ -1778,7 +1894,7 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
             <span className="wordmark__mark">A</span>
             <span>AMDEEP<span className="wordmark__dot">.</span></span>
           </a>
-          <p>Applied AI · Retrieval · Inference · Robotics</p>
+          <p>Applied AI · Systems engineering · Research · Robotics</p>
         </div>
         <div className="site-footer__meta">
           <span>Data source: GitHub public repository metadata</span>

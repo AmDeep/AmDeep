@@ -19,14 +19,19 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PATH = ROOT / "profile-content.json"
-PAGES_URL = "https://amdeep.github.io/AmDeep/"
+SITE_CONFIG_PATH = ROOT / "site" / "site-config.json"
+try:
+    PAGES_URL = json.loads(SITE_CONFIG_PATH.read_text(encoding="utf-8"))["siteUrl"]
+except (OSError, json.JSONDecodeError, KeyError):
+    PAGES_URL = "https://amdeep.github.io/AmDeep/"
+PAGES_URL = PAGES_URL.rstrip("/") + "/"
 TYPING_SVG_URL = (
     "https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2800"
     "&pause=850&color=55D6BE&center=true&vCenter=true&width=1000"
-    "&lines=Building+inspectable+AI+systems;"
-    "Model+output+%E2%86%92+validated+action;"
-    "Agent+systems+%C2%B7+RAG+%C2%B7+Robotics+%C2%B7+Inference;"
-    "Toronto+%C2%B7+Applied+AI+%26+Engineering"
+    "&lines=Applied+AI+%26+systems+engineering;"
+    "Research+%E2%86%92+tested+software;"
+    "RAG+%C2%B7+Agents+%C2%B7+Data+%C2%B7+Robotics;"
+    "Toronto+%C2%B7+Research+engineering"
 )
 STACK_BADGES = [
     ("https://img.shields.io/badge/Python%20%2B%20PyTorch-Model%20development-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=101826", "Python and PyTorch model development"),
@@ -153,7 +158,7 @@ def validate_content(content: dict[str, Any]) -> None:
             f"https://github.com/{content['username']}/"
         ):
             raise ValueError(f"Project URL is outside the profile owner: {project_id}")
-        for key in ("name", "scope", "summary", "evidence"):
+        for key in ("name", "scope", "maturity", "summary", "evidence"):
             if not project.get(key):
                 raise ValueError(f"Project {project_id} is missing {key}.")
         ids.add(project_id)
@@ -468,13 +473,19 @@ def html_link(url: str, label: str) -> str:
     return f'<a href="{esc(url)}">{esc(label)}</a>'
 
 
+def project_page_url(project: dict[str, Any]) -> str:
+    return f"{PAGES_URL}projects/{project['id']}/"
+
+
 def readme_project_cell(project: dict[str, Any]) -> str:
     image = f"profile/project-{project['id']}.svg"
     return (
         '<td width="50%" valign="top">'
         f'<a href="{esc(project["url"])}"><img src="{image}" alt="{esc(project["name"])}: {esc(project["scope"])}. {esc(project["summary"])}" width="100%"/></a>'
         f'<p><strong>{html_link(project["url"], project["name"])}</strong><br/>'
-        f'{esc(project["summary"])}<br/><em>Evidence:</em> {esc(project["evidence"])}</p>'
+        f'{esc(project["summary"])}<br/><em>Project maturity:</em> {esc(project["maturity"])}<br/>'
+        f'<em>Evidence:</em> {esc(project["evidence"])}<br/>'
+        f'{html_link(project_page_url(project), "Project deep dive")}</p>'
         "</td>"
     )
 
@@ -591,7 +602,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
         cards = "\n\n".join(
             f'<a href="{esc(project["url"])}"><img src="profile/project-{project["id"]}.svg" alt="{esc(project["name"])}: {esc(project["scope"])}. {esc(project["summary"])}" width="100%"/></a>\n\n'
             f'**{html_link(project["url"], project["name"])}** — {esc(project["summary"])} '
-            f'**Evidence:** {esc(project["evidence"])}'
+            f'**Evidence:** {esc(project["evidence"])} · {html_link(project_page_url(project), "Project deep dive")}'
             for project in supporting
         )
         supporting_block = (
@@ -617,9 +628,9 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
     return f"""# {esc(content['name'])}
 
 <!-- Header: custom animated SVG, followed by the lightweight typing SVG. -->
-<p align="center"><img src="profile/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} working across applied AI, chemical engineering, research, and robotics in {esc(content['location'])}." width="100%"/></p>
+<p align="center"><img src="profile/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} working across applied AI, software systems, data engineering, research, and robotics in {esc(content['location'])}." width="100%"/></p>
 
-<p align="center"><img src="{esc(TYPING_SVG_URL)}" alt="Cycling profile headline: Building inspectable AI systems; model output to validated action; agent systems, RAG, robotics, and inference; Toronto, applied AI, and engineering." width="100%"/></p>
+<p align="center"><img src="{esc(TYPING_SVG_URL)}" alt="Cycling profile headline: Applied AI and systems engineering; research to tested software; RAG, agents, data, and robotics; Toronto, research engineering." width="100%"/></p>
 
 ## About
 
@@ -630,6 +641,11 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 ## Skills & tools
 
 <p align="center">{badge_row}</p>
+
+## Live validation
+
+[![Profile validation](https://github.com/AmDeep/AmDeep/actions/workflows/validate-profile.yml/badge.svg?branch=main)](https://github.com/AmDeep/AmDeep/actions/workflows/validate-profile.yml)
+[![Portfolio refresh and Pages deploy](https://github.com/AmDeep/AmDeep/actions/workflows/refresh-profile.yml/badge.svg?branch=main)](https://github.com/AmDeep/AmDeep/actions/workflows/refresh-profile.yml)
 
 ## Live repository signals
 
@@ -664,7 +680,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 ## Interactive portfolio
 
-The dashboard supports project search and evidence filters, linked technical case studies, comparison of up to three projects, repository search and sorting, 7/30/90-day metric ranges, and a keyboard command palette (`Ctrl/⌘+K`). Motion respects reduced-motion settings and can be paused.
+The portfolio provides searchable project and repository explorers with category, maturity, and documented-tool filters; comparison of up to three projects; interactive system walkthroughs; source-linked case studies; and dedicated static pages for curated projects. It also includes live public-repository metrics, career and research records, and direct contact links. Motion respects reduced-motion settings and can be paused.
 
 <p align="center"><a href="{PAGES_URL}"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><a href="{PAGES_URL}"><img src="profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
@@ -683,7 +699,7 @@ The dashboard supports project search and evidence filters, linked technical cas
 
 {publications_block}
 
-<p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
+<p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide · Three.js (the low-power WebGL arm scene loads on demand). The README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
 
 ## How I work
 
@@ -694,8 +710,8 @@ The dashboard supports project search and evidence filters, linked technical cas
 ## Areas of focus
 
 **Applied AI:** agent systems · retrieval-augmented generation · inference and serving<br/>
-**Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
-**Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
+**Software and data:** backend and product engineering · data pipelines · cloud and deployment work<br/>
+**Research and advanced engineering:** machine-learning evaluation · robotics/physical AI · chemical engineering · biomanufacturing · cheminformatics
 
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 

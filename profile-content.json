@@ -2,10 +2,10 @@
   "name": "Amardeep Singh",
   "username": "AmDeep",
   "location": "Toronto, Canada",
-  "headline": "Applied AI engineer & researcher",
-  "subheadline": "LLMs · chemical engineering · robotics · biomanufacturing",
-  "intro": "I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.",
-  "open_to": "Interested in opportunities that combine applied AI, research, and engineering.",
+  "headline": "Applied AI & systems engineer",
+  "subheadline": "ML · data systems · robotics · research engineering",
+  "intro": "I design and build software from research and architecture through implementation and evaluation. My work spans applied AI/ML, retrieval and agents, backend and full-stack product systems, data engineering, cloud delivery, and robotics—with source-linked evidence and clear limits.",
+  "open_to": "Interested in Senior and Staff software engineering, applied AI/ML, AI systems architecture, forward-deployed and founding engineering, robotics, technical leadership, and consulting or fractional engineering engagements.",
   "career": [
     {
       "organization": "UHN OpenLab",
@@ -208,12 +208,20 @@
       "url": "https://www.linkedin.com/in/a-s-70a471a3/"
     },
     {
+      "label": "Email",
+      "url": "mailto:amardeeps5201@gmail.com"
+    },
+    {
       "label": "Google Scholar",
       "url": "https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&hl=en"
     },
     {
       "label": "Interactive portfolio",
       "url": "https://amdeep.github.io/AmDeep/"
+    },
+    {
+      "label": "Résumé (PDF)",
+      "url": "https://amdeep.github.io/AmDeep/resume.pdf"
     }
   ],
   "principles": [
@@ -229,6 +237,7 @@
       "url": "https://github.com/AmDeep/AIAgents",
       "category": "Agent systems",
       "scope": "12 independent Python labs",
+      "maturity": "Tested project suite",
       "summary": "Runnable patterns for reliable agent systems, organized as independent packages.",
       "evidence": "Per-lab tests, architecture notes, and demo evidence.",
       "featured": true,
@@ -241,6 +250,7 @@
       "url": "https://github.com/AmDeep/RAGSystemLabs",
       "category": "Retrieval",
       "scope": "15 focused projects",
+      "maturity": "Tested project suite",
       "summary": "Retrieval engineering experiments that make system choices easier to compare.",
       "evidence": "Local fixtures, tests, and injectable model/service dependencies.",
       "featured": true,
@@ -253,10 +263,37 @@
       "url": "https://github.com/AmDeep/inference-serving-portfolio",
       "category": "Inference",
       "scope": "12-stage portfolio",
+      "maturity": "Tested project suite",
       "summary": "Inference and serving patterns paired with reproducible experiments.",
       "evidence": "Benchmark evidence, assumptions, limitations, and follow-up work.",
       "featured": true,
       "color": "#FFB86B"
+    },
+    {
+      "id": "interactive-portfolio",
+      "name": "Interactive Engineering Portfolio",
+      "repo": "AmDeep",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "category": "Product software",
+      "scope": "React · TypeScript · static project pages",
+      "maturity": "Tested web application",
+      "summary": "A searchable engineering portfolio with crawlable project deep-dives, public repository signals, and interactive technical demonstrations.",
+      "evidence": "Production build, interaction and kinematics tests, and static metadata/sitemap checks.",
+      "featured": true,
+      "color": "#5ED9C5"
+    },
+    {
+      "id": "eeg-analysis",
+      "name": "EEG Pain-Response Analysis",
+      "repo": "EEG-Analysis-Review",
+      "url": "https://github.com/AmDeep/EEG-Analysis-Review",
+      "category": "Research engineering",
+      "scope": "Leakage-aware EEG analysis · 26 subjects",
+      "maturity": "Exploratory research",
+      "summary": "A reproducible EEG feature pipeline for exploratory pain/no-pain classification with subject-held-out evaluation.",
+      "evidence": "LOSO validation fits scaling, variance filtering, and feature selection on training folds only.",
+      "featured": true,
+      "color": "#B8E986"
     },
     {
       "id": "ros2-navigation",
@@ -265,6 +302,7 @@
       "url": "https://github.com/AmDeep/ros2-vllm-navigation-bridge",
       "category": "Robotics",
       "scope": "Semantic planning · bounded control",
+      "maturity": "Replay-tested prototype",
       "summary": "Turns a mission into structured waypoints for a deterministic local controller.",
       "evidence": "Bounded Twist output and replay-focused safety checks.",
       "featured": true,
@@ -277,6 +315,7 @@
       "url": "https://github.com/AmDeep/manipulation-vllm-safety-gateway",
       "category": "Robotics",
       "scope": "Typed targets · explicit rejection",
+      "maturity": "Replay-tested prototype",
       "summary": "A robot-arm planning boundary for validating proposed joint targets.",
       "evidence": "Out-of-limit proposals are rejected; actuator limits remain deterministic.",
       "featured": false,
@@ -289,6 +328,7 @@
       "url": "https://github.com/AmDeep/edge-vision-vllm-inspector",
       "category": "Edge vision",
       "scope": "Edge capture · offline replay",
+      "maturity": "Replay-tested prototype",
       "summary": "An inspection pipeline that keeps capture metadata and robot state explicit.",
       "evidence": "Semantic interpretation is optional; replay runs without a live model.",
       "featured": false,
@@ -301,6 +341,7 @@
       "url": "https://github.com/AmDeep/fleet-telemetry-vllm-ops",
       "category": "Robotics",
       "scope": "Replayable fleet health · grounded copilot",
+      "maturity": "Replay-tested prototype",
       "summary": "Computes fleet-health signals from structured telemetry and keeps the optional vLLM copilot grounded in those facts.",
       "evidence": "Replay CLI, Prometheus metrics, Jetson log parsing, and explicit live-broker requirements.",
       "featured": false,
@@ -313,6 +354,7 @@
       "url": "https://github.com/AmDeep/edge-imu-anomaly",
       "category": "Edge sensing",
       "scope": "Windowed IMU features · deterministic scores",
+      "maturity": "Replay-tested prototype",
       "summary": "Scores windowed inertial samples with a deterministic pipeline and an explicit runtime boundary.",
       "evidence": "CSV replay, JSONL output, CPU fallback, and runtime capability reporting.",
       "featured": false,

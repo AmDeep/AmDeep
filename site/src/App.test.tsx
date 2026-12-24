@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import axe from "axe-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import dataset from "./data/profile.json";
@@ -49,6 +50,22 @@ vi.mock("./ActivityCharts", () => {
         <p>One point per repository—not commit volume.</p>
       </div>
     ),
+  };
+});
+
+vi.mock("./RoboticsScene3D", async () => {
+  const React = await import("react");
+  return {
+    default: ({ baseYaw, shoulderAngle, elbowAngle }: {
+      baseYaw: number;
+      shoulderAngle: number;
+      elbowAngle: number;
+    }) =>
+      React.createElement("div", {
+        "data-testid": "robotics-scene-3d",
+        role: "img",
+        "aria-label": `3D model ${baseYaw} ${shoulderAngle} ${elbowAngle}`,
+      }),
   };
 });
 
@@ -161,8 +178,8 @@ describe("portfolio dashboard", () => {
 
   it("filters the featured work by category", () => {
     render(<App dataset={dataset as PortfolioData} />);
-    fireEvent.click(screen.getByRole("button", { name: "Agent systems" }));
     const work = screen.getByRole("region", { name: /systems with inspectable decisions/i });
+    fireEvent.click(within(work).getByRole("button", { name: "Agent systems" }));
     expect(within(work).getByText("Agent Systems Labs")).toBeInTheDocument();
     expect(within(work).queryByText("RAG Systems Labs")).not.toBeInTheDocument();
   });
@@ -188,21 +205,21 @@ describe("portfolio dashboard", () => {
 
   it("updates filter-chip counts against the other active facet", () => {
     render(<App dataset={dataset as PortfolioData} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
+    const work = screen.getByRole("region", { name: /systems with inspectable decisions/i });
+    fireEvent.click(within(work).getByRole("button", { name: "Edge sensing" }));
 
-    const edgeFilter = screen.getByRole("button", { name: "Edge sensing" });
+    const edgeFilter = within(work).getByRole("button", { name: "Edge sensing" });
     expect(edgeFilter.querySelector(".filter-chip__count")).toHaveTextContent("1");
-    fireEvent.click(screen.getByRole("button", { name: "Tests & evaluation" }));
+    fireEvent.click(within(work).getByRole("button", { name: "Tests & evaluation" }));
     expect(edgeFilter.querySelector(".filter-chip__count")).toHaveTextContent("0");
-    expect(screen.getByText("0 of 8 case studies shown")).toBeInTheDocument();
+    expect(within(work).getByText("0 of 10 case studies shown")).toBeInTheDocument();
   });
 
   it("recovers from an empty combination of project filters", () => {
     render(<App dataset={dataset as PortfolioData} />);
-    fireEvent.click(screen.getByRole("button", { name: "Edge sensing" }));
-    fireEvent.click(screen.getByRole("button", { name: "Tests & evaluation" }));
-
     const work = screen.getByRole("region", { name: /systems with inspectable decisions/i });
+    fireEvent.click(within(work).getByRole("button", { name: "Edge sensing" }));
+    fireEvent.click(within(work).getByRole("button", { name: "Tests & evaluation" }));
     expect(within(work).getByText("No projects match this combination of filters.")).toBeInTheDocument();
     fireEvent.click(within(work).getByRole("button", { name: "Reset project filters" }));
     expect(within(work).getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
@@ -217,13 +234,14 @@ describe("portfolio dashboard", () => {
     window.history.replaceState({}, "", "/?area=Edge%20sensing&proof=replay");
 
     render(<App dataset={dataset as PortfolioData} />);
+    const work = screen.getByRole("region", { name: /systems with inspectable decisions/i });
 
-    expect(screen.getByRole("button", { name: "Edge sensing" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Replay & fixtures" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("1 of 8 case studies shown")).toBeInTheDocument();
-    expect(screen.getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
+    expect(within(work).getByRole("button", { name: "Edge sensing" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(work).getByRole("button", { name: "Replay & fixtures" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(work).getByText("1 of 10 case studies shown")).toBeInTheDocument();
+    expect(within(work).getByText("Edge IMU Anomaly Detector")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy filtered view link" }));
+    fireEvent.click(within(work).getByRole("button", { name: "Copy filtered view link" }));
     const copiedUrl = new URL(writeText.mock.calls[0][0]);
     expect(copiedUrl.searchParams.get("area")).toBe("Edge sensing");
     expect(copiedUrl.searchParams.get("proof")).toBe("replay");
@@ -444,5 +462,75 @@ describe("portfolio dashboard", () => {
       "href",
       "https://www.linkedin.com/in/a-s-70a471a3/",
     );
+  });
+
+  it("maps projects by category and exposes their documented methods", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const universe = screen.getByRole("region", { name: "Repository universe" });
+    fireEvent.click(within(universe).getByRole("button", { name: "Research engineering" }));
+
+    expect(within(universe).getByRole("heading", { name: "EEG Pain-Response Analysis" })).toBeInTheDocument();
+    expect(within(universe).getAllByText("LOSO validation").length).toBeGreaterThan(0);
+    expect(within(universe).getByRole("link", { name: /EEG-Analysis-Review/ })).toHaveAttribute(
+      "href",
+      "https://github.com/AmDeep/EEG-Analysis-Review",
+    );
+    fireEvent.click(within(universe).getByRole("button", { name: /open technical case study/i }));
+    expect(screen.getByRole("dialog")).toHaveTextContent(/not a clinically validated test/i);
+  });
+
+  it("filters the source map by project maturity and selectable stack tags", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const universe = screen.getByRole("region", { name: "Repository universe" });
+    const maturity = within(universe).getByRole("combobox", { name: "Project maturity" });
+    fireEvent.change(maturity, { target: { value: "Exploratory research" } });
+    expect(within(universe).getByRole("button", { name: /EEG Pain-Response Analysis/ })).toBeInTheDocument();
+    expect(within(universe).queryByRole("button", { name: /Agent Systems Labs/ })).not.toBeInTheDocument();
+
+    fireEvent.change(maturity, { target: { value: "All maturities" } });
+    fireEvent.click(within(universe).getByText(/Browse documented tools and methods/));
+    fireEvent.click(within(universe).getByRole("button", { name: "LOSO validation" }));
+    expect(within(universe).getByRole("searchbox", { name: /search projects, tools, and evidence/i })).toHaveValue("LOSO validation");
+    expect(within(universe).getByRole("button", { name: /EEG Pain-Response Analysis/ })).toBeInTheDocument();
+  });
+
+  it("shows the evaluation split warning and synthetic EEG calculations", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const labs = screen.getByRole("region", { name: /explore the system, not just the headline/i });
+    fireEvent.click(within(labs).getByRole("button", { name: "Evaluation" }));
+    fireEvent.click(within(labs).getByRole("button", { name: "Random row split" }));
+    expect(within(labs).getByRole("status")).toHaveTextContent(/can mix one participant across train and test/i);
+
+    fireEvent.click(within(labs).getByRole("button", { name: "EEG signal" }));
+    expect(within(labs).getByRole("img", { name: /synthetic alpha frequency waveform/i })).toBeInTheDocument();
+    expect(within(labs).getByText(/Synthetic demonstration signal only/i)).toBeInTheDocument();
+    fireEvent.change(within(labs).getByRole("combobox", { name: "Channel" }), {
+      target: { value: "C3" },
+    });
+    expect(within(labs).getByRole("img", { name: /channel C3/i })).toBeInTheDocument();
+    expect(within(labs).getByText(/RMS · synthetic samples/i)).toBeInTheDocument();
+  });
+
+  it("updates the lazy 3D robotics scene and can pause pose controls", async () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const labs = screen.getByRole("region", { name: /explore the system, not just the headline/i });
+    fireEvent.click(within(labs).getByRole("button", { name: "Robotics" }));
+    expect(await within(labs).findByTestId("robotics-scene-3d")).toBeInTheDocument();
+    const shoulder = within(labs).getByRole("slider", { name: "Shoulder" });
+    fireEvent.change(shoulder, { target: { value: "65" } });
+    expect(shoulder).toHaveValue("65");
+    expect(within(labs).getByText(/End-effector position · illustrative units/i)).toBeInTheDocument();
+
+    fireEvent.click(within(labs).getByRole("button", { name: "Pause pose updates" }));
+    expect(within(labs).getByRole("slider", { name: "Shoulder" })).toBeDisabled();
+  });
+
+  it("has no structural accessibility violations in the initial profile view", async () => {
+    const { container } = render(<App dataset={dataset as PortfolioData} />);
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() => null);
+    const report = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(report.violations.map((violation) => violation.id)).toEqual([]);
   });
 });
