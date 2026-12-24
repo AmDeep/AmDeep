@@ -14,6 +14,12 @@ const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
 const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
 const llms = await readFile(path.join(dist, "llms.txt"), "utf8");
 const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+const localStylesheet = [...html.matchAll(/<link\b[^>]*href="([^"]+)"[^>]*>/g)]
+  .map((match) => match[1])
+  .find((href) => {
+    const asset = new URL(href, siteUrl);
+    return asset.origin === new URL(siteUrl).origin && asset.pathname.startsWith(new URL("assets/", siteUrl).pathname) && asset.pathname.endsWith(".css");
+  });
 const homeDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/s)?.[1] ?? "";
 const homeTitle = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
 const homeH1Count = [...html.matchAll(/<h1\b/g)].length;
@@ -64,6 +70,9 @@ for (const project of profileData.projects) {
     const title = page.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
     const description = page.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
     const pageCanonical = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+    const pageStylesheet = [...page.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)]
+      .map((match) => match[1])
+      .find((href) => href === localStylesheet);
     const pageH1Count = [...page.matchAll(/<h1\b/g)].length;
     const schemaText = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     const schema = schemaText ? JSON.parse(schemaText) : null;
@@ -75,6 +84,7 @@ for (const project of profileData.projects) {
       description.length > 0 &&
       description.length <= 160 &&
       pageCanonical === pageUrl &&
+      pageStylesheet === localStylesheet &&
       pageH1Count === 1 &&
       page.includes("Scope and limitations") &&
       page.includes("Engineering decisions and trade-offs") &&
@@ -86,7 +96,7 @@ for (const project of profileData.projects) {
     projectPagesValid = false;
   }
 }
-checks.push(["unique static project pages have metadata, schema, evidence, and limits", projectPagesValid && projectTitles.size === profileData.projects.length]);
+checks.push(["unique static project pages have metadata, schema, evidence, stylesheet, and limits", projectPagesValid && Boolean(localStylesheet) && projectTitles.size === profileData.projects.length]);
 
 checks.push([
   "sitemap includes homepage and every project page",

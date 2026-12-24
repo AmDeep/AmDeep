@@ -289,7 +289,17 @@ try {
   const html = await readFile(outputPath, "utf8");
   const rootMarker = '<div id="root"></div>';
   const siteUrl = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  const stylesheetHref = html.match(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/)?.[1];
+  const assetPath = new URL("assets/", siteUrl).pathname;
+  const stylesheetHref = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)]
+    .map((match) => match[1])
+    .find((href) => {
+      const assetUrl = new URL(href, siteUrl);
+      return (
+        assetUrl.origin === new URL(siteUrl).origin &&
+        assetUrl.pathname.startsWith(assetPath) &&
+        assetUrl.pathname.endsWith(".css")
+      );
+    });
   const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
 
   if (!html.includes(rootMarker)) {
