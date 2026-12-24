@@ -107,7 +107,7 @@ Only these four records were matched to publisher or repository pages in this re
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
 
-<p align="center"><img src="profile/metrics.svg?v=20261224T163904Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
+<p align="center"><img src="profile/metrics.svg?v=20261224T164856Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
 <sub>Metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub Actions may delay scheduled runs, so these are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
