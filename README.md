@@ -4,6 +4,8 @@
 
 I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.
 
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=20&amp;duration=2800&amp;pause=850&amp;color=55D6BE&amp;center=true&amp;vCenter=true&amp;width=1000&amp;lines=Applied+AI+engineer+%26+researcher;Retrieval+%C2%B7+agents+%C2%B7+inference;Robotics+%C2%B7+edge+systems;Research+software+in+Rust+%2F+C%2B%2B+%2F+Julia" alt="Cycling profile headline: Applied AI engineer and researcher; retrieval, agents, and inference; robotics and edge systems; research software in Rust, C++, and Julia." width="100%"/></p>
+
 **Toronto, Canada · LLMs · chemical engineering · robotics · biomanufacturing**
 
 <a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://amdeep.github.io/AmDeep/">Interactive portfolio</a>
@@ -107,7 +109,7 @@ Only these four records were matched to publisher or repository pages in this re
 
 <p align="center"><img src="profile/metrics.svg?v=20261224T142235Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
-<sub>Metrics cover owned public non-fork repositories and refresh through a best-effort scheduled workflow; they are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
+<sub>Metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub Actions may delay scheduled runs, so these are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
@@ -122,6 +124,8 @@ Only these four records were matched to publisher or repository pages in this re
 **Applied AI:** agent systems · retrieval-augmented generation · inference and serving<br/>
 **Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
 **Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
+
+<p align="center"><img src="https://skillicons.dev/icons?i=python,rust,cpp,julia,ts,react,docker,linux&amp;theme=dark" alt="Technology icons for Python, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/></p>
 
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 

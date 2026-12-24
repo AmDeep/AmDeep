@@ -20,6 +20,17 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PATH = ROOT / "profile-content.json"
 PAGES_URL = "https://amdeep.github.io/AmDeep/"
+TYPING_SVG_URL = (
+    "https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2800"
+    "&pause=850&color=55D6BE&center=true&vCenter=true&width=1000"
+    "&lines=Applied+AI+engineer+%26+researcher;"
+    "Retrieval+%C2%B7+agents+%C2%B7+inference;"
+    "Robotics+%C2%B7+edge+systems;"
+    "Research+software+in+Rust+%2F+C%2B%2B+%2F+Julia"
+)
+SKILL_ICONS_URL = (
+    "https://skillicons.dev/icons?i=python,rust,cpp,julia,ts,react,docker,linux&theme=dark"
+)
 BACKGROUND = "#101826"
 PANEL = "#172438"
 PANEL_ALT = "#1D2C42"
@@ -592,6 +603,8 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 {esc(content['intro'])}
 
+<p align="center"><img src="{esc(TYPING_SVG_URL)}" alt="Cycling profile headline: Applied AI engineer and researcher; retrieval, agents, and inference; robotics and edge systems; research software in Rust, C++, and Julia." width="100%"/></p>
+
 **{esc(content['location'])} · {esc(content['subheadline'])}**
 
 {links}
@@ -617,7 +630,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 <p align="center"><img src="{metrics_url}" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
 
-<sub>Metrics cover owned public non-fork repositories and refresh through a best-effort scheduled workflow; they are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
+<sub>Metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub Actions may delay scheduled runs, so these are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
@@ -630,6 +643,8 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 **Applied AI:** agent systems · retrieval-augmented generation · inference and serving<br/>
 **Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
 **Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
+
+<p align="center"><img src="{esc(SKILL_ICONS_URL)}" alt="Technology icons for Python, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/></p>
 
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 

@@ -61,7 +61,6 @@ class ProfileBuilderTests(unittest.TestCase):
             "github-readme-activity-graph",
             "komarev",
             "github-snake",
-            "skillicons.dev",
             "profile views",
         )
         for text in forbidden:
@@ -75,6 +74,9 @@ class ProfileBuilderTests(unittest.TestCase):
         self.assertIn("profile/experience-map.svg", readme)
         self.assertIn("profile/hero.svg", readme)
         self.assertIn("profile/research.svg", readme)
+        self.assertIn("readme-typing-svg.demolab.com", readme)
+        self.assertIn("skillicons.dev/icons", readme)
+        self.assertIn("refresh about every five minutes", readme)
 
         hero = self.outputs["profile/hero.svg"]
         experience_map = self.outputs["profile/experience-map.svg"]

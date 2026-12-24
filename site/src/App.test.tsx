@@ -59,8 +59,17 @@ afterEach(() => {
 describe("portfolio dashboard", () => {
   it("shows the generated snapshot and scopes its metrics", async () => {
     render(<App dataset={dataset as PortfolioData} />);
-    expect(screen.getByRole("article", { name: /Original public repos: 124/ })).toBeInTheDocument();
-    expect(screen.getByRole("article", { name: /Stars: 14/ })).toBeInTheDocument();
+    const snapshot = (dataset as PortfolioData).snapshot;
+    expect(
+      screen.getByRole("article", {
+        name: new RegExp(`Original public repos: ${snapshot.originalPublicRepositories}`),
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("article", {
+        name: new RegExp(`Stars: ${snapshot.stars}`),
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Snapshot updated/)).toBeInTheDocument();
     expect(screen.getByText(/Recent activity counts repositories/i)).toBeInTheDocument();
   });
