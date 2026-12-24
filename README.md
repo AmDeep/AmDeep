@@ -24,21 +24,21 @@ I design and build software from research and architecture through implementatio
 
 <!-- These self-hosted charts use public repository metadata only. -->
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/metrics.svg?v=20261224T201035Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="profile/metrics-light.svg?v=20261224T201035Z"/>
-  <img src="profile/metrics.svg?v=20261224T201035Z" alt="Owned public repository count, total stars, primary language count, repositories pushed within 30 days, and a 12-month chart grouped by each repository's latest push date." width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/metrics.svg?v=20261224T201357Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile/metrics-light.svg?v=20261224T201357Z"/>
+  <img src="profile/metrics.svg?v=20261224T201357Z" alt="Owned public repository count, total stars, primary language count, repositories pushed within 30 days, and a 12-month chart grouped by each repository's latest push date." width="100%"/>
 </picture></p>
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/languages.svg?v=20261224T201035Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg?v=20261224T201035Z"/>
-  <img src="profile/languages.svg?v=20261224T201035Z" alt="Top primary programming languages by repository count. This counts repositories, not lines of code." width="560"/>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/languages.svg?v=20261224T201357Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg?v=20261224T201357Z"/>
+  <img src="profile/languages.svg?v=20261224T201357Z" alt="Top primary programming languages by repository count. This counts repositories, not lines of code." width="560"/>
 </picture></p>
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T201035Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak.svg?v=20261224T201035Z"/>
-  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T201035Z" alt="Public GitHub contribution summary showing the current streak, longest streak in the past year, and contribution total for the past year." width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T201357Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak.svg?v=20261224T201357Z"/>
+  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T201357Z" alt="Public GitHub contribution summary showing the current streak, longest streak in the past year, and contribution total for the past year." width="100%"/>
 </picture></p>
 
 <sub>Repository metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub may delay scheduled runs. Monthly bars group each repository by its latest push date, not commit volume. Language counts use one primary-language label per repository. Contribution cards use public data only; private contribution data is not requested.</sub>
@@ -46,9 +46,9 @@ I design and build software from research and architecture through implementatio
 ## Contribution activity
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T201035Z"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake.svg?v=20261224T201035Z"/>
-  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T201035Z" alt="Animated visualization of AmDeep's public GitHub contribution calendar, refreshed daily. It shows public contribution days, not repository push counts." width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T201357Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake.svg?v=20261224T201357Z"/>
+  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T201357Z" alt="Animated visualization of AmDeep's public GitHub contribution calendar, refreshed daily. It shows public contribution days, not repository push counts." width="100%"/>
 </picture></p>
 
 ## Interactive portfolio
