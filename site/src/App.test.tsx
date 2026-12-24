@@ -419,6 +419,9 @@ describe("portfolio dashboard", () => {
     expect(within(explorer).getByText("No repositories match those filters.")).toBeInTheDocument();
     fireEvent.click(within(explorer).getByRole("button", { name: "Reset search and language" }));
     expect(search).toHaveValue("");
+    expect(within(explorer).queryByText("No repositories match those filters.")).not.toBeInTheDocument();
+    expect(within(explorer).getByRole("status")).toHaveTextContent(/Showing 12 of \d+ matching repositories/);
+    fireEvent.change(search, { target: { value: "AIAgents" } });
     expect(within(explorer).getByRole("link", { name: /AIAgents/i })).toBeInTheDocument();
   });
 
