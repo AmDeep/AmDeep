@@ -60,7 +60,6 @@ class ProfileBuilderTests(unittest.TestCase):
             "streak-stats",
             "github-readme-activity-graph",
             "komarev",
-            "github-snake",
             "profile views",
         )
         for text in forbidden:
@@ -76,7 +75,31 @@ class ProfileBuilderTests(unittest.TestCase):
         self.assertIn("profile/research.svg", readme)
         self.assertIn("readme-typing-svg.demolab.com", readme)
         self.assertIn("skillicons.dev/icons", readme)
+        self.assertIn("Building+inspectable+AI+systems", readme)
+        self.assertIn("profile/languages.svg", readme)
+        self.assertIn("profile/metrics-light.svg", readme)
+        self.assertIn("profile/languages-light.svg", readme)
+        self.assertIn("contribution-streak-dark.svg", readme)
+        self.assertIn("github-contribution-grid-snake-dark.svg", readme)
+        self.assertIn("prefers-color-scheme: light", readme)
+        self.assertIn("shields.io/badge/ROS_2-Robotics", readme)
+        self.assertIn("public contribution days", readme.lower())
+        self.assertIn('href="PROFILE_SETUP.md"', readme)
         self.assertIn("refresh about every five minutes", readme)
+        order = [
+            'src="profile/hero.svg"',
+            "readme-typing-svg.demolab.com",
+            "## About",
+            "## Skills & tools",
+            "## Live repository signals",
+            "## Contribution activity",
+            "## Interactive portfolio",
+            "## Selected work",
+            "## Contact & profiles",
+        ]
+        self.assertEqual([readme.index(marker) for marker in order], sorted(readme.index(marker) for marker in order))
+        self.assertIn("comparison of up to three projects", readme)
+        self.assertIn("reduced-motion settings", readme)
 
         hero = self.outputs["profile/hero.svg"]
         experience_map = self.outputs["profile/experience-map.svg"]
@@ -85,6 +108,26 @@ class ProfileBuilderTests(unittest.TestCase):
                 self.assertIn(marker, hero)
         self.assertIn("flow-trace", experience_map)
         self.assertIn("RESEARCH &amp; PRODUCT", experience_map)
+
+    def test_contribution_graph_workflow_is_scheduled_and_manual(self) -> None:
+        workflow = ROOT / ".github" / "workflows" / "update-contribution-graph.yml"
+        self.assertTrue(workflow.is_file())
+        text = workflow.read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", text)
+        self.assertIn("schedule:", text)
+        self.assertIn("github_user_name: AmDeep", text)
+        self.assertIn("publish_branch: output", text)
+        self.assertIn("contents: write", text)
+        self.assertIn("scripts/render_contribution_streak.py", text)
+
+    def test_profile_setup_explains_permissions_and_manual_refresh(self) -> None:
+        guide = ROOT / "PROFILE_SETUP.md"
+        self.assertTrue(guide.is_file())
+        text = guide.read_text(encoding="utf-8").lower()
+        self.assertIn("run the contribution workflow manually", text)
+        self.assertIn("does not require a personal access token", text)
+        self.assertIn("contents: write", text)
+        self.assertIn("github-light", text)
 
     def test_all_readme_svg_references_are_generated(self) -> None:
         readme = self.outputs["README.md"]
@@ -103,6 +146,9 @@ class ProfileBuilderTests(unittest.TestCase):
                     f"profile/{filename}" in self.outputs
                     or (ROOT / "profile" / filename).is_file()
                 )
+        for filename in ("metrics-light.svg", "languages-light.svg"):
+            with self.subTest(theme_asset=filename):
+                self.assertTrue((ROOT / "profile" / filename).is_file())
 
     def test_all_projects_are_linked_from_readme(self) -> None:
         readme = self.outputs["README.md"]

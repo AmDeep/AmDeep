@@ -9,7 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from fetch_profile_metrics import build_profile_data, render_metrics_svg  # noqa: E402
+from fetch_profile_metrics import (  # noqa: E402
+    build_profile_data,
+    render_languages_svg,
+    render_metrics_svg,
+)
 
 
 def repository(
@@ -96,6 +100,26 @@ class FetchProfileMetricsTests(unittest.TestCase):
         self.assertIn("2026-11-28 12:00:00 UTC", text)
         self.assertIn("PUSHED · 30 DAYS", text)
         self.assertIn("prefers-reduced-motion: reduce", svg)
+        light_svg = render_metrics_svg(data, theme="light")
+        self.assertIn('fill="#F4F7FA"', light_svg)
+        self.assertIn('fill="#182536"', light_svg)
+
+    def test_language_svg_shows_repository_counts_not_code_volume(self) -> None:
+        data = build_profile_data(self.repositories, self.projects, self.now)
+        svg = render_languages_svg(data)
+        root = ET.fromstring(svg)
+        self.assertEqual(root.attrib["role"], "img")
+        self.assertIsNotNone(root.find("{http://www.w3.org/2000/svg}title"))
+        self.assertIsNotNone(root.find("{http://www.w3.org/2000/svg}desc"))
+        text = "".join(root.itertext())
+        self.assertIn("PRIMARY LANGUAGES", text)
+        self.assertIn("Python", text)
+        self.assertIn("TypeScript", text)
+        self.assertIn("not lines of code", text)
+        self.assertIn("prefers-reduced-motion: reduce", svg)
+        light_svg = render_languages_svg(data, theme="light")
+        self.assertIn('fill="#F4F7FA"', light_svg)
+        self.assertIn('fill="#182536"', light_svg)
 
     def test_empty_repository_response_fails_instead_of_fabricating_zeroes(self) -> None:
         with self.assertRaisesRegex(ValueError, "No owned public"):

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "README.md"
+      - "PROFILE_SETUP.md"
       - "profile-content.json"
       - "profile/**"
       - "scripts/**"
@@ -12,9 +13,11 @@ on:
       - "site/**"
       - ".github/workflows/validate-profile.yml"
       - ".github/workflows/refresh-profile.yml"
+      - ".github/workflows/update-contribution-graph.yml"
   pull_request:
     paths:
       - "README.md"
+      - "PROFILE_SETUP.md"
       - "profile-content.json"
       - "profile/**"
       - "scripts/**"
@@ -22,6 +25,7 @@ on:
       - "site/**"
       - ".github/workflows/validate-profile.yml"
       - ".github/workflows/refresh-profile.yml"
+      - ".github/workflows/update-contribution-graph.yml"
   workflow_dispatch:
 
 permissions:

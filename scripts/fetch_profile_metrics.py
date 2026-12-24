@@ -26,6 +26,33 @@ API_ROOT = "https://api.github.com"
 USER_AGENT = "AmDeep-Profile-Metrics/1.0"
 DATA_PATH = ROOT / "site" / "src" / "data" / "profile.json"
 METRICS_PATH = ROOT / "profile" / "metrics.svg"
+METRICS_LIGHT_PATH = ROOT / "profile" / "metrics-light.svg"
+LANGUAGES_PATH = ROOT / "profile" / "languages.svg"
+LANGUAGES_LIGHT_PATH = ROOT / "profile" / "languages-light.svg"
+METRIC_THEMES = {
+    "dark": {
+        "background": "#101826",
+        "panel": "#172438",
+        "track": "#1C2C41",
+        "text": "#F3F6FB",
+        "label": "#A9B8CC",
+        "subtle": "#8295AD",
+        "accent": "#55D6BE",
+        "bar": "#476780",
+        "series": ["#55D6BE", "#82A8FF", "#FFB86B", "#D69BFF", "#70C7FF"],
+    },
+    "light": {
+        "background": "#F4F7FA",
+        "panel": "#FFFFFF",
+        "track": "#E5ECF2",
+        "text": "#182536",
+        "label": "#526477",
+        "subtle": "#65798D",
+        "accent": "#087E70",
+        "bar": "#8AA3B7",
+        "series": ["#087E70", "#3058A5", "#9B5B10", "#7438A8", "#16708D"],
+    },
+}
 
 
 def parse_timestamp(value: str | None) -> datetime | None:
@@ -210,7 +237,10 @@ def build_profile_data(
     return data
 
 
-def render_metrics_svg(data: dict[str, Any]) -> str:
+def render_metrics_svg(data: dict[str, Any], theme: str = "dark") -> str:
+    if theme not in METRIC_THEMES:
+        raise ValueError(f"Unsupported metrics theme: {theme}")
+    palette = METRIC_THEMES[theme]
     snapshot = data["snapshot"]
     metrics = [
         ("PUBLIC PROJECTS", str(snapshot["originalPublicRepositories"])),
@@ -223,9 +253,9 @@ def render_metrics_svg(data: dict[str, Any]) -> str:
     for index, (label, value) in enumerate(metrics):
         x = 40 + index * 280
         cards.append(
-            f'<g><rect x="{x}" y="63" width="{card_width}" height="88" rx="14" fill="#172438" stroke="#2B3B53"/>'
-            f'<text x="{x + 18}" y="91" fill="#A9B8CC" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">{html.escape(label)}</text>'
-            f'<text x="{x + 18}" y="132" fill="#F3F6FB" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="700">{html.escape(value)}</text></g>'
+            f'<g><rect x="{x}" y="63" width="{card_width}" height="88" rx="14" fill="{palette["panel"]}" stroke="{palette["track"]}"/>'
+            f'<text x="{x + 18}" y="91" fill="{palette["label"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">{html.escape(label)}</text>'
+            f'<text x="{x + 18}" y="132" fill="{palette["text"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="700">{html.escape(value)}</text></g>'
         )
 
     monthly = snapshot["monthlyLatestPushes"]
@@ -239,10 +269,10 @@ def render_metrics_svg(data: dict[str, Any]) -> str:
         height = max(4, chart_height * value / max_value) if value else 4
         x = chart_left + index * (bar_width + gap)
         y = chart_top + chart_height - height
-        color = "#55D6BE" if index == len(monthly) - 1 else "#476780"
+        color = palette["accent"] if index == len(monthly) - 1 else palette["bar"]
         bars.append(
             f'<g><rect class="bar" x="{x:.1f}" y="{y:.1f}" width="{bar_width:.1f}" height="{height:.1f}" rx="4" fill="{color}"/>'
-            f'<text x="{x + bar_width / 2:.1f}" y="{chart_top + chart_height + 20}" fill="#A9B8CC" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">{html.escape(item["label"])}</text></g>'
+            f'<text x="{x + bar_width / 2:.1f}" y="{chart_top + chart_height + 20}" fill="{palette["label"]}" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">{html.escape(item["label"])}</text></g>'
         )
 
     generated = html.escape(data["generatedAt"].replace("T", " ").replace("Z", " UTC"))
@@ -255,11 +285,67 @@ def render_metrics_svg(data: dict[str, Any]) -> str:
     @media (prefers-reduced-motion: reduce) {{ .bar {{ animation:none!important; }} }}
     @keyframes grow {{ from {{ transform:scaleY(.08); opacity:.35; }} to {{ transform:scaleY(1); opacity:1; }} }}
   </style>
-  <rect width="1200" height="330" rx="20" fill="#101826"/>
-  <text x="40" y="36" fill="#F3F6FB" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">PUBLIC REPOSITORY PULSE</text>
-  <text x="1160" y="36" fill="#A9B8CC" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Updated {generated}</text>
+  <rect width="1200" height="330" rx="20" fill="{palette["background"]}"/>
+  <text x="40" y="36" fill="{palette["text"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">PUBLIC REPOSITORY PULSE</text>
+  <text x="1160" y="36" fill="{palette["label"]}" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Updated {generated}</text>
   {body}
-  <text x="64" y="315" fill="#8295AD" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Repositories grouped by month of their latest push_at · not a commit-volume chart</text>
+  <text x="64" y="315" fill="{palette["subtle"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Repositories grouped by month of their latest push_at · not a commit-volume chart</text>
+</svg>
+"""
+
+
+def render_languages_svg(data: dict[str, Any], theme: str = "dark") -> str:
+    """Render primary-language counts, counting each eligible repository once."""
+    if theme not in METRIC_THEMES:
+        raise ValueError(f"Unsupported language-chart theme: {theme}")
+    palette = METRIC_THEMES[theme]
+    snapshot = data["snapshot"]
+    languages = snapshot.get("languages", [])[:5]
+    generated = html.escape(data["generatedAt"].replace("T", " ").replace("Z", " UTC"))
+    width, height = 560, 330
+    label_x, bar_x, bar_width, count_x = 32, 188, 278, 530
+    row_top, row_gap, bar_height = 92, 39, 14
+    max_count = max((int(item.get("repositories", 0)) for item in languages), default=0) or 1
+    rows = []
+    descriptions = []
+    for index, item in enumerate(languages):
+        name = str(item.get("name") or "Unknown")
+        count = max(0, int(item.get("repositories", 0)))
+        y = row_top + index * row_gap
+        fill_width = bar_width * count / max_count
+        color = palette["series"][index % len(palette["series"])]
+        rows.append(
+            f'<g><text x="{label_x}" y="{y + 11}" fill="{palette["text"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">{html.escape(name)}</text>'
+            f'<rect x="{bar_x}" y="{y}" width="{bar_width}" height="{bar_height}" rx="7" fill="{palette["track"]}"/>'
+            f'<rect class="bar" x="{bar_x}" y="{y}" width="{fill_width:.1f}" height="{bar_height}" rx="7" fill="{color}"/>'
+            f'<text x="{count_x}" y="{y + 11}" fill="{palette["text"]}" text-anchor="end" font-family="SFMono-Regular,Consolas,monospace" font-size="11">{count}</text></g>'
+        )
+        descriptions.append(f"{name}: {count} repositories")
+    if not rows:
+        rows.append(
+            f'<text x="32" y="116" fill="{palette["label"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">No primary-language metadata in this snapshot.</text>'
+        )
+        descriptions.append("No primary-language metadata is available.")
+
+    description = (
+        f"Generated {generated}. "
+        + "; ".join(descriptions)
+        + ". Counts use each repository's primary language once; they are not lines-of-code shares."
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
+  <title id="title">Primary languages by repository count</title>
+  <desc id="description">{html.escape(description)}</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {{ .bar {{ transform-box:fill-box; transform-origin:left center; animation:grow .55s cubic-bezier(.2,.8,.2,1) both; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .bar {{ animation:none!important; }} }}
+    @keyframes grow {{ from {{ transform:scaleX(.04); opacity:.4; }} to {{ transform:scaleX(1); opacity:1; }} }}
+  </style>
+  <rect width="{width}" height="{height}" rx="20" fill="{palette["background"]}"/>
+  <text x="32" y="36" fill="{palette["text"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">PRIMARY LANGUAGES</text>
+  <text x="32" y="58" fill="{palette["label"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Repositories by GitHub's primary-language label</text>
+  {''.join(rows)}
+  <text x="32" y="300" fill="{palette["subtle"]}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">One count per repository · not lines of code or time spent</text>
+  <text x="528" y="319" fill="{palette["subtle"]}" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9">{generated}</text>
 </svg>
 """
 
@@ -275,6 +361,13 @@ def write_outputs(data: dict[str, Any]) -> list[str]:
         data, ensure_ascii=False, indent=2
     ) + "\n"
     outputs[str(METRICS_PATH.relative_to(ROOT))] = render_metrics_svg(data)
+    outputs[str(METRICS_LIGHT_PATH.relative_to(ROOT))] = render_metrics_svg(
+        data, theme="light"
+    )
+    outputs[str(LANGUAGES_PATH.relative_to(ROOT))] = render_languages_svg(data)
+    outputs[str(LANGUAGES_LIGHT_PATH.relative_to(ROOT))] = render_languages_svg(
+        data, theme="light"
+    )
     written = []
     for relative, text in outputs.items():
         target = ROOT / relative

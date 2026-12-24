@@ -1,18 +1,67 @@
 # Amardeep Singh
 
+<!-- Header: custom animated SVG, followed by the lightweight typing SVG. -->
 <p align="center"><img src="profile/hero.svg" alt="Amardeep Singh, Applied AI engineer &amp; researcher working across applied AI, chemical engineering, research, and robotics in Toronto, Canada." width="100%"/></p>
+
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=20&amp;duration=2800&amp;pause=850&amp;color=55D6BE&amp;center=true&amp;vCenter=true&amp;width=1000&amp;lines=Building+inspectable+AI+systems;Model+output+%E2%86%92+validated+action;Agent+systems+%C2%B7+RAG+%C2%B7+Robotics+%C2%B7+Inference;Toronto+%C2%B7+Applied+AI+%26+Engineering" alt="Cycling profile headline: Building inspectable AI systems; model output to validated action; agent systems, RAG, robotics, and inference; Toronto, applied AI, and engineering." width="100%"/></p>
+
+## About
 
 I build AI and engineering systems that are easier to inspect, test, and trust—connecting retrieval, agent workflows, chemical engineering, and robotics.
 
-<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=20&amp;duration=2800&amp;pause=850&amp;color=55D6BE&amp;center=true&amp;vCenter=true&amp;width=1000&amp;lines=Applied+AI+engineer+%26+researcher;Retrieval+%C2%B7+agents+%C2%B7+inference;Robotics+%C2%B7+edge+systems;Research+software+in+Rust+%2F+C%2B%2B+%2F+Julia" alt="Cycling profile headline: Applied AI engineer and researcher; retrieval, agents, and inference; robotics and edge systems; research software in Rust, C++, and Julia." width="100%"/></p>
-
 **Toronto, Canada · LLMs · chemical engineering · robotics · biomanufacturing**
 
-<a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://amdeep.github.io/AmDeep/">Interactive portfolio</a>
+## Skills & tools
 
-<p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&amp;theme=dark"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&amp;theme=light"/>
+  <img src="https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&amp;theme=dark" alt="Technology icons for Python, PyTorch, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/>
+</picture></p>
 
+<p align="center"><img src="https://img.shields.io/badge/RAG-Retrieval%20systems-55D6BE?style=flat-square&amp;labelColor=101826" alt="RAG retrieval systems"/> <img src="https://img.shields.io/badge/ROS_2-Robotics-82A8FF?style=flat-square&amp;labelColor=101826" alt="ROS 2 robotics"/> <img src="https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-FFB86B?style=flat-square&amp;labelColor=101826" alt="Rust, C++, and Julia systems and simulation"/></p>
+
+## Live repository signals
+
+<!-- These self-hosted charts use public repository metadata only. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/metrics.svg?v=20261224T164856Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile/metrics-light.svg?v=20261224T164856Z"/>
+  <img src="profile/metrics.svg?v=20261224T164856Z" alt="Owned public repository count, total stars, primary language count, repositories pushed within 30 days, and a 12-month chart grouped by each repository's latest push date." width="100%"/>
+</picture></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/languages.svg?v=20261224T164856Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg?v=20261224T164856Z"/>
+  <img src="profile/languages.svg?v=20261224T164856Z" alt="Top primary programming languages by repository count. This counts repositories, not lines of code." width="560"/>
+</picture></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T164856Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak.svg?v=20261224T164856Z"/>
+  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/contribution-streak-dark.svg?v=20261224T164856Z" alt="Public GitHub contribution summary showing the current streak, longest streak in the past year, and contribution total for the past year." width="100%"/>
+</picture></p>
+
+<sub>Repository metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub may delay scheduled runs. Monthly bars group each repository by its latest push date, not commit volume. Language counts use one primary-language label per repository. Contribution cards use public data only; private contribution data is not requested.</sub>
+
+## Contribution activity
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T164856Z"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake.svg?v=20261224T164856Z"/>
+  <img src="https://raw.githubusercontent.com/AmDeep/AmDeep/output/github-contribution-grid-snake-dark.svg?v=20261224T164856Z" alt="Animated visualization of AmDeep's public GitHub contribution calendar, refreshed daily. It shows public contribution days, not repository push counts." width="100%"/>
+</picture></p>
+
+## Interactive portfolio
+
+The dashboard supports project search and evidence filters, linked technical case studies, comparison of up to three projects, repository search and sorting, 7/30/90-day metric ranges, and a keyboard command palette (`Ctrl/⌘+K`). Motion respects reduced-motion settings and can be paused.
+
+<p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><a href="https://amdeep.github.io/AmDeep/"><img src="profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
+
+<p align="center"><a href="PROFILE_SETUP.md">Refresh the contribution graph or change themes</a></p>
+
+<p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#how-i-work">How I work</a></p>
 
 ## Selected work
 
@@ -102,14 +151,7 @@ Only these four records were matched to publisher or repository pages in this re
 </details>
 
 
-## Live repository signals
-
-<p align="center"><a href="https://amdeep.github.io/AmDeep/"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
-
-<p align="center"><img src="profile/metrics.svg?v=20261224T164856Z" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
-
-<sub>Metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub Actions may delay scheduled runs, so these are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
@@ -125,14 +167,16 @@ Only these four records were matched to publisher or repository pages in this re
 **Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
 **Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
 
-<p align="center"><img src="https://skillicons.dev/icons?i=python,rust,cpp,julia,ts,react,docker,linux&amp;theme=dark" alt="Technology icons for Python, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/></p>
-
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 
 ## Looking for
 
 Interested in opportunities that combine applied AI, research, and engineering.
 
+## Contact & profiles
+
+<a href="https://github.com/AmDeep">GitHub</a> · <a href="https://www.linkedin.com/in/a-s-70a471a3/">LinkedIn</a> · <a href="https://scholar.google.ca/citations?user=GgK_hZEAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://amdeep.github.io/AmDeep/">Interactive portfolio</a>
+
 ---
 
-<sub>Project visuals are generated from `profile-content.json`; live metrics come from public GitHub repository metadata. No third-party stats widgets or tracking badges.</sub>
+<sub>Project visuals are generated from `profile-content.json`. Repository metrics use public GitHub metadata; the contribution graph uses public contributions only. No visitor counter or third-party stats widget is used.</sub>

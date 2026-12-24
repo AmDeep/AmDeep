@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Generate the profile README and self-hosted SVGs from profile-content.json.
 
-This intentionally uses only the Python standard library: the profile is static
-Markdown and SVG, so a framework or third-party image service would add upkeep
-without improving what GitHub can render.
+This intentionally uses only the Python standard library to build local Markdown
+and SVG. A few small hosted typing, skill-icon, and badge SVGs complement the
+self-hosted metrics and contribution visuals without adding runtime dependencies.
 """
 
 from __future__ import annotations
@@ -23,14 +23,23 @@ PAGES_URL = "https://amdeep.github.io/AmDeep/"
 TYPING_SVG_URL = (
     "https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2800"
     "&pause=850&color=55D6BE&center=true&vCenter=true&width=1000"
-    "&lines=Applied+AI+engineer+%26+researcher;"
-    "Retrieval+%C2%B7+agents+%C2%B7+inference;"
-    "Robotics+%C2%B7+edge+systems;"
-    "Research+software+in+Rust+%2F+C%2B%2B+%2F+Julia"
+    "&lines=Building+inspectable+AI+systems;"
+    "Model+output+%E2%86%92+validated+action;"
+    "Agent+systems+%C2%B7+RAG+%C2%B7+Robotics+%C2%B7+Inference;"
+    "Toronto+%C2%B7+Applied+AI+%26+Engineering"
 )
 SKILL_ICONS_URL = (
-    "https://skillicons.dev/icons?i=python,rust,cpp,julia,ts,react,docker,linux&theme=dark"
+    "https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&theme=dark"
 )
+SKILL_ICONS_LIGHT_URL = (
+    "https://skillicons.dev/icons?i=python,pytorch,rust,cpp,julia,ts,react,docker,linux&theme=light"
+)
+FOCUS_BADGES = [
+    ("https://img.shields.io/badge/RAG-Retrieval%20systems-55D6BE?style=flat-square&labelColor=101826", "RAG retrieval systems"),
+    ("https://img.shields.io/badge/ROS_2-Robotics-82A8FF?style=flat-square&labelColor=101826", "ROS 2 robotics"),
+    ("https://img.shields.io/badge/Rust%20%2F%20C%2B%2B%20%2F%20Julia-Systems%20%26%20simulation-FFB86B?style=flat-square&labelColor=101826", "Rust, C++, and Julia systems and simulation"),
+]
+CONTRIBUTION_ASSET_BASE = "https://raw.githubusercontent.com/AmDeep/AmDeep/output"
 BACKGROUND = "#101826"
 PANEL = "#172438"
 PANEL_ALT = "#1D2C42"
@@ -597,21 +606,81 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
     links = " · ".join(html_link(link["url"], link["label"]) for link in content["links"])
     principles = "\n".join(f"- {esc(item)}" for item in content["principles"])
     metrics_url = f"profile/metrics.svg?v={esc(metrics_version)}"
+    metrics_light_url = f"profile/metrics-light.svg?v={esc(metrics_version)}"
+    languages_url = f"profile/languages.svg?v={esc(metrics_version)}"
+    languages_light_url = f"profile/languages-light.svg?v={esc(metrics_version)}"
+    streak_light_url = f"{CONTRIBUTION_ASSET_BASE}/contribution-streak.svg?v={esc(metrics_version)}"
+    streak_dark_url = f"{CONTRIBUTION_ASSET_BASE}/contribution-streak-dark.svg?v={esc(metrics_version)}"
+    snake_light_url = f"{CONTRIBUTION_ASSET_BASE}/github-contribution-grid-snake.svg?v={esc(metrics_version)}"
+    snake_dark_url = f"{CONTRIBUTION_ASSET_BASE}/github-contribution-grid-snake-dark.svg?v={esc(metrics_version)}"
+    badge_row = " ".join(
+        f'<img src="{esc(url)}" alt="{esc(alt)}"/>'
+        for url, alt in FOCUS_BADGES
+    )
     return f"""# {esc(content['name'])}
 
+<!-- Header: custom animated SVG, followed by the lightweight typing SVG. -->
 <p align="center"><img src="profile/hero.svg" alt="{esc(content['name'])}, {esc(content['headline'])} working across applied AI, chemical engineering, research, and robotics in {esc(content['location'])}." width="100%"/></p>
+
+<p align="center"><img src="{esc(TYPING_SVG_URL)}" alt="Cycling profile headline: Building inspectable AI systems; model output to validated action; agent systems, RAG, robotics, and inference; Toronto, applied AI, and engineering." width="100%"/></p>
+
+## About
 
 {esc(content['intro'])}
 
-<p align="center"><img src="{esc(TYPING_SVG_URL)}" alt="Cycling profile headline: Applied AI engineer and researcher; retrieval, agents, and inference; robotics and edge systems; research software in Rust, C++, and Julia." width="100%"/></p>
-
 **{esc(content['location'])} · {esc(content['subheadline'])}**
 
-{links}
+## Skills & tools
 
-<p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#live-repository-signals">Live signals</a></p>
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="{esc(SKILL_ICONS_URL)}"/>
+  <source media="(prefers-color-scheme: light)" srcset="{esc(SKILL_ICONS_LIGHT_URL)}"/>
+  <img src="{esc(SKILL_ICONS_URL)}" alt="Technology icons for Python, PyTorch, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/>
+</picture></p>
 
+<p align="center">{badge_row}</p>
+
+## Live repository signals
+
+<!-- These self-hosted charts use public repository metadata only. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="{metrics_url}"/>
+  <source media="(prefers-color-scheme: light)" srcset="{metrics_light_url}"/>
+  <img src="{metrics_url}" alt="Owned public repository count, total stars, primary language count, repositories pushed within 30 days, and a 12-month chart grouped by each repository's latest push date." width="100%"/>
+</picture></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="{languages_url}"/>
+  <source media="(prefers-color-scheme: light)" srcset="{languages_light_url}"/>
+  <img src="{languages_url}" alt="Top primary programming languages by repository count. This counts repositories, not lines of code." width="560"/>
+</picture></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="{esc(streak_dark_url)}"/>
+  <source media="(prefers-color-scheme: light)" srcset="{esc(streak_light_url)}"/>
+  <img src="{esc(streak_dark_url)}" alt="Public GitHub contribution summary showing the current streak, longest streak in the past year, and contribution total for the past year." width="100%"/>
+</picture></p>
+
+<sub>Repository metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub may delay scheduled runs. Monthly bars group each repository by its latest push date, not commit volume. Language counts use one primary-language label per repository. Contribution cards use public data only; private contribution data is not requested.</sub>
+
+## Contribution activity
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="{esc(snake_dark_url)}"/>
+  <source media="(prefers-color-scheme: light)" srcset="{esc(snake_light_url)}"/>
+  <img src="{esc(snake_dark_url)}" alt="Animated visualization of AmDeep's public GitHub contribution calendar, refreshed daily. It shows public contribution days, not repository push counts." width="100%"/>
+</picture></p>
+
+## Interactive portfolio
+
+The dashboard supports project search and evidence filters, linked technical case studies, comparison of up to three projects, repository search and sorting, 7/30/90-day metric ranges, and a keyboard command palette (`Ctrl/⌘+K`). Motion respects reduced-motion settings and can be paused.
+
+<p align="center"><a href="{PAGES_URL}"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><a href="{PAGES_URL}"><img src="profile/experience-map.svg" alt="Animated visual index connecting applied AI, chemical and biological engineering, robotics, and research/product work. Open the interactive portfolio to explore." width="100%"/></a></p>
+
+<p align="center"><a href="PROFILE_SETUP.md">Refresh the contribution graph or change themes</a></p>
+
+<p align="center"><a href="#selected-work">Selected work</a> · <a href="#career">Career</a> · <a href="#publications">Publications</a> · <a href="#how-i-work">How I work</a></p>
 
 ## Selected work
 
@@ -623,14 +692,7 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 
 {publications_block}
 
-## Live repository signals
-
-<p align="center"><a href="{PAGES_URL}"><strong>Open the interactive portfolio dashboard →</strong></a></p>
 <p align="center"><sub>Interactive companion: React · Motion · Recharts · Lucide. This README uses GitHub-native Markdown, expandable sections, and self-hosted SVG.</sub></p>
-
-<p align="center"><img src="{metrics_url}" alt="Dynamic snapshot of owned public repositories, stars, primary languages, and repositories whose latest push was within 30 days." width="100%"/></p>
-
-<sub>Metrics cover owned public non-fork repositories and refresh about every five minutes; GitHub Actions may delay scheduled runs, so these are snapshots, not instant/live updates. The monthly chart counts repositories by their latest push date, not commit volume.</sub>
 
 ## How I work
 
@@ -644,17 +706,19 @@ def render_readme(content: dict[str, Any], metrics_version: str = "bootstrap") -
 **Chemical engineering & research:** biomanufacturing · cheminformatics · process optimization<br/>
 **Robotics and edge:** ROS 2 · model-to-control boundaries · edge vision · offline replay
 
-<p align="center"><img src="{esc(SKILL_ICONS_URL)}" alt="Technology icons for Python, Rust, C++, Julia, TypeScript, React, Docker, and Linux."/></p>
-
 The repositories are portfolio projects and reference implementations. Their READMEs describe setup, tests, assumptions, and limitations; no live deployment or business-impact claim is implied.
 
 ## Looking for
 
 {esc(content['open_to'])}
 
+## Contact & profiles
+
+{links}
+
 ---
 
-<sub>Project visuals are generated from `profile-content.json`; live metrics come from public GitHub repository metadata. No third-party stats widgets or tracking badges.</sub>
+<sub>Project visuals are generated from `profile-content.json`. Repository metrics use public GitHub metadata; the contribution graph uses public contributions only. No visitor counter or third-party stats widget is used.</sub>
 """
 
 
