@@ -40,6 +40,8 @@ import TechnicalLabs from "./TechnicalLabs";
 import TechnicalInsights from "./TechnicalInsights";
 import CapabilitiesPage from "./CapabilitiesPage";
 import { portfolioSiteUrl, projectPageUrl } from "./siteConfig";
+import { MotionPreferences, RecruiterTour } from "./portfolio-v2";
+import PortfolioVisual from "./PortfolioVisual";
 import type {
   PortfolioData,
   PortfolioProject,
@@ -47,6 +49,8 @@ import type {
 } from "./types";
 
 const ActivityCharts = lazy(() => import("./ActivityCharts"));
+const AnimatedHeroTitle = lazy(() => import("./AnimatedHeroTitle"));
+const NarrativeSequence = lazy(() => import("./NarrativeSequence"));
 const data = profileData as PortfolioData;
 const ranges = [7, 30, 90] as const;
 type RangeDays = (typeof ranges)[number];
@@ -205,6 +209,30 @@ const matchesEvidence = (project: PortfolioProject, filter: EvidenceFilter) => {
   return signals.some((signal) => evidenceTags[filter].includes(signal));
 };
 
+const normalizeFilterValue = (value: string) =>
+  value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "");
+
+const projectUsesTechnology = (project: PortfolioProject, technology: string) => {
+  if (!technology) return true;
+  const target = normalizeFilterValue(technology);
+  const documented = [
+    project.language ?? "",
+    ...(caseStudies[project.id]?.technologies ?? []),
+  ];
+  return documented.some((item) => normalizeFilterValue(item) === target);
+};
+
+const repositoryUsesTechnology = (repository: PublicRepository, technology: string) => {
+  if (!technology) return true;
+  const target = normalizeFilterValue(technology);
+  const exactMetadata = [repository.language ?? "", ...repository.topics]
+    .some((item) => normalizeFilterValue(item) === target);
+  return exactMetadata ||
+    `${repository.name} ${repository.description}`
+      .toLocaleLowerCase()
+      .includes(technology.toLocaleLowerCase());
+};
+
 const filterForSignal: Record<string, EvidenceFilter> = {
   "Automated tests": "verification",
   Evaluation: "verification",
@@ -230,6 +258,34 @@ const iconForStage: Record<string, LucideIcon> = {
 };
 
 const formatNumber = new Intl.NumberFormat("en-CA");
+type MotionSettings = {
+  paused: boolean;
+  ambientIntensity: number;
+  parallaxEnabled: boolean;
+};
+
+function readMotionSettings(): MotionSettings {
+  const defaults: MotionSettings = { paused: false, ambientIntensity: 55, parallaxEnabled: true };
+  if (typeof window === "undefined") return defaults;
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem("amdeep-portfolio-motion") ?? "null");
+    if (!parsed || typeof parsed !== "object") return defaults;
+    return {
+      paused: typeof parsed.paused === "boolean" ? parsed.paused : defaults.paused,
+      ambientIntensity:
+        typeof parsed.ambientIntensity === "number"
+          ? Math.max(0, Math.min(100, parsed.ambientIntensity))
+          : defaults.ambientIntensity,
+      parallaxEnabled:
+        typeof parsed.parallaxEnabled === "boolean"
+          ? parsed.parallaxEnabled
+          : defaults.parallaxEnabled,
+    };
+  } catch {
+    return defaults;
+  }
+}
+
 const formatDate = (value: string | null) => {
   if (!value) return "No push recorded";
   const date = new Date(value);
@@ -305,8 +361,9 @@ function ProjectArtwork({ project }: { project: PortfolioProject }) {
   const accent = project.color || "#5ed9c5";
 
   return (
-    <div
+    <motion.div
       className="project-card__artwork"
+      layoutId={`project-artwork-${project.id}`}
       style={{ "--project-accent": accent } as CSSProperties}
       aria-hidden="true"
     >
@@ -337,7 +394,7 @@ function ProjectArtwork({ project }: { project: PortfolioProject }) {
         })}
         <circle className="artwork-signal" cx="68" cy="64" r="3" />
       </svg>
-    </div>
+    </motion.div>
   );
 }
 
@@ -345,6 +402,7 @@ function ProjectCard({
   project,
   index,
   isCompared,
+  parallaxEnabled,
   onOpen,
   onSelectSignal,
   onToggleCompare,
@@ -352,12 +410,16 @@ function ProjectCard({
   project: PortfolioProject;
   index: number;
   isCompared: boolean;
+  parallaxEnabled: boolean;
   onOpen: (project: PortfolioProject) => void;
   onSelectSignal: (signal: string) => void;
   onToggleCompare: (project: PortfolioProject) => void;
 }) {
   const Icon = iconForCategory[project.category] ?? Code2;
   const detail = caseStudies[project.id];
+  const reduced = useReducedMotion();
+  const tiltX = useSpring(0, { stiffness: 160, damping: 22, mass: 0.65 });
+  const tiltY = useSpring(0, { stiffness: 160, damping: 22, mass: 0.65 });
   return (
     <Reveal delay={(index % 3) * 0.06}>
       <motion.article
@@ -365,6 +427,25 @@ function ProjectCard({
         id={`project-${project.id}`}
         layout
         transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+        style={{
+          rotateX: reduced || !parallaxEnabled ? 0 : tiltX,
+          rotateY: reduced || !parallaxEnabled ? 0 : tiltY,
+          transformPerspective: 1050,
+        }}
+        onPointerMove={(event) => {
+          if (reduced || !parallaxEnabled || event.pointerType === "touch") return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          tiltX.set(y * -2.6);
+          tiltY.set(x * 2.6);
+          event.currentTarget.style.setProperty("--pointer-x", `${(x + 0.5) * 100}%`);
+          event.currentTarget.style.setProperty("--pointer-y", `${(y + 0.5) * 100}%`);
+        }}
+        onPointerLeave={() => {
+          tiltX.set(0);
+          tiltY.set(0);
+        }}
       >
         {detail && <ProjectArtwork project={project} />}
         <div className="project-card__head">
@@ -430,7 +511,7 @@ function ProjectCard({
           className={`project-card__compare${isCompared ? " is-selected" : ""}`}
           type="button"
           aria-pressed={isCompared}
-          aria-label={`${isCompared ? "Remove" : "Add"} ${project.name} ${isCompared ? "from" : "to"} comparison`}
+          aria-label={`${isCompared ? "Remove from comparison" : "Add to comparison"}: ${project.name}`}
           onClick={() => onToggleCompare(project)}
         >
           {isCompared ? "Selected for comparison" : "Add to comparison"}
@@ -483,8 +564,10 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
   const [rangeDays, setRangeDays] = useState<RangeDays>(30);
   const [selectedCategory, setSelectedCategory] = useState("All work");
   const [selectedEvidence, setSelectedEvidence] = useState<EvidenceFilter>("all");
+  const [selectedTechnology, setSelectedTechnology] = useState("");
   const [search, setSearch] = useState("");
   const [language, setLanguage] = useState("All languages");
+  const [repositoryMonth, setRepositoryMonth] = useState("");
   const [sortBy, setSortBy] = useState("recent");
   const [visibleCount, setVisibleCount] = useState(12);
   const [dialog, setDialog] = useState<DialogState>(null);
@@ -493,8 +576,23 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
   const [paletteQuery, setPaletteQuery] = useState("");
   const [activeCommand, setActiveCommand] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreNavOpen, setMoreNavOpen] = useState(false);
   const [activeStageId, setActiveStageId] = useState("validation");
-  const [motionPaused, setMotionPaused] = useState(false);
+  const [motionSettings, setMotionSettings] = useState<MotionSettings>({
+    paused: false,
+    ambientIntensity: 55,
+    parallaxEnabled: true,
+  });
+  const [motionSettingsReady, setMotionSettingsReady] = useState(false);
+  const motionPaused = motionSettings.paused;
+  const setMotionPaused = (action: boolean | ((previous: boolean) => boolean)) =>
+    setMotionSettings((current) => ({
+      ...current,
+      paused: typeof action === "function" ? action(current.paused) : action,
+    }));
+  const [visualizationResetKey, setVisualizationResetKey] = useState(0);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [activeSection, setActiveSection] = useState("work");
   const [copyFeedback, setCopyFeedback] = useState("");
   const [filterLinkFeedback, setFilterLinkFeedback] = useState("");
   const [locationReady, setLocationReady] = useState(false);
@@ -508,11 +606,99 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
   const snapshot = dataset.snapshot;
 
   useEffect(() => {
-    if (motionPaused || reduced) {
-      heroTiltX.set(0);
-      heroTiltY.set(0);
+    setMotionSettings(readMotionSettings());
+    setMotionSettingsReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!motionSettingsReady) return;
+    try {
+      window.localStorage.setItem("amdeep-portfolio-motion", JSON.stringify(motionSettings));
+    } catch {
+      // Preferences remain available for the current page when storage is disabled.
     }
-  }, [heroTiltX, heroTiltY, motionPaused, reduced]);
+  }, [motionSettings, motionSettingsReady]);
+
+  useEffect(() => {
+    const syncVisibility = () => setPageVisible(document.visibilityState === "visible");
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => document.removeEventListener("visibilitychange", syncVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (reduced || motionPaused || typeof window === "undefined") return;
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    void Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([lenisModule, gsapModule, triggerModule]) => {
+        if (disposed) return;
+        const { gsap } = gsapModule;
+        const { ScrollTrigger } = triggerModule;
+        gsap.registerPlugin(ScrollTrigger);
+        const lenis = new lenisModule.default({
+          anchors: true,
+          autoRaf: false,
+          smoothWheel: true,
+          syncTouch: false,
+          wheelMultiplier: 0.82,
+        });
+        const tick = (time: number) => {
+          if (document.visibilityState !== "visible") return;
+          lenis.raf(time * 1000);
+          ScrollTrigger.update();
+        };
+        const syncVisibility = () => {
+          if (document.visibilityState === "visible") lenis.start();
+          else lenis.stop();
+        };
+        gsap.ticker.add(tick);
+        document.addEventListener("visibilitychange", syncVisibility);
+        syncVisibility();
+        cleanup = () => {
+          gsap.ticker.remove(tick);
+          document.removeEventListener("visibilitychange", syncVisibility);
+          lenis.destroy();
+        };
+      },
+    ).catch(() => {
+      // Native scrolling remains fully functional if the optional smooth-scroll chunk is unavailable.
+    });
+    return () => {
+      disposed = true;
+      cleanup?.();
+    };
+  }, [motionPaused, reduced]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const ids = [
+      "work",
+      "recruiter-tour",
+      "insights",
+      "research",
+      "repository-universe",
+      "labs",
+      "signals",
+      "repositories",
+      "view-controls",
+      "contact",
+    ];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top)[0];
+        if (current) setActiveSection(current.target.id);
+      },
+      { rootMargin: "-18% 0px -68% 0px", threshold: [0, 0.1, 0.35] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const categories = useMemo(
     () => ["All work", ...new Set(dataset.projects.map((project) => project.category))],
@@ -524,10 +710,14 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
       return dataset.projects.filter((project) => {
         const matchesCategory =
           selectedCategory === "All work" || project.category === selectedCategory;
-        return matchesCategory && matchesEvidence(project, selectedEvidence);
+        return (
+          matchesCategory &&
+          matchesEvidence(project, selectedEvidence) &&
+          projectUsesTechnology(project, selectedTechnology)
+        );
       });
     },
-    [dataset.projects, selectedCategory, selectedEvidence],
+    [dataset.projects, selectedCategory, selectedEvidence, selectedTechnology],
   );
 
   const categoryCounts = useMemo(
@@ -535,10 +725,11 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
       category,
       dataset.projects.filter((project) =>
         (category === "All work" || project.category === category) &&
-        matchesEvidence(project, selectedEvidence),
+        matchesEvidence(project, selectedEvidence) &&
+        projectUsesTechnology(project, selectedTechnology),
       ).length,
     ])),
-    [categories, dataset.projects, selectedEvidence],
+    [categories, dataset.projects, selectedEvidence, selectedTechnology],
   );
 
   const evidenceCounts = useMemo(
@@ -546,10 +737,11 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
       filter.id,
       dataset.projects.filter((project) =>
         (selectedCategory === "All work" || project.category === selectedCategory) &&
+        projectUsesTechnology(project, selectedTechnology) &&
         matchesEvidence(project, filter.id),
       ).length,
     ])),
-    [dataset.projects, selectedCategory],
+    [dataset.projects, selectedCategory, selectedTechnology],
   );
 
   const compareProjects = useMemo(
@@ -587,6 +779,9 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
 
   const filteredRepositories = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
+    const projectRepoNames = new Set(
+      visibleProjects.map((project) => project.repo.toLocaleLowerCase()),
+    );
     const rows = dataset.repositories.filter((repo) => {
       const matchesQuery =
         !query ||
@@ -595,14 +790,37 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
         (repo.topics ?? []).some((topic) => topic.toLocaleLowerCase().includes(query)) ||
         (repo.language ?? "").toLocaleLowerCase().includes(query);
       const matchesLanguage = language === "All languages" || repo.language === language;
-      return matchesQuery && matchesLanguage;
+      const matchesMonth = !repositoryMonth || repo.pushedAt?.slice(0, 7) === repositoryMonth;
+      const matchesProjectCategory =
+        selectedCategory === "All work" ||
+        projectRepoNames.has(repo.name.toLocaleLowerCase());
+      const matchesTechnology =
+        !selectedTechnology ||
+        repositoryUsesTechnology(repo, selectedTechnology) ||
+        projectRepoNames.has(repo.name.toLocaleLowerCase());
+      return (
+        matchesQuery &&
+        matchesLanguage &&
+        matchesMonth &&
+        matchesProjectCategory &&
+        matchesTechnology
+      );
     });
     return rows.sort((a, b) => {
       if (sortBy === "stars") return b.stars - a.stars || a.name.localeCompare(b.name);
       if (sortBy === "name") return a.name.localeCompare(b.name);
       return (b.pushedAt ?? "").localeCompare(a.pushedAt ?? "");
     });
-  }, [dataset.repositories, language, search, sortBy]);
+  }, [
+    dataset.repositories,
+    language,
+    repositoryMonth,
+    search,
+    selectedCategory,
+    selectedTechnology,
+    sortBy,
+    visibleProjects,
+  ]);
 
   const recentCount =
     rangeDays === 7
@@ -905,12 +1123,59 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
     setCompareFeedback(`${project.name} added to comparison.`);
   };
 
+  const openRepositoryFilter = () => {
+    document.getElementById("repositories")?.scrollIntoView({
+      behavior: reduced || motionPaused ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  const filterRepositoriesByLanguage = (selectedLanguage: string) => {
+    if (!languages.includes(selectedLanguage)) return;
+    setLanguage(selectedLanguage);
+    setSelectedTechnology(selectedLanguage === "All languages" ? "" : selectedLanguage);
+    setRepositoryMonth("");
+    setSearch("");
+    setVisibleCount(12);
+    openRepositoryFilter();
+  };
+
+  const filterRepositoriesByMonth = (month: string) => {
+    if (!snapshot.monthlyLatestPushes.some((item) => item.key === month)) return;
+    setRepositoryMonth(month);
+    setLanguage("All languages");
+    setSelectedTechnology("");
+    setSearch("");
+    setVisibleCount(12);
+    openRepositoryFilter();
+  };
+
+  const resetVisualizations = () => {
+    setVisualizationResetKey((key) => key + 1);
+    setSelectedCategory("All work");
+    setSelectedEvidence("all");
+    setSelectedTechnology("");
+    setRepositoryMonth("");
+    setLanguage("All languages");
+    setSearch("");
+    setVisibleCount(12);
+  };
+
+  const selectNavigationSection = (sectionId: string) => {
+    setActiveSection(sectionId);
+    setMobileMenuOpen(false);
+    setMoreNavOpen(false);
+  };
+
   return (
     <MotionConfig reducedMotion={motionPaused ? "always" : "user"}>
     <div
       className="app-shell"
       id="top"
       data-motion-paused={motionPaused}
+      data-page-visible={pageVisible}
+      data-parallax-enabled={motionSettings.parallaxEnabled}
+      style={{ "--ambient-intensity": motionSettings.ambientIntensity / 100 } as CSSProperties}
     >
       <motion.div
         className="scroll-progress"
@@ -920,7 +1185,7 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
       <div className="ambient ambient--one" aria-hidden="true" />
       <div className="ambient ambient--two" aria-hidden="true" />
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="AmDeep home">
+        <a className="wordmark" href="#top">
           <span className="wordmark__mark">A</span>
           <span>AMDEEP<span className="wordmark__dot">.</span></span>
         </a>
@@ -929,20 +1194,28 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
           id="main-navigation"
           aria-label="Main navigation"
         >
-          <a href="#work" onClick={() => setMobileMenuOpen(false)}>Selected work</a>
-          <a href="#insights" onClick={() => setMobileMenuOpen(false)}>Technical insights</a>
-          <a href="#research" onClick={() => setMobileMenuOpen(false)}>Career & research</a>
-          <a href="#repository-universe" onClick={() => setMobileMenuOpen(false)}>Project map</a>
-          <a href="#labs" onClick={() => setMobileMenuOpen(false)}>Interactive labs</a>
-          <a href="#signals" onClick={() => setMobileMenuOpen(false)}>Live signals</a>
-          <a href="#repositories" onClick={() => setMobileMenuOpen(false)}>Repository explorer</a>
-          <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
-          <a
-            href={`${import.meta.env.BASE_URL}capabilities/`}
-            onClick={() => setMobileMenuOpen(false)}
+          <a href="#work" aria-current={activeSection === "work" ? "location" : undefined} onClick={() => selectNavigationSection("work")}>Selected work</a>
+          <a href="#recruiter-tour" aria-current={activeSection === "recruiter-tour" ? "location" : undefined} onClick={() => selectNavigationSection("recruiter-tour")}>Guided tours</a>
+          <a href="#research" aria-current={activeSection === "research" ? "location" : undefined} onClick={() => selectNavigationSection("research")}>Career & research</a>
+          <a href="#repository-universe" aria-current={activeSection === "repository-universe" ? "location" : undefined} onClick={() => selectNavigationSection("repository-universe")}>Project map</a>
+          <a href="#labs" aria-current={activeSection === "labs" ? "location" : undefined} onClick={() => selectNavigationSection("labs")}>Interactive labs</a>
+          <a href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={() => selectNavigationSection("contact")}>Contact</a>
+          <details
+            className="nav-more"
+            open={moreNavOpen}
+            onToggle={(event) => setMoreNavOpen(event.currentTarget.open)}
           >
-            Capabilities
-          </a>
+            <summary aria-current={["insights", "signals", "repositories", "view-controls"].includes(activeSection) ? "location" : undefined}>
+              More
+            </summary>
+            <div className="nav-more__panel">
+              <a href="#insights" aria-current={activeSection === "insights" ? "location" : undefined} onClick={() => selectNavigationSection("insights")}>Technical insights</a>
+              <a href="#signals" aria-current={activeSection === "signals" ? "location" : undefined} onClick={() => selectNavigationSection("signals")}>Live signals</a>
+              <a href="#repositories" aria-current={activeSection === "repositories" ? "location" : undefined} onClick={() => selectNavigationSection("repositories")}>Repository explorer</a>
+              <a href="#view-controls" aria-current={activeSection === "view-controls" ? "location" : undefined} onClick={() => selectNavigationSection("view-controls")}>Motion settings</a>
+              <a href={`${import.meta.env.BASE_URL}capabilities/`} onClick={() => { setMobileMenuOpen(false); setMoreNavOpen(false); }}>Capabilities</a>
+            </div>
+          </details>
         </nav>
         <div className="header-actions">
           <button
@@ -951,7 +1224,10 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
             aria-expanded={mobileMenuOpen}
             aria-controls="main-navigation"
             aria-label={mobileMenuOpen ? "Close section navigation" : "Open section navigation"}
-            onClick={() => setMobileMenuOpen((open) => !open)}
+            onClick={() => {
+              setMobileMenuOpen((open) => !open);
+              setMoreNavOpen(false);
+            }}
           >
             {mobileMenuOpen ? <X aria-hidden="true" size={17} /> : <Menu aria-hidden="true" size={17} />}
             <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
@@ -959,7 +1235,6 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
           <button
             className="palette-trigger"
             type="button"
-            aria-label="Open project and section search. Keyboard shortcut Control or Command K."
             onClick={() => {
               setPaletteQuery("");
               setDialog({ kind: "palette" });
@@ -977,14 +1252,6 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
           >
             GitHub <ArrowUpRight aria-hidden="true" size={15} />
           </a>
-          <a
-            className="header-link header-link--contact"
-            href="https://www.linkedin.com/in/a-s-70a471a3/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
         </div>
       </header>
 
@@ -995,18 +1262,34 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
               <span className="live-label__pulse" />
               PUBLIC PORTFOLIO · TORONTO
             </div>
-            <h1 id="hero-title">
-              Applied AI &amp;
-              <br />
-              <span>systems engineering.</span>
-            </h1>
+            <Suspense fallback={<h1 id="hero-title">Applied AI &amp;<br /><span>systems<br />engineering.</span></h1>}>
+              <AnimatedHeroTitle paused={motionPaused} />
+            </Suspense>
             <p className="hero__lede">
               I build inspectable software across applied AI/ML, backend and full-stack product
               engineering, data systems, retrieval and agents, cloud delivery, and robotics—connecting
               research and architecture to tested implementations with clear evidence and limits.
             </p>
             <div className="hero__actions">
-              <a className="button button--primary" href="#work">
+              <a
+                className="button button--primary"
+                href="#work"
+                onPointerMove={(event) => {
+                  if (
+                    reduced ||
+                    motionPaused ||
+                    !motionSettings.parallaxEnabled ||
+                    event.pointerType === "touch"
+                  ) return;
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+                  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+                  event.currentTarget.style.translate = `${x * 5}px ${y * 4}px`;
+                }}
+                onPointerLeave={(event) => {
+                  event.currentTarget.style.translate = "0px 0px";
+                }}
+              >
                 Explore selected work <ArrowDown aria-hidden="true" size={16} />
               </a>
               <a
@@ -1039,11 +1322,13 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
             </div>
           </div>
           <motion.div
-            className="hero-visual"
+            className="hero-visual legacy-hero-visual"
+            aria-hidden="true"
+            inert
             role="group"
             aria-label="Interactive model-to-action system diagram"
             onPointerMove={(event) => {
-              if (reduced || motionPaused || event.pointerType === "touch") return;
+              if (reduced || motionPaused || !motionSettings.parallaxEnabled || event.pointerType === "touch") return;
               const bounds = event.currentTarget.getBoundingClientRect();
               const x = (event.clientX - bounds.left) / bounds.width - 0.5;
               const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -1058,8 +1343,8 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
             animate={reduced ? undefined : { opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             style={{
-              rotateX: reduced ? 0 : heroTiltX,
-              rotateY: reduced ? 0 : heroTiltY,
+              rotateX: reduced || !motionSettings.parallaxEnabled ? 0 : heroTiltX,
+              rotateY: reduced || !motionSettings.parallaxEnabled ? 0 : heroTiltY,
               transformPerspective: 1100,
             }}
           >
@@ -1148,7 +1433,37 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
               {motionPaused ? "Play motion" : "Pause motion"}
             </button>
           </motion.div>
+          <Suspense fallback={<div className="portfolio-visual__skeleton" role="status">Loading interactive portfolio map…</div>}>
+            <PortfolioVisual
+              stages={systemStages}
+              activeStage={activeStage}
+              selectedCategory={selectedCategory}
+              categories={categories.filter((category) => category !== "All work")}
+              motionPaused={motionPaused}
+              onSelectStage={selectSystemStage}
+              onSelectCategory={setSelectedCategory}
+              onToggleMotion={() => setMotionPaused((paused) => !paused)}
+              onShowWork={showRelatedWork}
+            />
+          </Suspense>
         </section>
+
+        <div className="section-wrap motion-preferences-section" id="view-controls">
+          <MotionPreferences
+            playing={!motionPaused}
+            onPlayingChange={(playing) => setMotionPaused(!playing)}
+            ambientIntensity={motionSettings.ambientIntensity}
+            onAmbientIntensityChange={(ambientIntensity) =>
+              setMotionSettings((current) => ({ ...current, ambientIntensity }))
+            }
+            parallaxEnabled={motionSettings.parallaxEnabled}
+            onParallaxEnabledChange={(parallaxEnabled) =>
+              setMotionSettings((current) => ({ ...current, parallaxEnabled }))
+            }
+            reducedMotion={Boolean(reduced)}
+            onResetVisualizations={resetVisualizations}
+          />
+        </div>
 
         <section className="work section-wrap" id="work" aria-labelledby="work-title">
           <div className="section-heading">
@@ -1205,13 +1520,14 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
               {visibleProjects.length} of {dataset.projects.length} case studies shown
             </p>
             <div className="work-filter-share">
-              {(selectedCategory !== "All work" || selectedEvidence !== "all") && (
+              {(selectedCategory !== "All work" || selectedEvidence !== "all" || selectedTechnology) && (
                 <button
                   className="filter-link-button"
                   type="button"
                   onClick={() => {
                     setSelectedCategory("All work");
                     setSelectedEvidence("all");
+                    setSelectedTechnology("");
                     setFilterLinkFeedback("");
                   }}
                 >
@@ -1299,6 +1615,7 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
                   project={project}
                   index={index}
                   isCompared={compareIds.includes(project.id)}
+                  parallaxEnabled={motionSettings.parallaxEnabled}
                   onOpen={openProject}
                   onSelectSignal={selectSignalFilter}
                   onToggleCompare={toggleProjectComparison}
@@ -1323,15 +1640,40 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
           )}
         </section>
 
-        <div className="section-wrap">
-          <RepositoryUniverse projects={dataset.projects} onOpenProject={openProject} />
+        <div className="section-wrap" id="recruiter-tour">
+          <RecruiterTour
+            projects={dataset.projects}
+            caseStudies={caseStudies}
+            contactHref="mailto:amardeeps5201@gmail.com"
+            onOpenProject={openProject}
+          />
         </div>
 
-        <TechnicalLabs />
+        <div className="section-wrap">
+          <RepositoryUniverse
+            key={`repository-universe-${visualizationResetKey}`}
+            projects={dataset.projects}
+            onOpenProject={openProject}
+            activePortfolioCategory={selectedCategory}
+            onSelectPortfolioCategory={setSelectedCategory}
+            selectedTechnology={selectedTechnology}
+            onSelectTechnology={(technology) => {
+              setSelectedTechnology(technology);
+              setSelectedCategory("All work");
+              setLanguage(languages.includes(technology) ? technology : "All languages");
+              setRepositoryMonth("");
+              setSearch("");
+              setVisibleCount(12);
+            }}
+            paused={motionPaused}
+          />
+        </div>
+
+        <TechnicalLabs key={`technical-labs-${visualizationResetKey}`} />
 
         <TechnicalInsights projects={dataset.projects} onOpenProject={openProject} />
 
-        <ResearchSection />
+        <ResearchSection key={`research-${visualizationResetKey}`} />
 
         <section className="principles section-wrap" aria-labelledby="principles-title">
           <div className="principles-card">
@@ -1339,11 +1681,17 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
               <p className="eyebrow">ENGINEERING APPROACH</p>
               <h2 id="principles-title">A model can propose.<br /><span>Systems still need proof.</span></h2>
             </div>
-            <div className="principle-list">
+            <Suspense fallback={<div className="principle-list">
               <div><span>01</span><p>Keep model output structured and inspectable.</p></div>
               <div><span>02</span><p>Validate proposals before tool or actuator boundaries.</p></div>
               <div><span>03</span><p>Use tests, replay, and explicit limitations as evidence.</p></div>
-            </div>
+            </div>}>
+              <NarrativeSequence active={!reduced && !motionPaused && pageVisible}>
+                <div data-narrative-step><span>01</span><p>Keep model output structured and inspectable.</p></div>
+                <div data-narrative-step><span>02</span><p>Validate proposals before tool or actuator boundaries.</p></div>
+                <div data-narrative-step><span>03</span><p>Use tests, replay, and explicit limitations as evidence.</p></div>
+              </NarrativeSequence>
+            </Suspense>
           </div>
         </section>
 
@@ -1411,6 +1759,8 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
             <ActivityCharts
               monthly={chartData}
               languages={snapshot.languages}
+              onSelectLanguage={filterRepositoriesByLanguage}
+              onSelectMonth={filterRepositoriesByMonth}
             />
           </Suspense>
         </section>
@@ -1445,11 +1795,31 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
                 aria-label="Filter by primary language"
                 value={language}
                 onChange={(event) => {
-                  setLanguage(event.target.value);
+                  const selectedLanguage = event.target.value;
+                  setLanguage(selectedLanguage);
+                  setSelectedTechnology(selectedLanguage === "All languages" ? "" : selectedLanguage);
                   setVisibleCount(12);
                 }}
               >
                 {languages.map((item) => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </label>
+            <label className="select-field">
+              <span className="sr-only">Filter by latest-push month</span>
+              <select
+                aria-label="Filter by latest-push month"
+                value={repositoryMonth}
+                onChange={(event) => {
+                  setRepositoryMonth(event.currentTarget.value);
+                  setLanguage("All languages");
+                  setSelectedTechnology("");
+                  setVisibleCount(12);
+                }}
+              >
+                <option value="">All latest-push months</option>
+                {snapshot.monthlyLatestPushes.map((item) => (
+                  <option key={item.key} value={item.key}>{item.label} {item.key.slice(0, 4)} · {item.repositories}</option>
+                ))}
               </select>
             </label>
             <label className="select-field">
@@ -1464,14 +1834,18 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
           <div className="repo-results-row">
             <p className="results-count" role="status" aria-live="polite">
               Showing {Math.min(visibleCount, filteredRepositories.length)} of {filteredRepositories.length} matching repositories
+              {repositoryMonth && ` · latest push ${repositoryMonth}`}
             </p>
-            {(search || language !== "All languages" || sortBy !== "recent") && (
+            {(search || language !== "All languages" || selectedTechnology || selectedCategory !== "All work" || repositoryMonth || sortBy !== "recent") && (
               <button
                 className="clear-filters"
                 type="button"
                 onClick={() => {
                   setSearch("");
                   setLanguage("All languages");
+                  setSelectedTechnology("");
+                  setSelectedCategory("All work");
+                  setRepositoryMonth("");
                   setSortBy("recent");
                   setVisibleCount(12);
                 }}
@@ -1494,6 +1868,8 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
                 onClick={() => {
                   setSearch("");
                   setLanguage("All languages");
+                  setSelectedTechnology("");
+                  setRepositoryMonth("");
                   setSortBy("recent");
                   setVisibleCount(12);
                 }}

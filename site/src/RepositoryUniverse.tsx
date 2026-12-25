@@ -1,24 +1,37 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import type { PortfolioProject } from "./types";
 import { ArrowUpRight, Check, ExternalLink, GitBranch, Search, Waypoints } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { select } from "d3-selection";
+import { zoom, zoomIdentity } from "d3-zoom";
+import type { ZoomBehavior } from "d3-zoom";
 import { caseStudies } from "./data/caseStudies";
 import { projectPageUrl } from "./siteConfig";
+import {
+  buildDocumentedRelationships,
+  findShortestRelationshipPath,
+  stableForceLayout,
+} from "./repositoryGraph";
+import type { DocumentedRelationship, GraphPoint } from "./repositoryGraph";
 import "./RepositoryUniverse.css";
 
 type RepositoryUniverseProps = {
   projects: PortfolioProject[];
   onOpenProject: (project: PortfolioProject) => void;
+  activePortfolioCategory?: string;
+  onSelectPortfolioCategory?: (category: string) => void;
+  selectedTechnology?: string;
+  onSelectTechnology?: (technology: string) => void;
+  paused?: boolean;
 };
 
-type Relationship = {
+type GraphTransform = { x: number; y: number; k: number };
+type DragState = {
   id: string;
-  from: PortfolioProject;
-  to: PortfolioProject;
-  technologies: string[];
-};
-
-type MapPoint = {
+  pointerId: number;
+  clientX: number;
+  clientY: number;
   x: number;
   y: number;
 };
@@ -26,21 +39,56 @@ type MapPoint = {
 export default function RepositoryUniverse({
   projects,
   onOpenProject,
+  activePortfolioCategory = "All work",
+  onSelectPortfolioCategory,
+  selectedTechnology = "",
+  onSelectTechnology,
+  paused = false,
 }: RepositoryUniverseProps) {
   const [activeCategory, setActiveCategory] = useState("All categories");
   const [activeMaturity, setActiveMaturity] = useState("All maturities");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(projects[0]?.id ?? "");
   const [relationshipView, setRelationshipView] = useState<"map" | "list" | "lanes">("map");
+  const [multiSelectMode, setMultiSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [connectedOnly, setConnectedOnly] = useState(false);
+  const [pathStart, setPathStart] = useState(projects[0]?.id ?? "");
+  const [pathEnd, setPathEnd] = useState(projects[1]?.id ?? "");
+  const [pathIds, setPathIds] = useState<string[] | null>(null);
+  const [mapFeedback, setMapFeedback] = useState("");
+  const [graphTransform, setGraphTransform] = useState<GraphTransform>({ x: 0, y: 0, k: 1 });
+  const [positionOverrides, setPositionOverrides] = useState<Record<string, GraphPoint>>({});
+  const [draggingNodeId, setDraggingNodeId] = useState("");
   const reducedMotion = useReducedMotion();
   const graphRef = useRef<HTMLDivElement>(null);
+  const zoomBehaviorRef = useRef<ZoomBehavior<HTMLDivElement, unknown> | null>(null);
+  const nodeRefs = useRef(new Map<string, HTMLButtonElement>());
+  const previousTechnology = useRef(selectedTechnology);
 
   const categories = useMemo(
     () => [...new Set(projects.map((project) => project.category))],
     [projects],
   );
+  useEffect(() => {
+    const category = activePortfolioCategory === "All work" ? "All categories" : activePortfolioCategory;
+    if (["All categories", ...categories].includes(category)) setActiveCategory(category);
+  }, [activePortfolioCategory, categories]);
+
+  useEffect(() => {
+    if (previousTechnology.current === selectedTechnology) return;
+    previousTechnology.current = selectedTechnology;
+    setQuery(selectedTechnology);
+  }, [selectedTechnology]);
   const maturities = useMemo(
     () => [...new Set(projects.map((project) => project.maturity))].sort(),
+    [projects],
+  );
+  const technologiesByProject = useMemo(
+    () =>
+      Object.fromEntries(
+        projects.map((project) => [project.id, caseStudies[project.id]?.technologies ?? []]),
+      ),
     [projects],
   );
   const technologies = useMemo(
@@ -53,7 +101,7 @@ export default function RepositoryUniverse({
       )].sort((left, right) => left.localeCompare(right)),
     [projects],
   );
-  const filteredProjects = useMemo(() => {
+  const baseFilteredProjects = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
     return projects.filter((project) => {
       const matchesCategory =
@@ -80,10 +128,48 @@ export default function RepositoryUniverse({
     });
   }, [activeCategory, activeMaturity, projects, query]);
 
+  const baseRelationships = useMemo(
+    () => buildDocumentedRelationships(baseFilteredProjects, technologiesByProject),
+    [baseFilteredProjects, technologiesByProject],
+  );
+  const filteredProjects = useMemo(
+    () =>
+      connectedOnly
+        ? baseFilteredProjects.filter((project) =>
+            baseRelationships.some(
+              (relationship) =>
+                relationship.from.id === project.id || relationship.to.id === project.id,
+            ),
+          )
+        : baseFilteredProjects,
+    [baseFilteredProjects, baseRelationships, connectedOnly],
+  );
+
   const selectedProject =
     filteredProjects.find((project) => project.id === selectedId) ?? filteredProjects[0];
 
   const selectProject = (project: PortfolioProject) => setSelectedId(project.id);
+
+  const selectCategory = (category: string) => {
+    setActiveCategory(category);
+    onSelectPortfolioCategory?.(category === "All categories" ? "All work" : category);
+  };
+
+  const focusSelectedNode = () => {
+    const project = selectedProject;
+    const point = project ? mapPoints.get(project.id) : undefined;
+    const graph = graphRef.current;
+    if (!project || !point || !graph) return;
+    const bounds = graph.getBoundingClientRect();
+    const scale = Math.max(1.1, graphTransform.k);
+    const transform = zoomIdentity
+      .translate(bounds.width / 2 - (point.x / 1000) * bounds.width * scale, bounds.height / 2 - (point.y / 600) * bounds.height * scale)
+      .scale(scale);
+    if (zoomBehaviorRef.current) select(graph).call(zoomBehaviorRef.current.transform, transform);
+    else setGraphTransform({ x: transform.x, y: transform.y, k: transform.k });
+    requestAnimationFrame(() => nodeRefs.current.get(project.id)?.focus());
+    setMapFeedback(`${project.name} centered and focused.`);
+  };
 
   const groupedProjects = useMemo(() => {
     const groups = new Map<string, PortfolioProject[]>();
@@ -95,35 +181,10 @@ export default function RepositoryUniverse({
     return [...groups.entries()];
   }, [filteredProjects]);
 
-  const relationships = useMemo<Relationship[]>(() => {
-    const documentedById = new Map(
-      projects.map((project): [string, Set<string>] => [
-        project.id,
-        new Set(caseStudies[project.id]?.technologies ?? []),
-      ]),
-    );
-    const pairs: Relationship[] = [];
-    for (let fromIndex = 0; fromIndex < filteredProjects.length; fromIndex += 1) {
-      for (let toIndex = fromIndex + 1; toIndex < filteredProjects.length; toIndex += 1) {
-        const from = filteredProjects[fromIndex];
-        const to = filteredProjects[toIndex];
-        const fromTechnologies = documentedById.get(from.id) ?? new Set<string>();
-        const toTechnologies = documentedById.get(to.id) ?? new Set<string>();
-        const shared = [...fromTechnologies]
-          .filter((technology) => toTechnologies.has(technology))
-          .sort((left, right) => left.localeCompare(right));
-        if (shared.length) {
-          pairs.push({
-            id: `${from.id}--${to.id}`,
-            from,
-            to,
-            technologies: shared,
-          });
-        }
-      }
-    }
-    return pairs;
-  }, [filteredProjects, projects]);
+  const relationships = useMemo<DocumentedRelationship[]>(
+    () => buildDocumentedRelationships(filteredProjects, technologiesByProject),
+    [filteredProjects, technologiesByProject],
+  );
   const selectedRelationships = relationships.filter(
     (relationship) =>
       relationship.from.id === selectedProject?.id ||
@@ -131,21 +192,101 @@ export default function RepositoryUniverse({
   );
 
   const mapPoints = useMemo(() => {
-    const points = new Map<string, MapPoint>();
-    filteredProjects.forEach((project, index) => {
-      const angle = (Math.PI * 2 * index) / Math.max(filteredProjects.length, 1) - Math.PI / 2;
-      points.set(project.id, {
-        x: 500 + Math.cos(angle) * 330,
-        y: 300 + Math.sin(angle) * 220,
+    const layout = stableForceLayout(filteredProjects.map((project) => project.id), relationships);
+    for (const [id, point] of Object.entries(positionOverrides)) {
+      if (layout.has(id)) layout.set(id, point);
+    }
+    return layout;
+  }, [filteredProjects, positionOverrides, relationships]);
+  const graphTransformRef = useRef(graphTransform);
+  graphTransformRef.current = graphTransform;
+  const dragStateRef = useRef<DragState | null>(null);
+  const mapNodeIds = filteredProjects.map((project) => project.id);
+  const shortestPath = useMemo(
+    () => pathIds ?? findShortestRelationshipPath(mapNodeIds, relationships, pathStart, pathEnd),
+    [mapNodeIds, pathEnd, pathIds, pathStart, relationships],
+  );
+  const shortestPathEdges = useMemo(() => {
+    const edges = new Set<string>();
+    for (let index = 0; index < (shortestPath?.length ?? 0) - 1; index += 1) {
+      edges.add([shortestPath![index], shortestPath![index + 1]].sort().join("--"));
+    }
+    return edges;
+  }, [shortestPath]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const view = url.searchParams.get("mapView");
+    const initialQuery = url.searchParams.get("mapQuery");
+    const initialCategory = url.searchParams.get("mapCategory");
+    const initialMaturity = url.searchParams.get("mapMaturity");
+    const initialConnectedOnly = url.searchParams.get("mapConnected") === "true";
+    const initialProject = url.searchParams.get("mapProject");
+    const initialNodes = (url.searchParams.get("mapNodes") ?? "")
+      .split(",")
+      .filter((id) => projects.some((project) => project.id === id))
+      .slice(0, 8);
+    const initialPath = (url.searchParams.get("mapPath") ?? "").split(",");
+    const initialTransform = (url.searchParams.get("mapTransform") ?? "").split(",").map(Number);
+    if (view === "map" || view === "list" || view === "lanes") setRelationshipView(view);
+    if (initialQuery) setQuery(initialQuery);
+    if (initialCategory && ["All categories", ...categories].includes(initialCategory)) setActiveCategory(initialCategory);
+    if (initialMaturity && ["All maturities", ...maturities].includes(initialMaturity)) setActiveMaturity(initialMaturity);
+    setConnectedOnly(initialConnectedOnly);
+    if (initialProject && projects.some((project) => project.id === initialProject)) setSelectedId(initialProject);
+    if (initialNodes.length) {
+      setMultiSelectMode(true);
+      setSelectedIds(initialNodes);
+    }
+    if (initialPath.length === 2 && initialPath.every((id) => projects.some((project) => project.id === id))) {
+      setPathStart(initialPath[0]);
+      setPathEnd(initialPath[1]);
+    }
+    if (
+      initialTransform.length === 3 &&
+      initialTransform.every(Number.isFinite) &&
+      initialTransform[2] >= 0.5 &&
+      initialTransform[2] <= 2.5
+    ) {
+      setGraphTransform({ x: initialTransform[0], y: initialTransform[1], k: initialTransform[2] });
+    }
+  }, [categories, maturities, projects]);
+
+  useEffect(() => {
+    if (relationshipView !== "map" || !graphRef.current) return;
+    const graph = graphRef.current;
+    const behavior = zoom<HTMLDivElement, unknown>()
+      .scaleExtent([0.5, 2.5])
+      .filter((event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest("[data-project-id]")) return false;
+        return event.type === "wheel" || event.button === 0 || !event.button;
+      })
+      .on("zoom", (event) => {
+        const { x, y, k } = event.transform;
+        setGraphTransform({ x, y, k });
       });
-    });
-    return points;
-  }, [filteredProjects]);
+    zoomBehaviorRef.current = behavior;
+    select(graph).call(behavior);
+    select(graph).on("dblclick.zoom", null);
+    return () => {
+      select(graph).on(".zoom", null);
+      zoomBehaviorRef.current = null;
+    };
+  }, [relationshipView]);
+
+  useEffect(() => {
+    setPathIds(null);
+    const ids = filteredProjects.map((project) => project.id);
+    if (!ids.includes(pathStart)) setPathStart(ids[0] ?? "");
+    if (!ids.includes(pathEnd)) setPathEnd(ids[1] ?? ids[0] ?? "");
+  }, [activeCategory, activeMaturity, connectedOnly, filteredProjects, pathEnd, pathStart, query]);
 
   useEffect(() => {
     if (
       relationshipView !== "map" ||
       reducedMotion ||
+      paused ||
       !graphRef.current ||
       typeof IntersectionObserver === "undefined"
     ) return;
@@ -158,33 +299,39 @@ export default function RepositoryUniverse({
       void import("gsap").then(({ gsap }) => {
         if (cancelled) return;
         gsapContext = gsap.context(() => {
-          gsap.fromTo(
-            graph.querySelectorAll<SVGPathElement>("[data-map-edge]"),
-            { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0.12 },
-            {
-              strokeDasharray: 1,
-              strokeDashoffset: 0,
-              opacity: 1,
-              duration: 0.72,
-              stagger: 0.035,
-              ease: "power2.out",
-              clearProps: "strokeDasharray,strokeDashoffset",
-            },
-          );
-          gsap.fromTo(
-            graph.querySelectorAll<HTMLElement>("[data-map-node]"),
-            { autoAlpha: 0, scale: 0.94, y: 8 },
-            {
-              autoAlpha: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.42,
-              stagger: 0.045,
-              delay: 0.12,
-              ease: "power2.out",
-              clearProps: "opacity,visibility,transform",
-            },
-          );
+          const edges = Array.from(graph.querySelectorAll<SVGPathElement>("[data-map-edge]"));
+          const nodes = Array.from(graph.querySelectorAll<HTMLElement>("[data-map-node]"));
+          if (edges.length > 0) {
+            gsap.fromTo(
+              edges,
+              { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0.12 },
+              {
+                strokeDasharray: 1,
+                strokeDashoffset: 0,
+                opacity: 1,
+                duration: 0.72,
+                stagger: 0.035,
+                ease: "power2.out",
+                clearProps: "strokeDasharray,strokeDashoffset",
+              },
+            );
+          }
+          if (nodes.length > 0) {
+            gsap.fromTo(
+              nodes,
+              { autoAlpha: 0, scale: 0.94, y: 8 },
+              {
+                autoAlpha: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.42,
+                stagger: 0.045,
+                delay: 0.12,
+                ease: "power2.out",
+                clearProps: "opacity,visibility,transform",
+              },
+            );
+          }
         }, graph);
       }).catch(() => {
         // The map stays fully usable if the optional animation chunk cannot load.
@@ -196,7 +343,7 @@ export default function RepositoryUniverse({
       observer.disconnect();
       gsapContext?.revert();
     };
-  }, [relationshipView, reducedMotion, filteredProjects, relationships]);
+  }, [relationshipView, reducedMotion, paused, filteredProjects, relationships]);
 
   const chooseRelationshipProject = (project: PortfolioProject) => {
     setSelectedId(project.id);
@@ -204,6 +351,179 @@ export default function RepositoryUniverse({
       behavior: reducedMotion ? "auto" : "smooth",
       block: "nearest",
     });
+  };
+
+  const toggleProjectSelection = (project: PortfolioProject) => {
+    setSelectedId(project.id);
+    if (!multiSelectMode) {
+      setSelectedIds([]);
+      return;
+    }
+    setSelectedIds((current) =>
+      current.includes(project.id)
+        ? current.filter((id) => id !== project.id)
+        : [...current, project.id].slice(-8),
+    );
+  };
+
+  const calculateShortestPath = () => {
+    const path = findShortestRelationshipPath(mapNodeIds, relationships, pathStart, pathEnd);
+    setPathIds(path);
+    if (!path) {
+      setMapFeedback("No documented technology path connects those projects in this filtered view.");
+      return;
+    }
+    setSelectedIds(path);
+    setMultiSelectMode(true);
+    setSelectedId(path[0]);
+    setMapFeedback(`Shortest documented path: ${path.map((id) => projects.find((project) => project.id === id)?.name ?? id).join(" → ")}.`);
+  };
+
+  const resetGraphView = () => {
+    setPositionOverrides({});
+    setPathIds(null);
+    setSelectedIds([]);
+    setMultiSelectMode(false);
+    setMapFeedback("Graph layout and camera view reset.");
+    if (graphRef.current && zoomBehaviorRef.current) {
+      select(graphRef.current).call(zoomBehaviorRef.current.transform, zoomIdentity);
+    } else {
+      setGraphTransform({ x: 0, y: 0, k: 1 });
+    }
+  };
+
+  const copyMapLink = async () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("mapView", relationshipView);
+    url.searchParams.set("mapCategory", activeCategory);
+    url.searchParams.set("mapMaturity", activeMaturity);
+    url.searchParams.set("mapConnected", String(connectedOnly));
+    if (query) url.searchParams.set("mapQuery", query);
+    else url.searchParams.delete("mapQuery");
+    url.searchParams.set("mapProject", selectedProject?.id ?? "");
+    if (selectedIds.length) url.searchParams.set("mapNodes", selectedIds.join(","));
+    else url.searchParams.delete("mapNodes");
+    url.searchParams.set("mapPath", `${pathStart},${pathEnd}`);
+    url.searchParams.set(
+      "mapTransform",
+      `${graphTransform.x.toFixed(1)},${graphTransform.y.toFixed(1)},${graphTransform.k.toFixed(3)}`,
+    );
+    url.hash = "repository-universe";
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setMapFeedback("Shareable map URL copied.");
+    } catch {
+      setMapFeedback("Clipboard access is unavailable. The current map filters remain visible here.");
+    }
+  };
+
+  const downloadMap = async (format: "svg" | "png") => {
+    const pointFor = (id: string) => mapPoints.get(id);
+    const nodesSvg = filteredProjects.map((project) => {
+      const point = pointFor(project.id);
+      if (!point) return "";
+      const x = point.x;
+      const y = point.y;
+      const label = project.name.replace(/[<>&'"]/g, (character) => ({
+        "<": "&lt;",
+        ">": "&gt;",
+        "&": "&amp;",
+        "'": "&apos;",
+        '"': "&quot;",
+      })[character] ?? character);
+      return `<g><circle cx="${x}" cy="${y}" r="9" fill="#5ed9c5"/><text x="${x + 13}" y="${y + 4}" fill="#eef4f7" font-size="13" font-family="sans-serif">${label}</text></g>`;
+    }).join("");
+    const edgesSvg = relationships.map((relationship) => {
+      const from = pointFor(relationship.from.id);
+      const to = pointFor(relationship.to.id);
+      if (!from || !to) return "";
+      return `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="#5ed9c5" stroke-opacity=".45" stroke-width="${1 + Math.min(2, relationship.technologies.length * 0.25)}"/>`;
+    }).join("");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1000 600"><rect width="1000" height="600" fill="#0b1118"/>${edgesSvg}${nodesSvg}</svg>`;
+    const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const svgUrl = URL.createObjectURL(svgBlob);
+    if (format === "svg") {
+      const anchor = document.createElement("a");
+      anchor.href = svgUrl;
+      anchor.download = "repository-universe.svg";
+      anchor.click();
+      URL.revokeObjectURL(svgUrl);
+      setMapFeedback("SVG map exported.");
+      return;
+    }
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 2400;
+      canvas.height = 1440;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        URL.revokeObjectURL(svgUrl);
+        setMapFeedback("PNG export is unavailable in this browser.");
+        return;
+      }
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setMapFeedback("PNG export could not be created.");
+          URL.revokeObjectURL(svgUrl);
+          return;
+        }
+        const pngUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = pngUrl;
+        anchor.download = "repository-universe.png";
+        anchor.click();
+        URL.revokeObjectURL(pngUrl);
+        URL.revokeObjectURL(svgUrl);
+        setMapFeedback("PNG map exported.");
+      }, "image/png");
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(svgUrl);
+      setMapFeedback("PNG export could not render the SVG map.");
+    };
+    image.src = svgUrl;
+  };
+
+  const startNodeDrag = (event: ReactPointerEvent<HTMLButtonElement>, project: PortfolioProject) => {
+    const point = mapPoints.get(project.id);
+    const graph = graphRef.current;
+    if (event.button !== 0 || !point || !graph) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const state: DragState = {
+      id: project.id,
+      pointerId: event.pointerId,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      x: point.x,
+      y: point.y,
+    };
+    dragStateRef.current = state;
+    setDraggingNodeId(project.id);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const moveNodeDrag = (event: ReactPointerEvent<HTMLButtonElement>, project: PortfolioProject) => {
+    const state = dragStateRef.current;
+    const graph = graphRef.current;
+    const bounds = graph?.getBoundingClientRect();
+    if (!state || state.id !== project.id || !bounds?.width || !bounds.height) return;
+    const transform = graphTransformRef.current;
+    const x = state.x + ((event.clientX - state.clientX) / transform.k / bounds.width) * 1000;
+    const y = state.y + ((event.clientY - state.clientY) / transform.k / bounds.height) * 600;
+    setPositionOverrides((current) => ({
+      ...current,
+      [project.id]: { x: Math.max(50, Math.min(950, x)), y: Math.max(35, Math.min(565, y)) },
+    }));
+  };
+
+  const finishNodeDrag = (event: ReactPointerEvent<HTMLButtonElement>, project: PortfolioProject) => {
+    const state = dragStateRef.current;
+    if (!state || state.id !== project.id || state.pointerId !== event.pointerId) return;
+    dragStateRef.current = null;
+    setDraggingNodeId("");
   };
 
   return (
@@ -264,7 +584,7 @@ export default function RepositoryUniverse({
               type="button"
               key={category}
               aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => selectCategory(category)}
             >
               {category === activeCategory && <Check size={13} aria-hidden="true" />}
               {category}
@@ -282,6 +602,53 @@ export default function RepositoryUniverse({
             Category lanes
           </button>
         </div>
+        {relationshipView === "map" && (
+          <>
+            <div className="ru-map-actions" role="group" aria-label="Repository map controls">
+              <label className="ru-map-toggle">
+                <input
+                  type="checkbox"
+                  checked={multiSelectMode}
+                  onChange={(event) => {
+                    setMultiSelectMode(event.currentTarget.checked);
+                    if (!event.currentTarget.checked) setSelectedIds([]);
+                  }}
+                />
+                Multi-select nodes
+              </label>
+              <label className="ru-map-toggle">
+                <input
+                  type="checkbox"
+                  checked={connectedOnly}
+                  onChange={(event) => setConnectedOnly(event.currentTarget.checked)}
+                />
+                Isolate connected projects
+              </label>
+              <button type="button" onClick={resetGraphView}>Reset layout and zoom</button>
+              <button type="button" onClick={focusSelectedNode} disabled={!selectedProject}>Focus selected node</button>
+              <button type="button" onClick={() => void downloadMap("svg")}>Export SVG</button>
+              <button type="button" onClick={() => void downloadMap("png")}>Export PNG</button>
+              <button type="button" onClick={() => void copyMapLink()}>Copy map link</button>
+            </div>
+            <div className="ru-path-controls">
+              <span>SHORTEST DOCUMENTED PATH</span>
+              <label>
+                From
+                <select value={pathStart} onChange={(event) => { setPathStart(event.currentTarget.value); setPathIds(null); }}>
+                  {filteredProjects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+                </select>
+              </label>
+              <label>
+                To
+                <select value={pathEnd} onChange={(event) => { setPathEnd(event.currentTarget.value); setPathIds(null); }}>
+                  {filteredProjects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+                </select>
+              </label>
+              <button type="button" onClick={calculateShortestPath} disabled={filteredProjects.length < 2}>Find path</button>
+              <p role="status" aria-live="polite">{mapFeedback}</p>
+            </div>
+          </>
+        )}
         <details className="ru-toolbox">
           <summary>Browse documented tools and methods <span>({technologies.length})</span></summary>
           <div className="ru-toolbox__tags" aria-label="Filter by a documented tool or method">
@@ -291,11 +658,12 @@ export default function RepositoryUniverse({
                 type="button"
                 aria-pressed={query.toLocaleLowerCase() === technology.toLocaleLowerCase()}
                 onClick={() => {
+                  const turningOff = query.toLocaleLowerCase() === technology.toLocaleLowerCase();
                   setActiveCategory("All categories");
                   setActiveMaturity("All maturities");
-                  setQuery((current) =>
-                    current.toLocaleLowerCase() === technology.toLocaleLowerCase() ? "" : technology,
-                  );
+                  onSelectPortfolioCategory?.("All work");
+                  onSelectTechnology?.(turningOff ? "" : technology);
+                  setQuery(turningOff ? "" : technology);
                 }}
               >
                 {technology}
@@ -314,6 +682,12 @@ export default function RepositoryUniverse({
               role="group"
               aria-label={`Relationship map with ${filteredProjects.length} projects and ${relationships.length} shared documented technology relationships`}
             >
+              <div
+                className="ru-graph__viewport"
+                style={{
+                  transform: `translate(${graphTransform.x}px, ${graphTransform.y}px) scale(${graphTransform.k})`,
+                }}
+              >
               <svg
                 className="ru-graph__wires"
                 viewBox="0 0 1000 600"
@@ -326,42 +700,69 @@ export default function RepositoryUniverse({
                   if (!from || !to) return null;
                   const isRelatedToSelection =
                     relationship.from.id === selectedProject?.id ||
-                    relationship.to.id === selectedProject?.id;
+                    relationship.to.id === selectedProject?.id ||
+                    selectedIds.includes(relationship.from.id) ||
+                    selectedIds.includes(relationship.to.id);
+                  const isPathEdge = shortestPathEdges.has(
+                    [relationship.from.id, relationship.to.id].sort().join("--"),
+                  );
                   return (
                     <path
                       key={relationship.id}
                       data-map-edge
-                      className={`ru-graph__edge${isRelatedToSelection ? " is-related" : ""}`}
+                      className={`ru-graph__edge${isRelatedToSelection ? " is-related" : ""}${isPathEdge ? " is-path" : ""}`}
                       pathLength="1"
                       d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
+                      style={{ strokeWidth: 1 + Math.min(2, relationship.technologies.length * 0.25) }}
                     >
-                      <title>{`${relationship.from.name} and ${relationship.to.name} share ${relationship.technologies.join(", ")}`}</title>
+                      <title>{`${relationship.from.name} and ${relationship.to.name} share ${relationship.technologies.length} documented technologies: ${relationship.technologies.join(", ")}`}</title>
                     </path>
                   );
                 })}
               </svg>
-              <div className="ru-graph__core" aria-hidden="true">
-                <span>SHARED</span>
-                <strong>documented<br />technology</strong>
-                <small>{relationships.length} links</small>
-              </div>
               {filteredProjects.map((project) => {
                 const point = mapPoints.get(project.id);
                 if (!point) return null;
                 const incidentCount = relationships.filter(
                   (relationship) => relationship.from.id === project.id || relationship.to.id === project.id,
                 ).length;
-                const isSelected = selectedProject?.id === project.id;
+                const isSelected = multiSelectMode
+                  ? selectedIds.includes(project.id)
+                  : selectedProject?.id === project.id;
                 return (
                   <button
                     key={project.id}
+                    ref={(element) => {
+                      if (element) nodeRefs.current.set(project.id, element);
+                      else nodeRefs.current.delete(project.id);
+                    }}
                     data-map-node
-                    className={`ru-graph__node${isSelected ? " is-selected" : ""}`}
-                    style={{ left: `${point.x / 10}%`, top: `${point.y / 6}%` }}
+                    data-project-id={project.id}
+                    className={`ru-graph__node${isSelected ? " is-selected" : ""}${draggingNodeId === project.id ? " is-dragging" : ""}`}
+                    style={{ left: `${point.x / 10}%`, top: `${point.y / 6}%`, touchAction: "none" }}
                     type="button"
                     aria-pressed={isSelected}
-                    aria-label={`${project.name}, ${incidentCount} shared documented technology relationships. Select project details.`}
-                    onClick={() => chooseRelationshipProject(project)}
+                    onClick={() => toggleProjectSelection(project)}
+                    onKeyDown={(event) => {
+                      const index = filteredProjects.findIndex((item) => item.id === project.id);
+                      let nextIndex = index;
+                      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % filteredProjects.length;
+                      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + filteredProjects.length) % filteredProjects.length;
+                      else if (event.key === "Home") nextIndex = 0;
+                      else if (event.key === "End") nextIndex = filteredProjects.length - 1;
+                      else return;
+                      event.preventDefault();
+                      const next = filteredProjects[nextIndex];
+                      if (next) {
+                        selectProject(next);
+                        nodeRefs.current.get(next.id)?.focus();
+                      }
+                    }}
+                    onPointerDown={(event) => startNodeDrag(event, project)}
+                    onPointerMove={(event) => moveNodeDrag(event, project)}
+                    onPointerUp={(event) => finishNodeDrag(event, project)}
+                    onPointerCancel={(event) => finishNodeDrag(event, project)}
+                    onLostPointerCapture={(event) => finishNodeDrag(event, project)}
                   >
                     <span className="ru-graph__node-index">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
                     <span className="ru-graph__node-copy">
@@ -369,11 +770,15 @@ export default function RepositoryUniverse({
                       <small>{incidentCount} {incidentCount === 1 ? "shared link" : "shared links"}</small>
                     </span>
                     <ArrowUpRight size={14} aria-hidden="true" />
+                    <span className="ru-sr-only">
+                      {multiSelectMode ? "Toggle project selection." : "Select project details."} Drag to reposition.
+                    </span>
                   </button>
                 );
               })}
+              </div>
               <p className="ru-graph__caption">
-                Lines connect projects only when their case studies document a shared technology.
+                Drag nodes. Drag empty space to pan; use the wheel to zoom. Lines connect shared case-study technologies; thicker lines mean more overlap.
               </p>
               {!relationships.length && (
                 <p className="ru-graph__empty" role="status">
@@ -440,8 +845,7 @@ export default function RepositoryUniverse({
                         key={project.id}
                         type="button"
                         aria-pressed={isSelected}
-                        aria-label={`${project.name}, ${project.category}, ${project.maturity}${project.featured ? ", selected project" : ""}. Select project details.`}
-                        onClick={() => selectProject(project)}
+                    onClick={() => selectProject(project)}
                       >
                         <span className="ru-node__orbit" aria-hidden="true">
                           <span className="ru-node__core" />
@@ -521,7 +925,6 @@ export default function RepositoryUniverse({
                           <button
                             type="button"
                             onClick={() => chooseRelationshipProject(relatedProject)}
-                            aria-label={`Select ${relatedProject.name}, connected by ${relationship.technologies.join(", ")}`}
                           >
                             <strong>{relatedProject.name}</strong>
                             <span>{relationship.technologies.join(" · ")}</span>

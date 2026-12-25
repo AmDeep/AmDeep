@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Copy, Search } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -45,8 +45,14 @@ function matchesRecord(record: ProfileRecord, query: string) {
 export default function ResearchSection() {
   const [selectedFilter, setSelectedFilter] = useState<(typeof filters)[number]["id"]>("all");
   const [query, setQuery] = useState("");
+  const [selectedYear, setSelectedYear] = useState("all");
   const [viewMode, setViewMode] = useState<"cards" | "timeline">("cards");
   const [copyFeedback, setCopyFeedback] = useState("");
+  const [activeRecordId, setActiveRecordId] = useState(() =>
+    typeof window === "undefined"
+      ? ""
+      : new URL(window.location.href).searchParams.get("timelineRecord") ?? "",
+  );
   const reduced = useReducedMotion();
   const normalizedQuery = query.trim().toLocaleLowerCase();
 
@@ -55,9 +61,21 @@ export default function ResearchSection() {
       profileRecords.filter((record) => {
         const matchesCategory =
           selectedFilter === "all" || record.category === selectedFilter;
-        return matchesCategory && matchesRecord(record, normalizedQuery);
+        const matchesYear = selectedYear === "all" || yearForRecord(record) === selectedYear;
+        return matchesCategory && matchesYear && matchesRecord(record, normalizedQuery);
       }),
-    [normalizedQuery, selectedFilter],
+    [normalizedQuery, selectedFilter, selectedYear],
+  );
+
+  const yearOptions = useMemo(
+    () =>
+      [...new Set(profileRecords.map(yearForRecord))]
+        .sort((left, right) => {
+          if (left === "Undated") return 1;
+          if (right === "Undated") return -1;
+          return Number(right) - Number(left);
+        }),
+    [],
   );
 
   const counts = useMemo(
@@ -68,11 +86,12 @@ export default function ResearchSection() {
           profileRecords.filter(
             (record) =>
               (filter.id === "all" || record.category === filter.id) &&
+              (selectedYear === "all" || yearForRecord(record) === selectedYear) &&
               matchesRecord(record, normalizedQuery),
           ).length,
         ]),
       ),
-    [normalizedQuery],
+    [normalizedQuery, selectedYear],
   );
 
   const timelineGroups = useMemo(() => {
@@ -88,6 +107,59 @@ export default function ResearchSection() {
     });
   }, [visibleRecords]);
 
+  const activeRecord = activeRecordId
+    ? visibleRecords.find((record) => record.id === activeRecordId)
+    : undefined;
+  const activeRecordIndex = activeRecord
+    ? visibleRecords.findIndex((record) => record.id === activeRecord.id)
+    : -1;
+  const relatedRecords = activeRecord
+    ? profileRecords.filter(
+        (record) =>
+          record.id !== activeRecord.id &&
+          record.category === activeRecord.category &&
+          yearForRecord(record) === yearForRecord(activeRecord),
+      )
+    : [];
+
+  const selectRecord = (record: ProfileRecord) => {
+    setActiveRecordId(record.id);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("timelineRecord", record.id);
+    url.hash = "research";
+    window.history.pushState({ amdeepTimelineRecord: record.id }, "", url);
+  };
+
+  const moveRecord = (delta: number) => {
+    if (!visibleRecords.length) return;
+    const nextIndex = Math.min(
+      visibleRecords.length - 1,
+      Math.max(0, (activeRecordIndex < 0 ? 0 : activeRecordIndex) + delta),
+    );
+    selectRecord(visibleRecords[nextIndex]);
+  };
+
+  const copyRecordLink = async (record: ProfileRecord) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("timelineRecord", record.id);
+    url.hash = "research";
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCopyFeedback(`Share link copied for ${record.title}.`);
+    } catch {
+      setCopyFeedback("Clipboard access is unavailable in this browser.");
+    }
+  };
+
+  useEffect(() => {
+    const syncSelectedRecord = () => {
+      setActiveRecordId(new URL(window.location.href).searchParams.get("timelineRecord") ?? "");
+    };
+    window.addEventListener("popstate", syncSelectedRecord);
+    return () => window.removeEventListener("popstate", syncSelectedRecord);
+  }, []);
+
   const copyCitation = async (record: ProfileRecord) => {
     if (!record.citation) return;
     try {
@@ -101,6 +173,7 @@ export default function ResearchSection() {
   const resetFilters = () => {
     setSelectedFilter("all");
     setQuery("");
+    setSelectedYear("all");
     setCopyFeedback("");
   };
 
@@ -162,6 +235,17 @@ export default function ResearchSection() {
             placeholder="Search titles, organizations, or authors"
           />
         </label>
+        <label className="profile-records__year">
+          <span>Year</span>
+          <select
+            value={selectedYear}
+            onChange={(event) => setSelectedYear(event.currentTarget.value)}
+            aria-label="Filter career and research records by year"
+          >
+            <option value="all">All years</option>
+            {yearOptions.map((year) => <option key={year} value={year}>{year === "Undated" ? "No source date" : year}</option>)}
+          </select>
+        </label>
         <div
           className="profile-records__view-switch"
           role="group"
@@ -188,7 +272,7 @@ export default function ResearchSection() {
         <p role="status" aria-live="polite">
           {visibleRecords.length} of {profileRecords.length} records shown
         </p>
-        {(selectedFilter !== "all" || query) && visibleRecords.length > 0 && (
+        {(selectedFilter !== "all" || query || selectedYear !== "all") && visibleRecords.length > 0 && (
           <button className="filter-link-button" type="button" onClick={resetFilters}>
             Reset record filters
           </button>
@@ -197,6 +281,50 @@ export default function ResearchSection() {
           {copyFeedback}
         </p>
       </div>
+
+      {activeRecord && (
+        <aside className="profile-record-detail" aria-label="Selected career and research record">
+          <div className="profile-record-detail__top">
+            <div>
+              <span>{categoryLabels[activeRecord.category]} · {yearForRecord(activeRecord)}</span>
+              <h3>{activeRecord.title}</h3>
+              <p>{activeRecord.organization}</p>
+            </div>
+            <div className="profile-record-detail__controls" role="group" aria-label="Browse selected record">
+              <button type="button" onClick={() => moveRecord(-1)} disabled={activeRecordIndex <= 0}>Previous</button>
+              <span aria-live="polite">{activeRecordIndex + 1} / {visibleRecords.length}</span>
+              <button type="button" onClick={() => moveRecord(1)} disabled={activeRecordIndex >= visibleRecords.length - 1}>Next</button>
+            </div>
+          </div>
+          <p className="profile-record-detail__summary">{activeRecord.summary}</p>
+          {activeRecord.citation && (
+            <p className="profile-record-detail__citation"><strong>Citation</strong> {activeRecord.citation}</p>
+          )}
+          <details className="profile-record-detail__sources">
+            <summary>Preview source records and citations</summary>
+            <div>
+              {activeRecord.links.map((link) => (
+                <a key={`${activeRecord.id}-${link.href}`} href={link.href} target="_blank" rel="noreferrer">
+                  {link.label} <ArrowUpRight aria-hidden="true" size={12} />
+                </a>
+              ))}
+            </div>
+          </details>
+          {relatedRecords.length > 0 && (
+            <div className="profile-record-detail__related">
+              <span>Related in the timeline · same year and record category</span>
+              {relatedRecords.slice(0, 4).map((record) => (
+                <button type="button" key={record.id} onClick={() => selectRecord(record)}>
+                  {record.title}
+                </button>
+              ))}
+            </div>
+          )}
+          <button className="profile-record-detail__share" type="button" onClick={() => void copyRecordLink(activeRecord)}>
+            Copy shareable record link
+          </button>
+        </aside>
+      )}
 
       {visibleRecords.length > 0 ? (
         <AnimatePresence initial={false} mode="wait">
@@ -215,6 +343,7 @@ export default function ResearchSection() {
                   <motion.article
                     key={record.id}
                     className={`profile-record-card profile-record-card--${record.category}`}
+                    data-selected={activeRecord?.id === record.id}
                     layout
                     initial={reduced ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -268,6 +397,9 @@ export default function ResearchSection() {
                         </button>
                       )}
                     </div>
+                    <button className="profile-record-card__inspect" type="button" onClick={() => selectRecord(record)}>
+                      Inspect this record
+                    </button>
                   </motion.article>
                 ))}
               </AnimatePresence>
@@ -293,6 +425,7 @@ export default function ResearchSection() {
                       <motion.article
                         key={record.id}
                         className={`profile-timeline__event profile-timeline__event--${record.category}`}
+                        data-selected={activeRecord?.id === record.id}
                         initial={reduced ? false : { opacity: 0, x: 12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{
@@ -336,6 +469,9 @@ export default function ResearchSection() {
                             </button>
                           )}
                         </div>
+                        <button className="profile-record-card__inspect" type="button" onClick={() => selectRecord(record)}>
+                          Inspect this record
+                        </button>
                       </motion.article>
                     ))}
                   </div>

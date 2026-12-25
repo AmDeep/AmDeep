@@ -22,6 +22,15 @@ class TestIntersectionObserver implements IntersectionObserver {
 globalThis.IntersectionObserver =
   TestIntersectionObserver as unknown as typeof IntersectionObserver;
 
+class TestResizeObserver implements ResizeObserver {
+  constructor(_callback: ResizeObserverCallback) {}
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+globalThis.ResizeObserver = TestResizeObserver;
+
 HTMLCanvasElement.prototype.getContext =
   (() => null) as typeof HTMLCanvasElement.prototype.getContext;
 
