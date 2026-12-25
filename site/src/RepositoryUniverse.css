@@ -337,6 +337,22 @@
     radial-gradient(rgba(164, 178, 193, 0.13) 0.65px, transparent 0.65px),
     rgba(8, 15, 22, 0.52);
   background-size: auto, 19px 19px, auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.ru-graph:active {
+  cursor: grabbing;
+}
+
+.ru-graph__viewport {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.ru-graph__wires {
+  pointer-events: none;
 }
 
 .ru-graph__wires {
@@ -362,44 +378,10 @@
   stroke-width: 2;
 }
 
-.ru-graph__core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  min-width: 7rem;
-  justify-items: center;
-  gap: 0.3rem;
-  padding: 0.72rem 0.8rem;
-  border: 1px solid rgba(94, 217, 197, 0.26);
-  border-radius: 999px;
-  background: rgba(9, 19, 25, 0.92);
-  box-shadow: 0 0 35px rgba(94, 217, 197, 0.08);
-  text-align: center;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.ru-graph__core span,
-.ru-graph__core small {
-  color: var(--ru-dim);
-  font-family: var(--mono, monospace);
-  font-size: 0.48rem;
-  letter-spacing: 0.1em;
-}
-
-.ru-graph__core strong {
-  color: var(--ru-ink);
-  font-family: var(--font-display, sans-serif);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.18;
-}
-
-.ru-graph__core small {
-  color: var(--ru-accent);
-  letter-spacing: 0.03em;
-  text-transform: none;
+.ru-graph__edge.is-path {
+  stroke: #ffbd78;
+  stroke-width: 3.2;
+  stroke-dasharray: 5 4;
 }
 
 .ru-graph__node {
@@ -420,6 +402,11 @@
   text-align: left;
   transform: translate(-50%, -50%);
   transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ru-graph__node.is-dragging {
+  z-index: 3;
+  cursor: grabbing;
 }
 
 .ru-graph__node:hover,
@@ -503,6 +490,99 @@
   font-size: 0.65rem;
   text-align: center;
   transform: translateX(-50%);
+}
+
+.ru-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0;
+}
+
+.ru-map-actions > button,
+.ru-path-controls > button {
+  min-height: 2.05rem;
+  padding: 0.38rem 0.56rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 6px;
+  color: var(--ru-muted);
+  background: rgba(10, 19, 27, 0.75);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.ru-map-actions > button:hover,
+.ru-path-controls > button:hover:not(:disabled) {
+  border-color: var(--ru-line-bright);
+  color: var(--ru-accent);
+}
+
+.ru-map-toggle {
+  display: inline-flex;
+  min-height: 2.05rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 6px;
+  color: var(--ru-muted);
+  font-size: 0.61rem;
+}
+
+.ru-map-toggle input {
+  accent-color: var(--ru-accent);
+}
+
+.ru-path-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 9px;
+  background: rgba(8, 15, 22, 0.48);
+}
+
+.ru-path-controls > span {
+  width: 100%;
+  color: var(--ru-dim);
+  font-family: var(--mono, monospace);
+  font-size: 0.53rem;
+  letter-spacing: 0.1em;
+}
+
+.ru-path-controls label {
+  display: grid;
+  min-width: min(12rem, 100%);
+  gap: 0.25rem;
+  color: var(--ru-dim);
+  font-size: 0.58rem;
+}
+
+.ru-path-controls select {
+  min-height: 2rem;
+  max-width: 15rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 6px;
+  color: var(--ru-ink);
+  background: #0d1822;
+  font-size: 0.61rem;
+}
+
+.ru-path-controls > button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ru-path-controls > p {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--ru-muted);
+  font-size: 0.6rem;
+  line-height: 1.45;
 }
 
 .ru-relationship-list {
@@ -1132,28 +1212,19 @@
   }
 
   .ru-graph__node {
-    width: clamp(7.75rem, 38vw, 10rem);
+    width: clamp(5.5rem, 25vw, 7rem);
     min-height: 2.9rem;
     padding: 0.38rem;
   }
 
   .ru-graph__node-copy strong {
-    font-size: 0.61rem;
+    font-size: 0.58rem;
   }
 
   .ru-graph__node-index {
-    width: 1.25rem;
-    height: 1.25rem;
-    font-size: 0.49rem;
-  }
-
-  .ru-graph__core {
-    min-width: 5.8rem;
-    padding: 0.55rem 0.58rem;
-  }
-
-  .ru-graph__core strong {
-    font-size: 0.62rem;
+    width: 1.12rem;
+    height: 1.12rem;
+    font-size: 0.46rem;
   }
 
   .ru-graph__caption {

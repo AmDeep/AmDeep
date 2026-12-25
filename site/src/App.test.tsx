@@ -328,10 +328,10 @@ describe("portfolio dashboard", () => {
   it("compares selected case studies using documented evidence and limits", () => {
     render(<App dataset={dataset as PortfolioData} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Add Fleet Telemetry & vLLM Ops to comparison" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add Edge IMU Anomaly Detector to comparison" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add Agent Systems Labs to comparison" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add RAG Systems Labs to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to comparison: Fleet Telemetry & vLLM Ops" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to comparison: Edge IMU Anomaly Detector" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to comparison: Agent Systems Labs" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to comparison: RAG Systems Labs" }));
 
     const tray = screen.getByRole("region", { name: "Selected projects for comparison" });
     expect(within(tray).getByText("3 of 3 selected")).toBeInTheDocument();
@@ -353,8 +353,8 @@ describe("portfolio dashboard", () => {
     });
     const { unmount } = render(<App dataset={dataset as PortfolioData} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Add Fleet Telemetry & vLLM Ops to comparison" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add Edge IMU Anomaly Detector to comparison" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to comparison: Fleet Telemetry & vLLM Ops" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add to comparison: Edge IMU Anomaly Detector" }));
     fireEvent.click(screen.getByRole("button", { name: "Copy comparison link" }));
 
     const copiedUrl = new URL(writeText.mock.calls[0][0]);
@@ -601,6 +601,6 @@ describe("portfolio dashboard", () => {
     const report = await axe.run(container, {
       rules: { "color-contrast": { enabled: false } },
     });
-    expect(report.violations.map((violation) => violation.id)).toEqual([]);
+    expect(report.violations).toEqual([]);
   });
 });

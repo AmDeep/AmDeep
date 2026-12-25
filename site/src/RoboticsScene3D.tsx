@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { forwardKinematics, type Point3 } from "./roboticsKinematics";
 
 type SceneParts = {
   renderer: THREE.WebGLRenderer;
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  controls: OrbitControls;
   upperArm: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshStandardMaterial>;
   forearm: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshStandardMaterial>;
   shoulderJoint: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
   wristJoint: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
+  targetMarker: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
+  trajectoryLine: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial>;
   tool: THREE.Group;
 };
 
@@ -44,7 +48,7 @@ function createMaterial(color: number) {
 
 function disposeScene(scene: THREE.Scene) {
   scene.traverse((object) => {
-    if (!(object instanceof THREE.Mesh)) return;
+    if (!(object instanceof THREE.Mesh) && !(object instanceof THREE.Line)) return;
     object.geometry.dispose();
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     for (const material of materials) material.dispose();
@@ -55,10 +59,22 @@ export default function RoboticsScene3D({
   baseYaw,
   shoulderAngle,
   elbowAngle,
+  target,
+  targetReachable = true,
+  trajectory = [],
+  gripperOpen = true,
+  cameraPreset = "isometric",
+  resetCameraKey = 0,
 }: {
   baseYaw: number;
   shoulderAngle: number;
   elbowAngle: number;
+  target?: Point3 | null;
+  targetReachable?: boolean;
+  trajectory?: Point3[];
+  gripperOpen?: boolean;
+  cameraPreset?: "isometric" | "top" | "side";
+  resetCameraKey?: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const partsRef = useRef<SceneParts | null>(null);
@@ -90,7 +106,15 @@ export default function RoboticsScene3D({
     scene.background = new THREE.Color(0x0a1119);
     const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 50);
     camera.position.set(2.4, 1.9, 3.25);
-    camera.lookAt(0, 0.9, 0);
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(0, 0.9, 0);
+    controls.enableDamping = false;
+    controls.enablePan = true;
+    controls.enableZoom = true;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 8;
+    controls.update();
+    controls.saveState();
 
     scene.add(new THREE.AmbientLight(0xffffff, 1.25));
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
@@ -152,41 +176,102 @@ export default function RoboticsScene3D({
     tool.add(palm, fingerOne, fingerTwo);
     scene.add(tool);
 
+    const targetMarker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.075, 16, 12),
+      new THREE.MeshStandardMaterial({
+        color: 0xffbd78,
+        emissive: 0x5c3513,
+        metalness: 0.1,
+        roughness: 0.35,
+      }),
+    );
+    targetMarker.visible = false;
+    scene.add(targetMarker);
+    const trajectoryLine = new THREE.Line(
+      new THREE.BufferGeometry(),
+      new THREE.LineBasicMaterial({ color: 0xffbd78, transparent: true, opacity: 0.78 }),
+    );
+    scene.add(trajectoryLine);
+
     partsRef.current = {
       renderer,
       scene,
       camera,
+      controls,
       upperArm,
       forearm,
       shoulderJoint,
       wristJoint,
+      targetMarker,
+      trajectoryLine,
       tool,
     };
     setError("");
 
+    let inViewport = true;
+    const render = () => {
+      if (inViewport && document.visibilityState === "visible") renderer.render(scene, camera);
+    };
+    controls.addEventListener("change", render);
+    const onVisibilityChange = () => render();
+    document.addEventListener("visibilitychange", onVisibilityChange);
     const resize = () => {
       const width = Math.max(host.clientWidth, 300);
       const height = 304;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.render(scene, camera);
+      render();
     };
 
     const observer =
       typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    const visibilityObserver =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            inViewport = entry.isIntersecting;
+            if (inViewport) render();
+          }, { threshold: 0.01 });
     observer?.observe(host);
+    visibilityObserver?.observe(host);
     if (!observer) window.addEventListener("resize", resize);
     resize();
 
     return () => {
       observer?.disconnect();
+      visibilityObserver?.disconnect();
       if (!observer) window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      controls.removeEventListener("change", render);
+      controls.dispose();
       partsRef.current = null;
       renderer.dispose();
       disposeScene(scene);
     };
   }, []);
+
+  useEffect(() => {
+    const parts = partsRef.current;
+    if (!parts) return;
+    const positions: Record<typeof cameraPreset, [number, number, number]> = {
+      isometric: [2.4, 1.9, 3.25],
+      top: [0.1, 4.6, 0.1],
+      side: [4.4, 1.5, 0.2],
+    };
+    parts.camera.position.set(...positions[cameraPreset]);
+    parts.controls.target.set(0, 0.9, 0);
+    parts.controls.update();
+    parts.controls.saveState();
+    parts.renderer.render(parts.scene, parts.camera);
+  }, [cameraPreset]);
+
+  useEffect(() => {
+    const parts = partsRef.current;
+    if (!parts) return;
+    parts.controls.reset();
+    parts.renderer.render(parts.scene, parts.camera);
+  }, [resetCameraKey]);
 
   useEffect(() => {
     const parts = partsRef.current;
@@ -197,8 +282,24 @@ export default function RoboticsScene3D({
     parts.shoulderJoint.position.copy(vector(pose.shoulder));
     parts.wristJoint.position.copy(vector(pose.endEffector));
     parts.tool.position.copy(vector(pose.endEffector));
+    const fingerOne = parts.tool.children[1];
+    const fingerTwo = parts.tool.children[2];
+    fingerOne.position.z = gripperOpen ? 0.025 : 0.012;
+    fingerTwo.position.z = gripperOpen ? -0.025 : -0.012;
+    if (target) {
+      parts.targetMarker.visible = true;
+      parts.targetMarker.position.copy(vector(target));
+      parts.targetMarker.material.color.set(targetReachable ? 0xffbd78 : 0xff6f70);
+    } else {
+      parts.targetMarker.visible = false;
+    }
+    const oldTrajectory = parts.trajectoryLine.geometry;
+    parts.trajectoryLine.geometry = new THREE.BufferGeometry().setFromPoints(
+      trajectory.map(vector),
+    );
+    oldTrajectory.dispose();
     parts.renderer.render(parts.scene, parts.camera);
-  }, [baseYaw, shoulderAngle, elbowAngle]);
+  }, [baseYaw, elbowAngle, gripperOpen, shoulderAngle, target, targetReachable, trajectory]);
 
   return (
     <>
