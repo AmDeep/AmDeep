@@ -978,12 +978,6 @@ function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
             GitHub <ArrowUpRight aria-hidden="true" size={15} />
           </a>
           <a
-            className="header-link header-link--capabilities"
-            href={`${import.meta.env.BASE_URL}capabilities/`}
-          >
-            Capabilities <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-          <a
             className="header-link header-link--contact"
             href="https://www.linkedin.com/in/a-s-70a471a3/"
             target="_blank"
