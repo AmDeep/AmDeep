@@ -133,6 +133,39 @@
   border-bottom: 1px solid var(--ru-line);
 }
 
+.ru-view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.ru-view-switch button {
+  display: inline-flex;
+  min-height: 2.15rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.68rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 7px;
+  color: var(--ru-muted);
+  background: rgba(8, 15, 22, 0.58);
+  cursor: pointer;
+  font-size: 0.68rem;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.ru-view-switch button:hover,
+.ru-view-switch button[aria-pressed="true"] {
+  border-color: var(--ru-line-bright);
+  color: var(--ru-accent);
+  background: rgba(94, 217, 197, 0.08);
+}
+
+.ru-view-switch button:focus-visible {
+  outline: 2px solid var(--ru-accent);
+  outline-offset: 3px;
+}
+
 .ru-control-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.4fr);
@@ -286,6 +319,310 @@
 }
 
 .ru-map {
+  display: flex;
+  min-height: 18rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ru-graph {
+  position: relative;
+  min-height: 23rem;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  border: 1px solid var(--ru-line);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(94, 217, 197, 0.09), transparent 17%),
+    radial-gradient(rgba(164, 178, 193, 0.13) 0.65px, transparent 0.65px),
+    rgba(8, 15, 22, 0.52);
+  background-size: auto, 19px 19px, auto;
+}
+
+.ru-graph__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ru-graph__edge {
+  fill: none;
+  stroke: rgba(94, 217, 197, 0.17);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
+}
+
+.ru-graph__edge.is-related {
+  stroke: rgba(94, 217, 197, 0.7);
+  stroke-width: 2;
+}
+
+.ru-graph__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  min-width: 7rem;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid rgba(94, 217, 197, 0.26);
+  border-radius: 999px;
+  background: rgba(9, 19, 25, 0.92);
+  box-shadow: 0 0 35px rgba(94, 217, 197, 0.08);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ru-graph__core span,
+.ru-graph__core small {
+  color: var(--ru-dim);
+  font-family: var(--mono, monospace);
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+}
+
+.ru-graph__core strong {
+  color: var(--ru-ink);
+  font-family: var(--font-display, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.ru-graph__core small {
+  color: var(--ru-accent);
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.ru-graph__node {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  width: clamp(8rem, 20vw, 12rem);
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.48rem 0.56rem;
+  border: 1px solid rgba(151, 179, 204, 0.18);
+  border-radius: 9px;
+  color: var(--ru-ink);
+  background: rgba(15, 27, 38, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  text-align: left;
+  transform: translate(-50%, -50%);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ru-graph__node:hover,
+.ru-graph__node.is-selected {
+  border-color: var(--ru-line-bright);
+  background: #142a35;
+  box-shadow: 0 0 0 3px rgba(94, 217, 197, 0.08), 0 10px 25px rgba(0, 0, 0, 0.23);
+}
+
+.ru-graph__node:focus-visible {
+  z-index: 2;
+  outline: 2px solid #a4f1e5;
+  outline-offset: 3px;
+}
+
+.ru-graph__node-index {
+  display: grid;
+  width: 1.52rem;
+  height: 1.52rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(94, 217, 197, 0.26);
+  border-radius: 50%;
+  color: var(--ru-accent);
+  font-family: var(--mono, monospace);
+  font-size: 0.56rem;
+}
+
+.ru-graph__node-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.2rem;
+}
+
+.ru-graph__node-copy strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: inherit;
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ru-graph__node-copy small {
+  color: var(--ru-dim);
+  font-family: var(--mono, monospace);
+  font-size: 0.5rem;
+}
+
+.ru-graph__node > svg {
+  flex: 0 0 auto;
+  color: var(--ru-accent);
+}
+
+.ru-graph__caption {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.62rem;
+  left: 0.75rem;
+  margin: 0;
+  color: var(--ru-dim);
+  font-size: 0.58rem;
+  text-align: center;
+}
+
+.ru-graph__empty {
+  position: absolute;
+  top: calc(50% + 4.4rem);
+  left: 50%;
+  width: min(80%, 25rem);
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 6px;
+  color: var(--ru-muted);
+  background: rgba(9, 19, 25, 0.94);
+  font-size: 0.65rem;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.ru-relationship-list {
+  min-height: 18rem;
+  padding: 0.95rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 13px;
+  background: rgba(8, 15, 22, 0.42);
+}
+
+.ru-relationship-list__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0.1rem 0.75rem;
+  border-bottom: 1px solid var(--ru-line);
+}
+
+.ru-relationship-list__heading span,
+.ru-relationship__label {
+  color: var(--ru-dim);
+  font-family: var(--mono, monospace);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ru-relationship-list__heading strong {
+  color: var(--ru-accent);
+  font-family: var(--mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+
+.ru-relationship-list > ul {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 35rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.ru-relationship {
+  display: grid;
+  gap: 0.52rem;
+  padding: 0.78rem;
+  border: 1px solid var(--ru-line);
+  border-radius: 9px;
+  background: rgba(17, 30, 42, 0.76);
+}
+
+.ru-relationship__projects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ru-relationship__projects button {
+  padding: 0;
+  border: 0;
+  color: var(--ru-ink);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.ru-relationship__projects button:hover {
+  color: var(--ru-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ru-relationship__projects > span {
+  color: var(--ru-accent);
+  font-size: 0.85rem;
+}
+
+.ru-relationship__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ru-relationship__technologies li {
+  padding: 0.25rem 0.43rem;
+  border: 1px solid rgba(94, 217, 197, 0.2);
+  border-radius: 999px;
+  color: var(--ru-ink);
+  background: rgba(94, 217, 197, 0.05);
+  font-size: 0.6rem;
+}
+
+.ru-relationship-list__empty {
+  display: grid;
+  min-height: 14rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  color: var(--ru-ink);
+  text-align: center;
+}
+
+.ru-relationship-list__empty p {
+  max-width: 25rem;
+  margin: 0;
+  color: var(--ru-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.ru-lanes {
   display: flex;
   min-height: 18rem;
   flex-direction: column;
@@ -563,6 +900,51 @@
   line-height: 1.35;
 }
 
+.ru-related-projects {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ru-related-projects button {
+  display: grid;
+  width: 100%;
+  gap: 0.22rem;
+  padding: 0.42rem 0.5rem;
+  border: 1px solid rgba(94, 217, 197, 0.13);
+  border-radius: 6px;
+  color: var(--ru-ink);
+  background: rgba(8, 15, 22, 0.48);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ru-related-projects button:hover {
+  border-color: var(--ru-line-bright);
+  background: rgba(94, 217, 197, 0.07);
+}
+
+.ru-related-projects button strong {
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.ru-related-projects button span,
+.ru-detail__no-relations {
+  margin: 0;
+  color: var(--ru-muted);
+  font-size: 0.61rem;
+  line-height: 1.5;
+}
+
+.ru-related-projects button:focus-visible {
+  outline: 2px solid var(--ru-accent);
+  outline-offset: 2px;
+}
+
 .ru-detail__source {
   padding: 0.8rem 0 0.95rem;
 }
@@ -742,6 +1124,51 @@
 
   .ru-controls {
     align-items: stretch;
+  }
+
+  .ru-graph {
+    min-height: 23rem;
+    aspect-ratio: 1 / 1;
+  }
+
+  .ru-graph__node {
+    width: clamp(7.75rem, 38vw, 10rem);
+    min-height: 2.9rem;
+    padding: 0.38rem;
+  }
+
+  .ru-graph__node-copy strong {
+    font-size: 0.61rem;
+  }
+
+  .ru-graph__node-index {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.49rem;
+  }
+
+  .ru-graph__core {
+    min-width: 5.8rem;
+    padding: 0.55rem 0.58rem;
+  }
+
+  .ru-graph__core strong {
+    font-size: 0.62rem;
+  }
+
+  .ru-graph__caption {
+    font-size: 0.53rem;
+    line-height: 1.4;
+  }
+
+  .ru-view-switch {
+    gap: 0.3rem;
+  }
+
+  .ru-view-switch button {
+    min-height: 2rem;
+    padding-inline: 0.5rem;
+    font-size: 0.62rem;
   }
 
   .ru-control-row {

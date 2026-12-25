@@ -59,7 +59,8 @@ checks.push([
     homeGraph.some((item) => item["@type"] === "FAQPage" && item.mainEntity?.length === 5),
 ]);
 
-const expectedUrls = new Set([siteUrl]);
+const capabilitiesUrl = new URL("capabilities/", siteUrl).toString();
+const expectedUrls = new Set([siteUrl, capabilitiesUrl]);
 let projectPagesValid = profileData.projects.length > 0;
 for (const project of profileData.projects) {
   const pageUrl = new URL(`projects/${encodeURIComponent(project.id)}/`, siteUrl).toString();
@@ -98,8 +99,41 @@ for (const project of profileData.projects) {
 }
 checks.push(["unique static project pages have metadata, schema, evidence, stylesheet, and limits", projectPagesValid && Boolean(localStylesheet) && projectTitles.size === profileData.projects.length]);
 
+let capabilitiesPageValid = false;
+try {
+  const page = await readFile(path.join(dist, "capabilities", "index.html"), "utf8");
+  const title = page.match(/<title>([^<]+)<\/title>/)?.[1] ?? "";
+  const description = page.match(/<meta\s+name="description"\s+content="([^"]+)"/s)?.[1] ?? "";
+  const pageCanonical = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+  const stylesheet = [...page.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)]
+    .map((match) => match[1])
+    .some((href) => href === localStylesheet);
+  const h1Count = [...page.matchAll(/<h1\b/g)].length;
+  const schemaText = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const schema = schemaText ? JSON.parse(schemaText) : null;
+  const graph = schema?.["@graph"] ?? [];
+  capabilitiesPageValid =
+    title === "Capabilities — Amardeep Singh | Engineering Portfolio" &&
+    description.length >= 100 &&
+    description.length <= 160 &&
+    pageCanonical === capabilitiesUrl &&
+    stylesheet &&
+    h1Count === 1 &&
+    page.includes("A capability is only as useful as its evidence.") &&
+    page.includes("Scope note") &&
+    profileData.projects.every((project) => page.includes(project.name.replaceAll("&", "&amp;"))) &&
+    graph.some((item) => item["@type"] === "CollectionPage" && item.url === capabilitiesUrl) &&
+    graph.some((item) => item["@type"] === "BreadcrumbList");
+} catch {
+  capabilitiesPageValid = false;
+}
 checks.push([
-  "sitemap includes homepage and every project page",
+  "static capabilities page has unique metadata, local styles, evidence, and schema",
+  capabilitiesPageValid,
+]);
+
+checks.push([
+  "sitemap includes homepage, capabilities, and every project page",
   [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]).length === expectedUrls.size &&
     [...expectedUrls].every((url) => sitemap.includes(url)),
 ]);

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://amdeep.github.io/AmDeep/</loc></url>
+  <url><loc>https://amdeep.github.io/AmDeep/capabilities/</loc></url>
   <url><loc>https://amdeep.github.io/AmDeep/projects/agent-systems/</loc></url>
   <url><loc>https://amdeep.github.io/AmDeep/projects/retrieval-labs/</loc></url>
   <url><loc>https://amdeep.github.io/AmDeep/projects/inference-portfolio/</loc></url>

@@ -22,6 +22,9 @@ class TestIntersectionObserver implements IntersectionObserver {
 globalThis.IntersectionObserver =
   TestIntersectionObserver as unknown as typeof IntersectionObserver;
 
+HTMLCanvasElement.prototype.getContext =
+  (() => null) as typeof HTMLCanvasElement.prototype.getContext;
+
 if (!HTMLDialogElement.prototype.showModal) {
   HTMLDialogElement.prototype.showModal = function showModal() {
     this.open = true;

@@ -19,12 +19,15 @@
 - Senior/Staff engineering, applied AI/ML, systems architecture, forward-deployed and founding engineering
 - Robotics, technical leadership, consulting, and fractional engineering
 
+## Capabilities
+- [Evidence-linked engineering capabilities](https://amdeep.github.io/AmDeep/capabilities/)
+
 ## Project pages
 - [Agent Systems Labs](https://amdeep.github.io/AmDeep/projects/agent-systems/): Runnable patterns for reliable agent systems, organized as independent packages. Maturity: Tested project suite. Source: https://github.com/AmDeep/AIAgents
 - [RAG Systems Labs](https://amdeep.github.io/AmDeep/projects/retrieval-labs/): Retrieval engineering experiments that make system choices easier to compare. Maturity: Tested project suite. Source: https://github.com/AmDeep/RAGSystemLabs
 - [Inference Systems Portfolio](https://amdeep.github.io/AmDeep/projects/inference-portfolio/): Inference and serving patterns paired with reproducible experiments. Maturity: Tested project suite. Source: https://github.com/AmDeep/inference-serving-portfolio
 - [Interactive Engineering Portfolio](https://amdeep.github.io/AmDeep/projects/interactive-portfolio/): A searchable engineering portfolio with crawlable project deep-dives, public repository signals, and interactive technical demonstrations. Maturity: Tested web application. Source: https://github.com/AmDeep/AmDeep
-- [EEG Pain-Response Analysis](https://amdeep.github.io/AmDeep/projects/eeg-analysis/): A reproducible EEG feature pipeline for exploratory pain/no-pain classification with subject-held-out evaluation. Maturity: Exploratory research. Source: https://github.com/AmDeep/EEG-Analysis-Review
+- [EEG Pain-Response Analysis](https://amdeep.github.io/AmDeep/projects/eeg-analysis/): Exploratory pain/no-pain EEG features with historical classifier outputs and a source-audited feature-selection leakage risk. Maturity: Exploratory research. Source: https://github.com/AmDeep/EEG-Analysis-Review
 - [ROS 2 + vLLM Navigation Bridge](https://amdeep.github.io/AmDeep/projects/ros2-navigation/): Turns a mission into structured waypoints for a deterministic local controller. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/ros2-vllm-navigation-bridge
 - [Manipulation Safety Gateway](https://amdeep.github.io/AmDeep/projects/manipulation-gateway/): A robot-arm planning boundary for validating proposed joint targets. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/manipulation-vllm-safety-gateway
 - [Edge Vision Inspector](https://amdeep.github.io/AmDeep/projects/edge-vision/): An inspection pipeline that keeps capture metadata and robot state explicit. Maturity: Replay-tested prototype. Source: https://github.com/AmDeep/edge-vision-vllm-inspector

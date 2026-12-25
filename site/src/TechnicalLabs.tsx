@@ -75,20 +75,20 @@ const labs: Lab[] = [
     label: "Evaluation",
     title: "Make the validation split visible",
     summary:
-      "Explore why an EEG analysis holds out participants and fits preprocessing only on the training fold.",
+      "Review a subject-held-out evaluation design alongside a source audit of preprocessing in the historical classifier notebook.",
     source: {
       label: "EEG-Analysis-Review",
       url: "https://github.com/AmDeep/EEG-Analysis-Review",
     },
     steps: [
-      { label: "Subjects", detail: "The README describes OpenNeuro ds005284 with 26 Biosemi subjects." },
-      { label: "Hold out", detail: "Leave-One-Subject-Out validation evaluates each subject outside the training set." },
-      { label: "Fit on train", detail: "Scaling, variance filtering, and ANOVA-F selection are fitted on training folds only." },
-      { label: "Review errors", detail: "Inspect per-fold outcomes and feature behavior before drawing conclusions." },
-      { label: "Report limits", detail: "The public summary is exploratory and does not establish clinical validity." },
+      { label: "Subjects", detail: "The repository describes OpenNeuro ds005284 with 26 Biosemi subjects." },
+      { label: "Hold out", detail: "The notebook reports Leave-One-Subject-Out (LOSO) classifier comparisons." },
+      { label: "Audit selection", detail: "The notebook applies VarianceThreshold and SelectKBest ANOVA-F over all 781 epochs before LOSO, so the reported scores may be label-leaked." },
+      { label: "Review outputs", detail: "The six classifier values are historical notebook output, not leakage-safe or validated performance." },
+      { label: "Report limits", detail: "This exploratory analysis is not a clinically validated test and does not establish clinical value." },
     ],
     boundary:
-      "The panel demonstrates the documented validation design. It does not render model scores because no verified result artifact is loaded here.",
+      "The notebook's feature filtering and ANOVA-F selection precede LOSO across all 781 epochs. Its scores are potentially label-leaked historical output, not leakage-safe or validated performance.",
   },
   {
     id: "eeg",
@@ -135,6 +135,135 @@ const bandFrequencies: Record<string, number> = {
   Beta: 21,
   "Low gamma": 37,
 };
+
+const historicalEEGOutputs = [
+  { model: "LDA", auc: "0.8497", accuracy: "0.7895" },
+  { model: "SVM-RBF", auc: "0.8230", accuracy: "0.7489" },
+  { model: "SVM-Linear", auc: "0.8319", accuracy: "0.7602" },
+  { model: "Logistic-L2", auc: "0.8412", accuracy: "0.7776" },
+  { model: "Random Forest", auc: "0.8363", accuracy: "0.7834" },
+  { model: "Gradient Boost", auc: "0.8383", accuracy: "0.7883" },
+];
+
+function EEGModelComparison() {
+  const [metric, setMetric] = useState<"auc" | "accuracy">("auc");
+  const reducedMotion = useReducedMotion();
+  const metricLabel = metric === "auc" ? "ROC AUC" : "Accuracy";
+  const rankedOutputs = useMemo(
+    () => [...historicalEEGOutputs].sort((left, right) => Number(right[metric]) - Number(left[metric])),
+    [metric],
+  );
+
+  return (
+    <section className="tl-model-comparison" aria-labelledby="tl-model-comparison-title">
+      <header className="tl-model-comparison__head">
+        <div>
+          <span>NOTEBOOK OUTPUT / HISTORICAL</span>
+          <h4 id="tl-model-comparison-title">Classifier comparison</h4>
+        </div>
+        <span className="tl-model-comparison__badge">Source-audited caveat</span>
+      </header>
+      <p className="tl-model-comparison__caption">
+        Reported LOSO metrics from the public classification notebook. Values are reproduced as historical notebook output only.
+      </p>
+      <div className="tl-model-comparison__chart-head">
+        <span>RANK THE RECORDED OUTPUT</span>
+        <div role="group" aria-label="Choose historical comparison metric">
+          <button
+            type="button"
+            aria-pressed={metric === "auc"}
+            aria-label="Rank by ROC AUC"
+            onClick={() => setMetric("auc")}
+          >
+            ROC AUC
+          </button>
+          <button
+            type="button"
+            aria-pressed={metric === "accuracy"}
+            aria-label="Rank by accuracy"
+            onClick={() => setMetric("accuracy")}
+          >
+            Accuracy
+          </button>
+        </div>
+      </div>
+      <ol
+        className="tl-model-comparison__chart"
+        aria-label={`Historical notebook outputs ranked by ${metricLabel}`}
+      >
+        {rankedOutputs.map((result) => {
+          const score = Number(result[metric]);
+          return (
+            <li key={result.model}>
+              <span>{result.model}</span>
+              <span className="tl-model-comparison__bar" aria-hidden="true">
+                <span
+                  style={{
+                    width: `${score * 100}%`,
+                    transitionDuration: reducedMotion ? "0ms" : "420ms",
+                  }}
+                />
+              </span>
+              <strong>{score.toFixed(4)}</strong>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="tl-model-comparison__table-wrap">
+        <table>
+          <caption className="sr-only">
+            Historical notebook outputs, potentially label-leaked and not leakage-safe or validated performance.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Classifier</th>
+              <th scope="col">ROC AUC</th>
+              <th scope="col">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            {historicalEEGOutputs.map((result) => (
+              <tr key={result.model}>
+                <th scope="row">{result.model}</th>
+                <td>{result.auc}</td>
+                <td>{result.accuracy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <aside className="tl-model-comparison__audit" aria-label="Source audit and interpretation">
+        <strong>Preprocessing leakage risk</strong>
+        <p>
+          In the notebook, <code>VarianceThreshold</code> and <code>SelectKBest</code> with ANOVA-F
+          are fit over all 781 epochs before the LOSO split. Because feature selection sees data
+          from held-out epochs—and ANOVA-F also sees their labels—the displayed scores may be
+          label-leaked. They are not leakage-safe or validated performance.
+        </p>
+      </aside>
+      <div className="tl-model-comparison__sources">
+        <a
+          href="https://github.com/AmDeep/EEG-Analysis-Review/blob/main/Amar/04_classification_results.ipynb"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Classification notebook <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <a
+          href="https://github.com/AmDeep/EEG-Analysis-Review/blob/main/Amar/06_biomarker_loso_ablation.py"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Separate LOSO ablation source <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
+      <p className="tl-model-comparison__limit">
+        Exploratory EEG research on ds005284 only. These outputs do not demonstrate clinical utility,
+        diagnostic accuracy, or suitability for medical decisions. No participant data is displayed here.
+      </p>
+    </section>
+  );
+}
 
 function syntheticSignal(channel: string, band: string) {
   const frequency = bandFrequencies[band] ?? bandFrequencies.Alpha;
@@ -339,6 +468,7 @@ export default function TechnicalLabs() {
             {!roboticsStarted && <p className="tl-paused" role="status">Pose controls are paused. Resume to adjust the arm joints.</p>}
           </div>
         ) : (
+          <>
           <div className="tl-flow">
             <div className="tl-flow__steps" role="group" aria-label={`${active.label} stages`}>
               {active.steps.map((step, index) => (
@@ -379,19 +509,16 @@ export default function TechnicalLabs() {
                     </div>
                     <p role="status">
                       {splitMode === "loso"
-                        ? "Matches the documented protocol: each participant is held out from training."
-                        : "Illustrative contrast only: a random row split can mix one participant across train and test and overstate generalization."}
+                        ? "LOSO holds out a participant per fold. The notebook's preprocessing still needs to be audited separately from the split design."
+                        : "Illustrative contrast only: a random row split can mix one participant across train and test. This toggle does not run a new evaluation."}
                     </p>
-                    <div className="tl-evaluation__metrics">
-                      {["Accuracy", "Precision / recall", "Error review", "Confidence interval"].map((metric) => (
-                        <span key={metric}><strong>{metric}</strong><small>Not rendered without a verified result artifact</small></span>
-                      ))}
-                    </div>
                   </div>
                 )}
               </motion.div>
             </AnimatePresence>
           </div>
+          {activeLab === "evaluation" && <EEGModelComparison />}
+          </>
         )}
 
         <p className="tl-boundary"><strong>Scope:</strong> {active.boundary}</p>

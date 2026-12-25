@@ -19,13 +19,15 @@ The public `AmDeep/AmDeep` repository, its profile README, generated SVGs, Pytho
 - Rebuilds the profile as a proof-led review path: broader engineering positioning, 10 evidence-based project cards, maturity labels, engineering approach, live repository signals, CI/deployment links, and direct source links.
 - Removes the old unsupported contribution-count graphic and third-party stats widgets. The contribution snake and streak cards now come from the public contribution calendar.
 - Adds self-hosted light/dark repository and language cards, contribution streaks, and accessible descriptions; the contribution snake also switches with the viewer's theme. Focused stack badges sit below the bio. The interactive dashboard already provides reduced-motion support, a page-wide pause control, responsive project artwork, project search/filters/comparison, chart ranges, and a keyboard command palette.
-- Adds a responsive dashboard with a searchable repository universe, category/maturity filters, a searchable toolbox, interactive case studies, source-linked engineering decisions, command search, recent-push and language views, and project comparison.
-- Adds five interactive technical walkthroughs: RAG stages, agent controls, EEG evaluation splits, a synthetic signal with computed features, and an interactive 3D arm scene. The EEG and robot views state that they are synthetic/illustrative and not clinical or hardware results. The 3D code is loaded only when a visitor opens that walkthrough.
-- Adds static HTML deep-dives for each curated project, with unique titles/descriptions/canonicals, Open Graph and X cards, SoftwareSourceCode and BreadcrumbList JSON-LD, readable evidence, methods, decisions, reproduction instructions, source links, and limitations.
+- Adds a responsive dashboard with a searchable repository universe, a GSAP-animated relationship map derived from shared documented technologies, an accessible relationship list, category lanes, category/maturity filters, a searchable toolbox, interactive case studies, source-linked engineering decisions, command search, recent-push and language views, and project comparison.
+- Adds a searchable technical-insights feed and a static `/capabilities/` page generated from curated repository evidence.
+- Adds five interactive technical walkthroughs: RAG stages, agent controls, EEG evaluation, a synthetic signal with computed features, and an interactive 3D arm scene. The EEG and robot views state their research, synthetic, and illustrative limits. The 3D code is loaded only when a visitor opens that walkthrough.
+- Adds a source-audited EEG model comparison using recorded notebook outputs. The panel flags that the historical notebook fits ANOVA-F feature selection before LOSO, so its scores may be label-leaked and are not presented as valid performance or clinical evidence.
+- Adds static HTML deep-dives for each curated project and the capabilities page, with unique titles/descriptions/canonicals, Open Graph and X cards, structured data, readable evidence, methods, decisions, reproduction instructions, source links, and limitations.
 - Adds configured canonical URLs, Person/WebSite/ProfilePage/FAQPage schema, `robots.txt`, a project sitemap, and experimental `llms.txt`. Crawler access remains open to all user agents; no AI-specific training policy was changed.
 - Publishes the approved résumé as `resume.pdf` and adds direct email, LinkedIn, GitHub, Scholar, portfolio, and résumé links. No contact-form backend or visitor analytics were added.
 - Keeps portfolio claims scoped to documented repository contents. The 12/15/12 figures are counts of documented labs/projects/stages, not deployment, usage, or business-impact metrics. Project maturity labels distinguish tested suites, replay-tested prototypes, and exploratory research.
-- Adds Python data/SVG tests and expanded React interaction tests, plus CI validation for the generated README, dashboard, static-rendered content, and production build.
+- Adds Python data/SVG tests and 39 React interaction/accessibility tests, plus CI validation for the generated README, dashboard, static-rendered content, capabilities page, and production build.
 
 ## Live-data behavior and limits
 
@@ -42,9 +44,9 @@ The public `AmDeep/AmDeep` repository, its profile README, generated SVGs, Pytho
 
 ## Dashboard stack and interaction
 
-The portfolio uses React 19.3.0, TypeScript 7.0.2, Vite 8.4.0, Recharts 3.11.1, Motion 14.14.0, Lucide React 1.81.0, and Three.js 0.188.0. The 3D scene is a dynamic import and uses a low-power WebGL renderer. Vitest 5.1.0, Testing Library, and axe-core cover interactions, kinematics, and initial-page accessibility structure. Versions are locked in `site/package-lock.json`.
+The portfolio uses React 19.3.0, TypeScript 7.0.2, Vite 8.4.0, Recharts 3.11.1, Motion 14.14.0, GSAP 3.15.1, Lucide React 1.81.0, and Three.js 0.188.0. The 3D scene is a dynamic import and uses a low-power WebGL renderer; GSAP is dynamically loaded for the relationship-map animation. Vitest 5.1.0, Testing Library, and axe-core cover interactions, kinematics, page structure, and the capabilities route. Versions are locked in `site/package-lock.json`.
 
-The layout is original, not copied from another developer. It applies broad portfolio guidance—clear positioning, a curated set of projects, direct evidence links, and accessible motion—while using a distinct visual system. Motion respects `prefers-reduced-motion`, and the page-level pause control also stops looping project artwork; charts remain code-split from the main bundle.
+The layout is original, not copied from another developer. It applies broad portfolio guidance—clear positioning, a curated set of projects, direct evidence links, and accessible motion—while using a distinct visual system. Motion respects `prefers-reduced-motion`, and the page-level pause control also stops looping project artwork; the one-time GSAP map animation is skipped for reduced-motion users, and charts remain code-split from the main bundle.
 
 ## Repository discoverability metadata
 

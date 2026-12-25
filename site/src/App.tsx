@@ -30,12 +30,15 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
 } from "motion/react";
 import { caseStudies } from "./data/caseStudies";
 import profileData from "./data/profile.json";
 import RepositoryUniverse from "./RepositoryUniverse";
 import ResearchSection from "./ResearchSection";
 import TechnicalLabs from "./TechnicalLabs";
+import TechnicalInsights from "./TechnicalInsights";
+import CapabilitiesPage from "./CapabilitiesPage";
 import { portfolioSiteUrl, projectPageUrl } from "./siteConfig";
 import type {
   PortfolioData,
@@ -117,6 +120,13 @@ const sectionCommands = [
     title: "Engineering approach",
     description: "Inspect the principles behind the projects.",
     target: "principles",
+  },
+  {
+    id: "section-insights",
+    kind: "section" as const,
+    title: "Evidence-linked technical insights",
+    description: "Review engineering decisions alongside repository proof and stated limits.",
+    target: "insights",
   },
   {
     id: "section-research",
@@ -469,7 +479,7 @@ function RepoRow({ repository }: { repository: PublicRepository }) {
   );
 }
 
-export default function App({ dataset = data }: { dataset?: PortfolioData }) {
+function PortfolioDashboard({ dataset = data }: { dataset?: PortfolioData }) {
   const [rangeDays, setRangeDays] = useState<RangeDays>(30);
   const [selectedCategory, setSelectedCategory] = useState("All work");
   const [selectedEvidence, setSelectedEvidence] = useState<EvidenceFilter>("all");
@@ -493,7 +503,16 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
   const comparisonHistoryPushed = useRef(false);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
+  const heroTiltX = useSpring(0, { stiffness: 170, damping: 22, mass: 0.65 });
+  const heroTiltY = useSpring(0, { stiffness: 170, damping: 22, mass: 0.65 });
   const snapshot = dataset.snapshot;
+
+  useEffect(() => {
+    if (motionPaused || reduced) {
+      heroTiltX.set(0);
+      heroTiltY.set(0);
+    }
+  }, [heroTiltX, heroTiltY, motionPaused, reduced]);
 
   const categories = useMemo(
     () => ["All work", ...new Set(dataset.projects.map((project) => project.category))],
@@ -911,12 +930,19 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
           aria-label="Main navigation"
         >
           <a href="#work" onClick={() => setMobileMenuOpen(false)}>Selected work</a>
+          <a href="#insights" onClick={() => setMobileMenuOpen(false)}>Technical insights</a>
           <a href="#research" onClick={() => setMobileMenuOpen(false)}>Career & research</a>
           <a href="#repository-universe" onClick={() => setMobileMenuOpen(false)}>Project map</a>
           <a href="#labs" onClick={() => setMobileMenuOpen(false)}>Interactive labs</a>
           <a href="#signals" onClick={() => setMobileMenuOpen(false)}>Live signals</a>
           <a href="#repositories" onClick={() => setMobileMenuOpen(false)}>Repository explorer</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
+          <a
+            href={`${import.meta.env.BASE_URL}capabilities/`}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Capabilities
+          </a>
         </nav>
         <div className="header-actions">
           <button
@@ -950,6 +976,12 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
             rel="noreferrer"
           >
             GitHub <ArrowUpRight aria-hidden="true" size={15} />
+          </a>
+          <a
+            className="header-link header-link--capabilities"
+            href={`${import.meta.env.BASE_URL}capabilities/`}
+          >
+            Capabilities <ArrowUpRight aria-hidden="true" size={15} />
           </a>
           <a
             className="header-link header-link--contact"
@@ -1016,9 +1048,26 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
             className="hero-visual"
             role="group"
             aria-label="Interactive model-to-action system diagram"
+            onPointerMove={(event) => {
+              if (reduced || motionPaused || event.pointerType === "touch") return;
+              const bounds = event.currentTarget.getBoundingClientRect();
+              const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+              const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+              heroTiltY.set(x * 5);
+              heroTiltX.set(y * -5);
+            }}
+            onPointerLeave={() => {
+              heroTiltX.set(0);
+              heroTiltY.set(0);
+            }}
             initial={reduced ? false : { opacity: 0, scale: 0.96 }}
             animate={reduced ? undefined : { opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            style={{
+              rotateX: reduced ? 0 : heroTiltX,
+              rotateY: reduced ? 0 : heroTiltY,
+              transformPerspective: 1100,
+            }}
           >
             <div className="visual-orbit visual-orbit--outer" />
             <div className="visual-orbit visual-orbit--inner" />
@@ -1061,16 +1110,17 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
                   proposal: "left",
                 }[stage.id];
                 return (
-                  <button
+                  <motion.button
                     key={stage.id}
                     className={`visual-node visual-node--${position}${activeStageId === stage.id ? " is-active" : ""}`}
                     type="button"
                     aria-pressed={activeStageId === stage.id}
                     onClick={() => selectSystemStage(stage)}
+                    whileTap={reduced ? undefined : { scale: 0.96 }}
                   >
                     <span className="visual-node__icon"><Icon aria-hidden="true" size={15} /></span>
                     {stage.label}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -1284,6 +1334,8 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
         </div>
 
         <TechnicalLabs />
+
+        <TechnicalInsights projects={dataset.projects} onOpenProject={openProject} />
 
         <ResearchSection />
 
@@ -1912,3 +1964,13 @@ export default function App({ dataset = data }: { dataset?: PortfolioData }) {
     </MotionConfig>
   );
 }
+
+export default function App({ dataset = data }: { dataset?: PortfolioData }) {
+  const pathname = typeof window === "undefined" ? "" : window.location.pathname;
+  if (/(?:^|\/)capabilities\/?$/.test(pathname)) {
+    return <CapabilitiesPage dataset={dataset} />;
+  }
+  return <PortfolioDashboard dataset={dataset} />;
+}
+
+export { CapabilitiesPage };

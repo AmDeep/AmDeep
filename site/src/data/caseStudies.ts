@@ -395,31 +395,35 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "eeg-analysis": {
     challenge:
-      "Evaluate pain/no-pain EEG features while keeping participant separation and fold-specific preprocessing explicit.",
+      "Review exploratory pain/no-pain EEG analysis without conflating a subject-held-out split with leakage-safe preprocessing.",
     design: [
       "The repository documents OpenNeuro ds005284 with 26 Biosemi subjects and a reproducible feature pipeline over C3, CZ, and C4.",
-      "Its leakage-aware LOSO path fits scaling, variance filtering, and ANOVA-F feature selection on training folds only.",
+      "The public classification notebook records a LOSO model comparison, but source inspection shows VarianceThreshold and SelectKBest ANOVA-F are fit across all 781 epochs before the split.",
       "The README documents time-domain, spectral, multiscale, nonlinear, and connectivity feature families.",
     ],
     decisions: [
-      "Use leave-one-subject-out evaluation to keep each held-out participant outside the training set.",
-      "Fit scaling, variance filtering, and ANOVA-F selection on each training fold only to prevent preprocessing leakage.",
+      "Keep the notebook's subject-held-out split distinct from its preprocessing: global feature filtering and supervised selection can expose held-out data and labels.",
+      "The separate `06_biomarker_loso_ablation.py` source documents a fold-scoped validation path; it is not the source of the historical notebook comparison values.",
     ],
     evidence: [
-      "The public README links the leakage-safe ablation script and describes the held-out-subject evaluation protocol.",
-      "Published repository notes report qualitative comparisons, but do not provide exact AUC values in the summary.",
+      "The notebook (Amar/04_classification_results.ipynb) records six historical LOSO model outputs; because selection was applied over all 781 epochs first, they are potentially label-leaked and not leakage-safe or validated performance.",
+      "The separate ablation script and repository README describe a training-fold-only validation approach.",
     ],
     signals: ["Automated tests", "Evaluation"],
     technologies: ["Python", "OpenNeuro ds005284", "Biosemi EEG", "LOSO validation", "Feature engineering"],
     boundary:
-      "This is exploratory research, not a clinically validated test or medical decision system. The interactive signal example on this site is synthetic and contains no participant data.",
+      "The notebook comparison is historical output with a source-audited preprocessing leakage risk; it is not validated performance. This is exploratory research, not a clinically validated test or medical decision system. The interactive signal example on this site is synthetic and contains no participant data.",
     links: [
       {
         label: "Repository README",
         href: "https://github.com/AmDeep/EEG-Analysis-Review/blob/main/README.md",
       },
       {
-        label: "Leakage-safe ablation script",
+        label: "Classification notebook · Amar/04_classification_results.ipynb",
+        href: "https://github.com/AmDeep/EEG-Analysis-Review/blob/main/Amar/04_classification_results.ipynb",
+      },
+      {
+        label: "Separate LOSO ablation script",
         href: "https://github.com/AmDeep/EEG-Analysis-Review/blob/main/Amar/06_biomarker_loso_ablation.py",
       },
       {

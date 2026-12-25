@@ -29,6 +29,61 @@ function escapeXml(value) {
   return escapeHtml(value);
 }
 
+function replaceMetaContent(html, attribute, value, content) {
+  const pattern = new RegExp(`<meta\\s+${attribute}="${value}"\\s+content="[^"]*"\\s*\\/?>`);
+  if (!pattern.test(html)) {
+    throw new Error(`The built homepage is missing ${attribute}="${value}" metadata.`);
+  }
+  return html.replace(
+    pattern,
+    `<meta ${attribute}="${value}" content="${escapeHtml(content)}" />`,
+  );
+}
+
+function withCapabilitiesMetadata(html, { pageUrl, stylesheetHref, title, description, siteUrl }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#page`,
+        name: title,
+        description,
+        url: pageUrl,
+        isPartOf: { "@id": `${siteUrl}#website` },
+        about: { "@id": `${siteUrl}#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Portfolio", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Capabilities", item: pageUrl },
+        ],
+      },
+    ],
+  };
+  let page = html
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace(
+      /<link rel="canonical" href="[^"]*"\s*\/?>/,
+      `<link rel="canonical" href="${escapeHtml(pageUrl)}" />`,
+    );
+  page = replaceMetaContent(page, "name", "description", description);
+  page = replaceMetaContent(page, "property", "og:title", title);
+  page = replaceMetaContent(page, "property", "og:description", description);
+  page = replaceMetaContent(page, "property", "og:url", pageUrl);
+  page = replaceMetaContent(page, "name", "twitter:title", title);
+  page = replaceMetaContent(page, "name", "twitter:description", description);
+  page = page.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`,
+  );
+  if (!page.includes(`href="${escapeHtml(stylesheetHref)}"`)) {
+    throw new Error("The capabilities page is missing the built local stylesheet.");
+  }
+  return page;
+}
+
 function listItems(items) {
   return items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
 }
@@ -233,6 +288,7 @@ function projectPage(project, detail, { siteUrl, stylesheetHref, ogImage }) {
 function makeSitemap(siteUrl, projects) {
   const urls = [
     siteUrl,
+    new URL("capabilities/", siteUrl).toString(),
     ...projects.map((project) =>
       new URL(`projects/${encodeURIComponent(project.id)}/`, siteUrl).toString(),
     ),
@@ -270,6 +326,9 @@ function makeLlmsFile(siteUrl, projects) {
 - Senior/Staff engineering, applied AI/ML, systems architecture, forward-deployed and founding engineering
 - Robotics, technical leadership, consulting, and fractional engineering
 
+## Capabilities
+- [Evidence-linked engineering capabilities](${new URL("capabilities/", siteUrl).toString()})
+
 ## Project pages
 ${rows.join("\n")}
 
@@ -282,9 +341,11 @@ ${rows.join("\n")}
 
 try {
   const { default: App } = await vite.ssrLoadModule("/src/App.tsx");
+  const { default: CapabilitiesPage } = await vite.ssrLoadModule("/src/CapabilitiesPage.tsx");
   const { default: profileData } = await vite.ssrLoadModule("/src/data/profile.json");
   const { caseStudies } = await vite.ssrLoadModule("/src/data/caseStudies.ts");
   const markup = renderToString(React.createElement(App));
+  const capabilitiesMarkup = renderToString(React.createElement(CapabilitiesPage));
   const outputPath = path.join(dist, "index.html");
   const html = await readFile(outputPath, "utf8");
   const rootMarker = '<div id="root"></div>';
@@ -330,6 +391,26 @@ try {
       projectPage(project, detail, { siteUrl, stylesheetHref, ogImage }),
     );
   }
+
+  const capabilitiesUrl = new URL("capabilities/", siteUrl).toString();
+  const capabilitiesDirectory = path.join(dist, "capabilities");
+  await mkdir(capabilitiesDirectory, { recursive: true });
+  const cleanCapabilitiesMarkup = capabilitiesMarkup
+    .replace(/<title\b[^>]*>[\s\S]*?<\/title>/g, "")
+    .replace(/<meta\b[^>]*\/?>/g, "")
+    .replace(/<link\b[^>]*rel="canonical"[^>]*\/?>/g, "");
+  const capabilitiesHtml = withCapabilitiesMetadata(
+    html.replace(rootMarker, `<div id="root">${cleanCapabilitiesMarkup}</div>`),
+    {
+      pageUrl: capabilitiesUrl,
+      stylesheetHref,
+      title: "Capabilities — Amardeep Singh | Engineering Portfolio",
+      description:
+        "Source-linked engineering capabilities across applied AI, software systems, research, data engineering, and robotics.",
+      siteUrl,
+    },
+  );
+  await writeFile(path.join(capabilitiesDirectory, "index.html"), capabilitiesHtml);
 
   const sitemap = makeSitemap(siteUrl, projects);
   await writeFile(path.join(root, "public", "sitemap.xml"), sitemap);

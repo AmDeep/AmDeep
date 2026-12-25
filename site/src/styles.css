@@ -2083,6 +2083,15 @@ code {
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
+.hero-visual {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.visual-core {
+  transform: translateZ(10px);
+}
+
 .visual-node:hover,
 .visual-node.is-active {
   transform: translateY(-2px);

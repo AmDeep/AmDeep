@@ -19,6 +19,7 @@ vi.mock("motion/react", async () => {
               animate: _animate,
               exit: _exit,
               whileInView: _whileInView,
+              whileTap: _whileTap,
               viewport: _viewport,
               transition: _transition,
               layout: _layout,
@@ -40,6 +41,7 @@ vi.mock("motion/react", async () => {
     MotionConfig: ({ children }: { children: React.ReactNode }) => children,
     useReducedMotion: () => true,
     useScroll: () => ({ scrollYProgress: 0 }),
+    useSpring: () => ({ set: () => {} }),
   };
 });
 
@@ -70,6 +72,7 @@ vi.mock("./RoboticsScene3D", async () => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   window.history.replaceState({}, "", "/");
 });
 
@@ -511,6 +514,74 @@ describe("portfolio dashboard", () => {
     expect(within(labs).getByText(/RMS · synthetic samples/i)).toBeInTheDocument();
   });
 
+  it("labels notebook EEG comparisons as historical and exposes the preprocessing audit", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const labs = screen.getByRole("region", { name: /explore the system, not just the headline/i });
+    fireEvent.click(within(labs).getByRole("button", { name: "Evaluation" }));
+
+    const comparison = within(labs).getByRole("region", { name: /classifier comparison/i });
+    const resultsTable = within(comparison).getByRole("table");
+    expect(resultsTable).toBeInTheDocument();
+    expect(within(resultsTable).getAllByRole("row")).toHaveLength(7);
+    expect(within(resultsTable).getByText("0.8497")).toBeInTheDocument();
+    expect(within(resultsTable).getByText("0.7883")).toBeInTheDocument();
+    expect(within(comparison).getByText(/all 781 epochs before the LOSO split/i)).toBeInTheDocument();
+    expect(within(comparison).getByRole("link", { name: /classification notebook/i })).toHaveAttribute(
+      "href",
+      "https://github.com/AmDeep/EEG-Analysis-Review/blob/main/Amar/04_classification_results.ipynb",
+    );
+    expect(within(comparison).queryByText(/not rendered without a verified result artifact/i)).not.toBeInTheDocument();
+  });
+
+  it("ranks historical EEG model outputs by the selected metric", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const labs = screen.getByRole("region", { name: /explore the system, not just the headline/i });
+    fireEvent.click(within(labs).getByRole("button", { name: "Evaluation" }));
+    const comparison = within(labs).getByRole("region", { name: /classifier comparison/i });
+    const aucRank = within(comparison).getByRole("list", {
+      name: "Historical notebook outputs ranked by ROC AUC",
+    });
+    expect(within(aucRank).getAllByRole("listitem")[1]).toHaveTextContent("Logistic-L2");
+
+    fireEvent.click(within(comparison).getByRole("button", { name: "Rank by accuracy" }));
+    const accuracyRank = within(comparison).getByRole("list", {
+      name: "Historical notebook outputs ranked by Accuracy",
+    });
+    expect(within(accuracyRank).getAllByRole("listitem")[1]).toHaveTextContent("Gradient Boost");
+  });
+
+  it("provides an evidence-linked technical-insights view", () => {
+    render(<App dataset={dataset as PortfolioData} />);
+    const insights = screen.getByRole("region", { name: /the decision is the work/i });
+    expect(within(insights).getByRole("heading", { name: "Agent Systems Labs" })).toBeInTheDocument();
+    expect(within(insights).getByText(/authorization example denies access before credential use/i)).toBeInTheDocument();
+    expect(within(insights).getByRole("link", { name: /repository readme for agent systems labs technical insight/i })).toHaveAttribute(
+      "href",
+      "https://github.com/AmDeep/AIAgents/blob/main/README.md",
+    );
+  });
+
+  it("renders the dedicated capabilities route from curated project data", () => {
+    window.history.replaceState({}, "", "/capabilities/");
+    render(<App dataset={dataset as PortfolioData} />);
+    expect(screen.getByRole("heading", { name: /a capability is only as useful as its evidence/i })).toBeInTheDocument();
+    const agentHeading = screen.getByRole("heading", { name: "Agent Systems Labs" });
+    expect(agentHeading).toBeInTheDocument();
+    expect(within(agentHeading.closest("article") as HTMLElement).getByRole("link", { name: "Repository" })).toHaveAttribute(
+      "href",
+      "https://github.com/AmDeep/AIAgents",
+    );
+  });
+
+  it("has no structural accessibility violations on the capabilities route", async () => {
+    window.history.replaceState({}, "", "/capabilities/");
+    const { container } = render(<App dataset={dataset as PortfolioData} />);
+    const report = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(report.violations).toEqual([]);
+  });
+
   it("updates the lazy 3D robotics scene and can pause pose controls", async () => {
     render(<App dataset={dataset as PortfolioData} />);
     const labs = screen.getByRole("region", { name: /explore the system, not just the headline/i });
@@ -527,7 +598,6 @@ describe("portfolio dashboard", () => {
 
   it("has no structural accessibility violations in the initial profile view", async () => {
     const { container } = render(<App dataset={dataset as PortfolioData} />);
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() => null);
     const report = await axe.run(container, {
       rules: { "color-contrast": { enabled: false } },
     });

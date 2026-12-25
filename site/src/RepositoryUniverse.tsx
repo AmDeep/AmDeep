@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PortfolioProject } from "./types";
-import { ArrowUpRight, Check, ExternalLink, GitBranch, Search } from "lucide-react";
+import { ArrowUpRight, Check, ExternalLink, GitBranch, Search, Waypoints } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { caseStudies } from "./data/caseStudies";
 import { projectPageUrl } from "./siteConfig";
@@ -11,6 +11,18 @@ type RepositoryUniverseProps = {
   onOpenProject: (project: PortfolioProject) => void;
 };
 
+type Relationship = {
+  id: string;
+  from: PortfolioProject;
+  to: PortfolioProject;
+  technologies: string[];
+};
+
+type MapPoint = {
+  x: number;
+  y: number;
+};
+
 export default function RepositoryUniverse({
   projects,
   onOpenProject,
@@ -19,7 +31,9 @@ export default function RepositoryUniverse({
   const [activeMaturity, setActiveMaturity] = useState("All maturities");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(projects[0]?.id ?? "");
+  const [relationshipView, setRelationshipView] = useState<"map" | "list" | "lanes">("map");
   const reducedMotion = useReducedMotion();
+  const graphRef = useRef<HTMLDivElement>(null);
 
   const categories = useMemo(
     () => [...new Set(projects.map((project) => project.category))],
@@ -80,6 +94,117 @@ export default function RepositoryUniverse({
     }
     return [...groups.entries()];
   }, [filteredProjects]);
+
+  const relationships = useMemo<Relationship[]>(() => {
+    const documentedById = new Map(
+      projects.map((project): [string, Set<string>] => [
+        project.id,
+        new Set(caseStudies[project.id]?.technologies ?? []),
+      ]),
+    );
+    const pairs: Relationship[] = [];
+    for (let fromIndex = 0; fromIndex < filteredProjects.length; fromIndex += 1) {
+      for (let toIndex = fromIndex + 1; toIndex < filteredProjects.length; toIndex += 1) {
+        const from = filteredProjects[fromIndex];
+        const to = filteredProjects[toIndex];
+        const fromTechnologies = documentedById.get(from.id) ?? new Set<string>();
+        const toTechnologies = documentedById.get(to.id) ?? new Set<string>();
+        const shared = [...fromTechnologies]
+          .filter((technology) => toTechnologies.has(technology))
+          .sort((left, right) => left.localeCompare(right));
+        if (shared.length) {
+          pairs.push({
+            id: `${from.id}--${to.id}`,
+            from,
+            to,
+            technologies: shared,
+          });
+        }
+      }
+    }
+    return pairs;
+  }, [filteredProjects, projects]);
+  const selectedRelationships = relationships.filter(
+    (relationship) =>
+      relationship.from.id === selectedProject?.id ||
+      relationship.to.id === selectedProject?.id,
+  );
+
+  const mapPoints = useMemo(() => {
+    const points = new Map<string, MapPoint>();
+    filteredProjects.forEach((project, index) => {
+      const angle = (Math.PI * 2 * index) / Math.max(filteredProjects.length, 1) - Math.PI / 2;
+      points.set(project.id, {
+        x: 500 + Math.cos(angle) * 330,
+        y: 300 + Math.sin(angle) * 220,
+      });
+    });
+    return points;
+  }, [filteredProjects]);
+
+  useEffect(() => {
+    if (
+      relationshipView !== "map" ||
+      reducedMotion ||
+      !graphRef.current ||
+      typeof IntersectionObserver === "undefined"
+    ) return;
+    const graph = graphRef.current;
+    let cancelled = false;
+    let gsapContext: { revert: () => void } | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void import("gsap").then(({ gsap }) => {
+        if (cancelled) return;
+        gsapContext = gsap.context(() => {
+          gsap.fromTo(
+            graph.querySelectorAll<SVGPathElement>("[data-map-edge]"),
+            { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0.12 },
+            {
+              strokeDasharray: 1,
+              strokeDashoffset: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.035,
+              ease: "power2.out",
+              clearProps: "strokeDasharray,strokeDashoffset",
+            },
+          );
+          gsap.fromTo(
+            graph.querySelectorAll<HTMLElement>("[data-map-node]"),
+            { autoAlpha: 0, scale: 0.94, y: 8 },
+            {
+              autoAlpha: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.42,
+              stagger: 0.045,
+              delay: 0.12,
+              ease: "power2.out",
+              clearProps: "opacity,visibility,transform",
+            },
+          );
+        }, graph);
+      }).catch(() => {
+        // The map stays fully usable if the optional animation chunk cannot load.
+      });
+    }, { threshold: 0.18 });
+    observer.observe(graph);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      gsapContext?.revert();
+    };
+  }, [relationshipView, reducedMotion, filteredProjects, relationships]);
+
+  const chooseRelationshipProject = (project: PortfolioProject) => {
+    setSelectedId(project.id);
+    document.getElementById("repository-universe-details")?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "nearest",
+    });
+  };
 
   return (
     <section
@@ -146,6 +271,17 @@ export default function RepositoryUniverse({
             </button>
           ))}
         </div>
+        <div className="ru-view-switch" role="group" aria-label="Choose repository relationship view">
+          <button type="button" aria-pressed={relationshipView === "map"} onClick={() => setRelationshipView("map")}>
+            <Waypoints size={14} aria-hidden="true" /> Relationship map
+          </button>
+          <button type="button" aria-pressed={relationshipView === "list"} onClick={() => setRelationshipView("list")}>
+            Relationship list
+          </button>
+          <button type="button" aria-pressed={relationshipView === "lanes"} onClick={() => setRelationshipView("lanes")}>
+            Category lanes
+          </button>
+        </div>
         <details className="ru-toolbox">
           <summary>Browse documented tools and methods <span>({technologies.length})</span></summary>
           <div className="ru-toolbox__tags" aria-label="Filter by a documented tool or method">
@@ -170,7 +306,116 @@ export default function RepositoryUniverse({
       </div>
 
       <div className="ru-layout">
-        <div className="ru-map" aria-label="Projects grouped by their portfolio category">
+        <div className="ru-map" aria-label="Repository relationship explorer">
+          {relationshipView === "map" ? (
+            <div
+              className="ru-graph"
+              ref={graphRef}
+              role="group"
+              aria-label={`Relationship map with ${filteredProjects.length} projects and ${relationships.length} shared documented technology relationships`}
+            >
+              <svg
+                className="ru-graph__wires"
+                viewBox="0 0 1000 600"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                {relationships.map((relationship) => {
+                  const from = mapPoints.get(relationship.from.id);
+                  const to = mapPoints.get(relationship.to.id);
+                  if (!from || !to) return null;
+                  const isRelatedToSelection =
+                    relationship.from.id === selectedProject?.id ||
+                    relationship.to.id === selectedProject?.id;
+                  return (
+                    <path
+                      key={relationship.id}
+                      data-map-edge
+                      className={`ru-graph__edge${isRelatedToSelection ? " is-related" : ""}`}
+                      pathLength="1"
+                      d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
+                    >
+                      <title>{`${relationship.from.name} and ${relationship.to.name} share ${relationship.technologies.join(", ")}`}</title>
+                    </path>
+                  );
+                })}
+              </svg>
+              <div className="ru-graph__core" aria-hidden="true">
+                <span>SHARED</span>
+                <strong>documented<br />technology</strong>
+                <small>{relationships.length} links</small>
+              </div>
+              {filteredProjects.map((project) => {
+                const point = mapPoints.get(project.id);
+                if (!point) return null;
+                const incidentCount = relationships.filter(
+                  (relationship) => relationship.from.id === project.id || relationship.to.id === project.id,
+                ).length;
+                const isSelected = selectedProject?.id === project.id;
+                return (
+                  <button
+                    key={project.id}
+                    data-map-node
+                    className={`ru-graph__node${isSelected ? " is-selected" : ""}`}
+                    style={{ left: `${point.x / 10}%`, top: `${point.y / 6}%` }}
+                    type="button"
+                    aria-pressed={isSelected}
+                    aria-label={`${project.name}, ${incidentCount} shared documented technology relationships. Select project details.`}
+                    onClick={() => chooseRelationshipProject(project)}
+                  >
+                    <span className="ru-graph__node-index">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
+                    <span className="ru-graph__node-copy">
+                      <strong>{project.name}</strong>
+                      <small>{incidentCount} {incidentCount === 1 ? "shared link" : "shared links"}</small>
+                    </span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </button>
+                );
+              })}
+              <p className="ru-graph__caption">
+                Lines connect projects only when their case studies document a shared technology.
+              </p>
+              {!relationships.length && (
+                <p className="ru-graph__empty" role="status">
+                  No shared documented technologies in this filtered view.
+                </p>
+              )}
+            </div>
+          ) : relationshipView === "list" ? (
+            <div className="ru-relationship-list" aria-label="Shared documented technology relationships">
+              <div className="ru-relationship-list__heading">
+                <span>DOCUMENTED OVERLAP</span>
+                <strong>{relationships.length} project pairs</strong>
+              </div>
+              {relationships.length ? (
+                <ul>
+                  {relationships.map((relationship) => (
+                    <li key={relationship.id} className="ru-relationship">
+                      <div className="ru-relationship__projects">
+                        <button type="button" onClick={() => chooseRelationshipProject(relationship.from)}>
+                          {relationship.from.name}
+                        </button>
+                        <span aria-hidden="true">↔</span>
+                        <button type="button" onClick={() => chooseRelationshipProject(relationship.to)}>
+                          {relationship.to.name}
+                        </button>
+                      </div>
+                      <span className="ru-relationship__label">Shared case-study technologies</span>
+                      <ul className="ru-relationship__technologies">
+                        {relationship.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="ru-relationship-list__empty" role="status">
+                  <strong>No shared documented technologies in this filtered view.</strong>
+                  <p>Try a broader category or inspect the category lanes for individual project evidence.</p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="ru-lanes">
           {groupedProjects.length ? (
             groupedProjects.map(([category, categoryProjects], groupIndex) => (
               <motion.section
@@ -233,9 +478,11 @@ export default function RepositoryUniverse({
               </button>
             </div>
           )}
+            </div>
+          )}
         </div>
 
-        <aside className="ru-detail" aria-label="Selected repository details" aria-live="polite">
+        <aside className="ru-detail" id="repository-universe-details" aria-label="Selected repository details" aria-live="polite">
           {selectedProject ? (
             <>
               <div className="ru-detail__topline">
@@ -259,6 +506,35 @@ export default function RepositoryUniverse({
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+              </div>
+              <div className="ru-detail__evidence">
+                <span className="ru-detail__label">Shared documented technologies</span>
+                {selectedRelationships.length ? (
+                  <ul className="ru-related-projects">
+                    {selectedRelationships.map((relationship) => {
+                      const relatedProject =
+                        relationship.from.id === selectedProject.id
+                          ? relationship.to
+                          : relationship.from;
+                      return (
+                        <li key={relationship.id}>
+                          <button
+                            type="button"
+                            onClick={() => chooseRelationshipProject(relatedProject)}
+                            aria-label={`Select ${relatedProject.name}, connected by ${relationship.technologies.join(", ")}`}
+                          >
+                            <strong>{relatedProject.name}</strong>
+                            <span>{relationship.technologies.join(" · ")}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p className="ru-detail__no-relations">
+                    No shared case-study technologies in the current filtered view.
+                  </p>
+                )}
               </div>
               <div className="ru-detail__evidence">
                 <span className="ru-detail__label">Evidence summary</span>
