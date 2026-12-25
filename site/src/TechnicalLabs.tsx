@@ -524,6 +524,23 @@ function SignalExplorer() {
         <button type="button" onClick={() => { setPlaying(false); setCursor(0); }}><RotateCcw size={14} aria-hidden="true" /> Reset window</button>
         <span>Cursor · {cursorTime.toFixed(2)} s</span>
       </div>
+      <label className="tl-signal__seek">
+        <span>Inspect time window</span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value={cursor}
+          aria-label="Position in synthetic signal time window"
+          aria-valuetext={`${cursorTime.toFixed(2)} seconds of ${settings.durationSeconds} seconds`}
+          onChange={(event) => {
+            setPlaying(false);
+            setCursor(Number(event.currentTarget.value));
+          }}
+        />
+        <output>{cursorTime.toFixed(2)} s / {settings.durationSeconds} s</output>
+      </label>
       <svg
         className="tl-signal__plot"
         viewBox="0 0 760 164"
@@ -592,6 +609,7 @@ function RoboticsScene({ disabled }: { disabled: boolean }) {
   const [posePlaying, setPosePlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [gripperOpen, setGripperOpen] = useState(true);
+  const [focusedPart, setFocusedPart] = useState<"base" | "shoulder" | "wrist" | "gripper">("wrist");
   const [cameraPreset, setCameraPreset] = useState<"isometric" | "top" | "side">("isometric");
   const [resetCameraKey, setResetCameraKey] = useState(0);
   const [draggingTarget, setDraggingTarget] = useState(false);
@@ -664,6 +682,8 @@ function RoboticsScene({ disabled }: { disabled: boolean }) {
             gripperOpen={gripperOpen}
             cameraPreset={cameraPreset}
             resetCameraKey={resetCameraKey}
+            focusedPart={focusedPart}
+            reducedMotion={reduced}
           />
         </Suspense>
       </div>
@@ -675,6 +695,12 @@ function RoboticsScene({ disabled }: { disabled: boolean }) {
           </button>
         ))}
         <button type="button" onClick={() => setResetCameraKey((key) => key + 1)}>Reset camera</button>
+      </div>
+      <div className="tl-robotics__focus" role="group" aria-label="Focus a robot component in the 3D view">
+        <span>FOCUS COMPONENT</span>
+        {(["base", "shoulder", "wrist", "gripper"] as const).map((part) => (
+          <button key={part} type="button" aria-pressed={focusedPart === part} onClick={() => setFocusedPart(part)}>{part}</button>
+        ))}
       </div>
       <div className="tl-robotics__motion" role="group" aria-label="Robot pose playback">
         <button type="button" onClick={() => setPosePlaying((playing) => !playing)} disabled={disabled || reduced}>

@@ -16,6 +16,7 @@ type SceneParts = {
   trajectoryLine: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial>;
   tool: THREE.Group;
 };
+type VisualPose = { angles: { baseYaw: number; shoulderAngle: number; elbowAngle: number }; target: THREE.Vector3; gripper: number };
 
 function vector(point: Point3) {
   return new THREE.Vector3(point[0], point[1], point[2]);
@@ -65,6 +66,8 @@ export default function RoboticsScene3D({
   gripperOpen = true,
   cameraPreset = "isometric",
   resetCameraKey = 0,
+  focusedPart = "wrist",
+  reducedMotion = false,
 }: {
   baseYaw: number;
   shoulderAngle: number;
@@ -75,9 +78,16 @@ export default function RoboticsScene3D({
   gripperOpen?: boolean;
   cameraPreset?: "isometric" | "top" | "side";
   resetCameraKey?: number;
+  focusedPart?: "base" | "shoulder" | "wrist" | "gripper";
+  reducedMotion?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const partsRef = useRef<SceneParts | null>(null);
+  const visualPoseRef = useRef<VisualPose>({
+    angles: { baseYaw: 24, shoulderAngle: 42, elbowAngle: -58 },
+    target: new THREE.Vector3(),
+    gripper: 1,
+  });
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -87,8 +97,18 @@ export default function RoboticsScene3D({
 
     let renderer: THREE.WebGLRenderer;
     try {
+      const context = canvas.getContext("webgl2", {
+        alpha: false,
+        antialias: false,
+        powerPreference: "low-power",
+      });
+      if (!context) {
+        setError("This browser could not start WebGL 2. Use the keyboard controls and calculated position below.");
+        return;
+      }
       renderer = new THREE.WebGLRenderer({
         canvas,
+        context,
         antialias: false,
         alpha: false,
         powerPreference: "low-power",
@@ -259,12 +279,38 @@ export default function RoboticsScene3D({
       top: [0.1, 4.6, 0.1],
       side: [4.4, 1.5, 0.2],
     };
-    parts.camera.position.set(...positions[cameraPreset]);
-    parts.controls.target.set(0, 0.9, 0);
-    parts.controls.update();
-    parts.controls.saveState();
-    parts.renderer.render(parts.scene, parts.camera);
-  }, [cameraPreset]);
+    const focusPoints: Record<NonNullable<typeof focusedPart>, THREE.Vector3> = {
+      base: new THREE.Vector3(0, 0.12, 0),
+      shoulder: new THREE.Vector3(0, 0.72, 0),
+      wrist: new THREE.Vector3(0, 1.25, 0),
+      gripper: new THREE.Vector3(0.18, 1.25, 0),
+    };
+    const target = focusPoints[focusedPart];
+    const offset = new THREE.Vector3(...positions[cameraPreset]).sub(new THREE.Vector3(0, 0.9, 0));
+    const startPosition = parts.camera.position.clone();
+    const startTarget = parts.controls.target.clone();
+    const endPosition = target.clone().add(offset);
+    let frame = 0;
+    const animateFocus = (now: number) => {
+      const progress = reducedMotion ? 1 : Math.min(1, (now - startTime) / 360);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      parts.camera.position.copy(startPosition).lerp(endPosition, eased);
+      parts.controls.target.copy(startTarget).lerp(target, eased);
+      parts.controls.update();
+      parts.renderer.render(parts.scene, parts.camera);
+      if (progress < 1) frame = requestAnimationFrame(animateFocus);
+    };
+    const startTime = performance.now();
+    if (reducedMotion) {
+      parts.camera.position.copy(endPosition);
+      parts.controls.target.copy(target);
+      parts.controls.update();
+      parts.renderer.render(parts.scene, parts.camera);
+    } else {
+      frame = requestAnimationFrame(animateFocus);
+    }
+    return () => cancelAnimationFrame(frame);
+  }, [cameraPreset, focusedPart, reducedMotion]);
 
   useEffect(() => {
     const parts = partsRef.current;
@@ -276,30 +322,55 @@ export default function RoboticsScene3D({
   useEffect(() => {
     const parts = partsRef.current;
     if (!parts) return;
-    const pose = forwardKinematics(baseYaw, shoulderAngle, elbowAngle);
-    placeLink(parts.upperArm, pose.origin, pose.shoulder);
-    placeLink(parts.forearm, pose.shoulder, pose.endEffector);
-    parts.shoulderJoint.position.copy(vector(pose.shoulder));
-    parts.wristJoint.position.copy(vector(pose.endEffector));
-    parts.tool.position.copy(vector(pose.endEffector));
     const fingerOne = parts.tool.children[1];
     const fingerTwo = parts.tool.children[2];
-    fingerOne.position.z = gripperOpen ? 0.025 : 0.012;
-    fingerTwo.position.z = gripperOpen ? -0.025 : -0.012;
-    if (target) {
-      parts.targetMarker.visible = true;
-      parts.targetMarker.position.copy(vector(target));
-      parts.targetMarker.material.color.set(targetReachable ? 0xffbd78 : 0xff6f70);
-    } else {
-      parts.targetMarker.visible = false;
-    }
+    const startAngles = { ...visualPoseRef.current.angles };
+    const startTarget = visualPoseRef.current.target.clone();
+    const startGripper = visualPoseRef.current.gripper;
+    const endAngles = { baseYaw, shoulderAngle, elbowAngle };
+    const endTarget = target ? vector(target) : startTarget.clone();
+    const endGripper = gripperOpen ? 1 : 0;
+    const startTime = performance.now();
+    let animationFrame = 0;
+    const renderPose = (progress: number) => {
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const angles = {
+        baseYaw: THREE.MathUtils.lerp(startAngles.baseYaw, endAngles.baseYaw, eased),
+        shoulderAngle: THREE.MathUtils.lerp(startAngles.shoulderAngle, endAngles.shoulderAngle, eased),
+        elbowAngle: THREE.MathUtils.lerp(startAngles.elbowAngle, endAngles.elbowAngle, eased),
+      };
+      const pose = forwardKinematics(angles.baseYaw, angles.shoulderAngle, angles.elbowAngle);
+      placeLink(parts.upperArm, pose.origin, pose.shoulder);
+      placeLink(parts.forearm, pose.shoulder, pose.endEffector);
+      parts.shoulderJoint.position.copy(vector(pose.shoulder));
+      parts.wristJoint.position.copy(vector(pose.endEffector));
+      parts.tool.position.copy(vector(pose.endEffector));
+      const grip = THREE.MathUtils.lerp(startGripper, endGripper, eased);
+      fingerOne.position.z = THREE.MathUtils.lerp(0.012, 0.025, grip);
+      fingerTwo.position.z = -fingerOne.position.z;
+      const currentTarget = startTarget.clone().lerp(endTarget, eased);
+      parts.targetMarker.visible = Boolean(target);
+      if (target) {
+        parts.targetMarker.position.copy(currentTarget);
+        parts.targetMarker.material.color.set(targetReachable ? 0xffbd78 : 0xff6f70);
+      }
+      visualPoseRef.current = { angles, target: currentTarget, gripper: grip };
+      parts.renderer.render(parts.scene, parts.camera);
+    };
+    const animate = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / 360);
+      renderPose(progress);
+      if (progress < 1) animationFrame = requestAnimationFrame(animate);
+    };
+    if (reducedMotion) renderPose(1);
+    else animationFrame = requestAnimationFrame(animate);
     const oldTrajectory = parts.trajectoryLine.geometry;
     parts.trajectoryLine.geometry = new THREE.BufferGeometry().setFromPoints(
       trajectory.map(vector),
     );
     oldTrajectory.dispose();
-    parts.renderer.render(parts.scene, parts.camera);
-  }, [baseYaw, elbowAngle, gripperOpen, shoulderAngle, target, targetReachable, trajectory]);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [baseYaw, elbowAngle, gripperOpen, shoulderAngle, target, targetReachable, trajectory, reducedMotion]);
 
   return (
     <>

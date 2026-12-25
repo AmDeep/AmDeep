@@ -34,6 +34,19 @@ html {
   scroll-padding-top: 84px;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body {
   min-width: 320px;
   margin: 0;
@@ -305,6 +318,46 @@ button {
 .hero h1 span {
   color: #8ca1b4;
   font-weight: 500;
+}
+
+.hero-title__accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-title__visual {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title__visual .char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero-title__visual > span {
+  color: #8ca1b4;
+  font-weight: 500;
+}
+
+.legacy-hero-visual {
+  display: none !important;
+}
+
+.portfolio-visual__skeleton {
+  position: relative;
+  width: min(100%, 500px);
+  height: 405px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(26, 42, 57, .84), rgba(12, 19, 28, .66));
 }
 
 .hero__lede {

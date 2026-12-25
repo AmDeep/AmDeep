@@ -14,6 +14,16 @@ test("motion controls persist and respect the reduced-motion setting", async ({ 
   await expect(page.getByRole("slider", { name: "Ambient intensity percentage" })).toHaveValue("40");
 });
 
+test("global motion pause restores native scrolling and resumes smooth scrolling", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("lenis"))).toBe(true);
+  await page.getByRole("button", { name: "Pause motion" }).first().click();
+  await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("lenis"))).toBe(false);
+  await page.getByRole("button", { name: "Play motion" }).first().click();
+  await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("lenis"))).toBe(true);
+});
+
 test("responsive navigation stays in bounds and exposes secondary destinations", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("/");
@@ -49,6 +59,72 @@ test("recruiter tour opens the relevant local lab", async ({ page }) => {
   await page.getByTestId("button-open-demo-retrieval-labs").click();
   await expect(page.getByRole("heading", { name: "Change retrieval settings and inspect cited passages." })).toBeVisible();
   await expect(page.getByText("No external model calls")).toBeVisible();
+});
+
+test("mobile recruiter tour remains touch-friendly and opens a source-backed demo", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const tour = page.locator("#recruiter-tour");
+  await tour.scrollIntoViewIfNeeded();
+  await tour.getByTestId("button-tour-path-robotics").click();
+  await expect(tour.getByTestId("tour-project-ros2-navigation")).toBeVisible();
+  await tour.getByTestId("button-open-demo-ros2-navigation").click();
+  await expect(page.getByRole("heading", { name: "Adjust an interactive 3D arm" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test("project detail URL state follows back and forward navigation", async ({ page }) => {
+  await page.goto("/");
+  const firstCaseStudy = page.getByRole("button", { name: /Open technical case study for/ }).first();
+  await firstCaseStudy.click();
+  await expect(page).toHaveURL(/case=/);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("repository explorer supports focus centering and arrow-key traversal", async ({ page }) => {
+  await page.goto("/");
+  const graph = page.locator(".ru-graph");
+  await graph.scrollIntoViewIfNeeded();
+  const first = graph.locator(".ru-graph__node").first();
+  await first.focus();
+  const previous = await page.locator(".ru-detail h3").textContent();
+  await first.press("ArrowRight");
+  await expect.poll(() => page.locator(".ru-detail h3").textContent()).not.toBe(previous);
+  await page.getByRole("button", { name: "Focus selected node" }).click();
+  await expect(page.getByRole("status").filter({ hasText: /centered and focused/ })).toBeVisible();
+});
+
+test("portfolio visual presents an explicit WebGL-off fallback", async ({ page }) => {
+  await page.addInitScript(() => {
+    const nativeGetContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
+      if (type === "webgl2" || type === "webgl" || type === "experimental-webgl") return null;
+      return nativeGetContext.call(this, type as never, ...(args as []));
+    };
+  });
+  await page.goto("/");
+  await expect(page.getByText(/WebGL is off in this browser/)).toBeVisible();
+  await page.getByRole("button", { name: "Robotics", exact: true }).first().click();
+  await expect(page.getByRole("button", { name: "Robotics", exact: true }).first()).toHaveAttribute("aria-pressed", "true");
+});
+
+test("domain and technology choices cross-filter work and public repositories", async ({ page }) => {
+  await page.goto("/");
+  const map = page.locator("#repository-universe");
+  await map.scrollIntoViewIfNeeded();
+  await page.getByTestId("visual-category-agent-systems").click();
+  await expect(page.locator(".work-results-count")).toContainText("1 of");
+  await expect(page.locator(".repo-list .repo-row")).toContainText("AIAgents");
+  await expect(page.locator(".repo-list .repo-row")).toHaveCount(1);
+
+  await map.locator(".ru-toolbox summary").click();
+  await map.locator(".ru-toolbox__tags").getByRole("button", { name: "React", exact: true }).click();
+  await expect(page.getByRole("button", { name: /Open technical case study for Interactive Engineering Portfolio/ })).toBeVisible();
+  await expect(page.locator(".repo-list .repo-row").filter({ hasText: "AmDeep" })).toBeVisible();
 });
 
 test("RAG workbench updates local retrieval and previews source evidence", async ({ page }) => {

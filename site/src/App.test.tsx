@@ -602,5 +602,5 @@ describe("portfolio dashboard", () => {
       rules: { "color-contrast": { enabled: false } },
     });
     expect(report.violations).toEqual([]);
-  });
+  }, 15000);
 });

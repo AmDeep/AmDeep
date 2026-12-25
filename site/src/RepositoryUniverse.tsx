@@ -19,6 +19,11 @@ import "./RepositoryUniverse.css";
 type RepositoryUniverseProps = {
   projects: PortfolioProject[];
   onOpenProject: (project: PortfolioProject) => void;
+  activePortfolioCategory?: string;
+  onSelectPortfolioCategory?: (category: string) => void;
+  selectedTechnology?: string;
+  onSelectTechnology?: (technology: string) => void;
+  paused?: boolean;
 };
 
 type GraphTransform = { x: number; y: number; k: number };
@@ -34,6 +39,11 @@ type DragState = {
 export default function RepositoryUniverse({
   projects,
   onOpenProject,
+  activePortfolioCategory = "All work",
+  onSelectPortfolioCategory,
+  selectedTechnology = "",
+  onSelectTechnology,
+  paused = false,
 }: RepositoryUniverseProps) {
   const [activeCategory, setActiveCategory] = useState("All categories");
   const [activeMaturity, setActiveMaturity] = useState("All maturities");
@@ -53,11 +63,23 @@ export default function RepositoryUniverse({
   const reducedMotion = useReducedMotion();
   const graphRef = useRef<HTMLDivElement>(null);
   const zoomBehaviorRef = useRef<ZoomBehavior<HTMLDivElement, unknown> | null>(null);
+  const nodeRefs = useRef(new Map<string, HTMLButtonElement>());
+  const previousTechnology = useRef(selectedTechnology);
 
   const categories = useMemo(
     () => [...new Set(projects.map((project) => project.category))],
     [projects],
   );
+  useEffect(() => {
+    const category = activePortfolioCategory === "All work" ? "All categories" : activePortfolioCategory;
+    if (["All categories", ...categories].includes(category)) setActiveCategory(category);
+  }, [activePortfolioCategory, categories]);
+
+  useEffect(() => {
+    if (previousTechnology.current === selectedTechnology) return;
+    previousTechnology.current = selectedTechnology;
+    setQuery(selectedTechnology);
+  }, [selectedTechnology]);
   const maturities = useMemo(
     () => [...new Set(projects.map((project) => project.maturity))].sort(),
     [projects],
@@ -127,6 +149,27 @@ export default function RepositoryUniverse({
     filteredProjects.find((project) => project.id === selectedId) ?? filteredProjects[0];
 
   const selectProject = (project: PortfolioProject) => setSelectedId(project.id);
+
+  const selectCategory = (category: string) => {
+    setActiveCategory(category);
+    onSelectPortfolioCategory?.(category === "All categories" ? "All work" : category);
+  };
+
+  const focusSelectedNode = () => {
+    const project = selectedProject;
+    const point = project ? mapPoints.get(project.id) : undefined;
+    const graph = graphRef.current;
+    if (!project || !point || !graph) return;
+    const bounds = graph.getBoundingClientRect();
+    const scale = Math.max(1.1, graphTransform.k);
+    const transform = zoomIdentity
+      .translate(bounds.width / 2 - (point.x / 1000) * bounds.width * scale, bounds.height / 2 - (point.y / 600) * bounds.height * scale)
+      .scale(scale);
+    if (zoomBehaviorRef.current) select(graph).call(zoomBehaviorRef.current.transform, transform);
+    else setGraphTransform({ x: transform.x, y: transform.y, k: transform.k });
+    requestAnimationFrame(() => nodeRefs.current.get(project.id)?.focus());
+    setMapFeedback(`${project.name} centered and focused.`);
+  };
 
   const groupedProjects = useMemo(() => {
     const groups = new Map<string, PortfolioProject[]>();
@@ -243,6 +286,7 @@ export default function RepositoryUniverse({
     if (
       relationshipView !== "map" ||
       reducedMotion ||
+      paused ||
       !graphRef.current ||
       typeof IntersectionObserver === "undefined"
     ) return;
@@ -255,33 +299,39 @@ export default function RepositoryUniverse({
       void import("gsap").then(({ gsap }) => {
         if (cancelled) return;
         gsapContext = gsap.context(() => {
-          gsap.fromTo(
-            graph.querySelectorAll<SVGPathElement>("[data-map-edge]"),
-            { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0.12 },
-            {
-              strokeDasharray: 1,
-              strokeDashoffset: 0,
-              opacity: 1,
-              duration: 0.72,
-              stagger: 0.035,
-              ease: "power2.out",
-              clearProps: "strokeDasharray,strokeDashoffset",
-            },
-          );
-          gsap.fromTo(
-            graph.querySelectorAll<HTMLElement>("[data-map-node]"),
-            { autoAlpha: 0, scale: 0.94, y: 8 },
-            {
-              autoAlpha: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.42,
-              stagger: 0.045,
-              delay: 0.12,
-              ease: "power2.out",
-              clearProps: "opacity,visibility,transform",
-            },
-          );
+          const edges = Array.from(graph.querySelectorAll<SVGPathElement>("[data-map-edge]"));
+          const nodes = Array.from(graph.querySelectorAll<HTMLElement>("[data-map-node]"));
+          if (edges.length > 0) {
+            gsap.fromTo(
+              edges,
+              { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0.12 },
+              {
+                strokeDasharray: 1,
+                strokeDashoffset: 0,
+                opacity: 1,
+                duration: 0.72,
+                stagger: 0.035,
+                ease: "power2.out",
+                clearProps: "strokeDasharray,strokeDashoffset",
+              },
+            );
+          }
+          if (nodes.length > 0) {
+            gsap.fromTo(
+              nodes,
+              { autoAlpha: 0, scale: 0.94, y: 8 },
+              {
+                autoAlpha: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.42,
+                stagger: 0.045,
+                delay: 0.12,
+                ease: "power2.out",
+                clearProps: "opacity,visibility,transform",
+              },
+            );
+          }
         }, graph);
       }).catch(() => {
         // The map stays fully usable if the optional animation chunk cannot load.
@@ -293,7 +343,7 @@ export default function RepositoryUniverse({
       observer.disconnect();
       gsapContext?.revert();
     };
-  }, [relationshipView, reducedMotion, filteredProjects, relationships]);
+  }, [relationshipView, reducedMotion, paused, filteredProjects, relationships]);
 
   const chooseRelationshipProject = (project: PortfolioProject) => {
     setSelectedId(project.id);
@@ -534,7 +584,7 @@ export default function RepositoryUniverse({
               type="button"
               key={category}
               aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => selectCategory(category)}
             >
               {category === activeCategory && <Check size={13} aria-hidden="true" />}
               {category}
@@ -575,6 +625,7 @@ export default function RepositoryUniverse({
                 Isolate connected projects
               </label>
               <button type="button" onClick={resetGraphView}>Reset layout and zoom</button>
+              <button type="button" onClick={focusSelectedNode} disabled={!selectedProject}>Focus selected node</button>
               <button type="button" onClick={() => void downloadMap("svg")}>Export SVG</button>
               <button type="button" onClick={() => void downloadMap("png")}>Export PNG</button>
               <button type="button" onClick={() => void copyMapLink()}>Copy map link</button>
@@ -607,11 +658,12 @@ export default function RepositoryUniverse({
                 type="button"
                 aria-pressed={query.toLocaleLowerCase() === technology.toLocaleLowerCase()}
                 onClick={() => {
+                  const turningOff = query.toLocaleLowerCase() === technology.toLocaleLowerCase();
                   setActiveCategory("All categories");
                   setActiveMaturity("All maturities");
-                  setQuery((current) =>
-                    current.toLocaleLowerCase() === technology.toLocaleLowerCase() ? "" : technology,
-                  );
+                  onSelectPortfolioCategory?.("All work");
+                  onSelectTechnology?.(turningOff ? "" : technology);
+                  setQuery(turningOff ? "" : technology);
                 }}
               >
                 {technology}
@@ -680,6 +732,10 @@ export default function RepositoryUniverse({
                 return (
                   <button
                     key={project.id}
+                    ref={(element) => {
+                      if (element) nodeRefs.current.set(project.id, element);
+                      else nodeRefs.current.delete(project.id);
+                    }}
                     data-map-node
                     data-project-id={project.id}
                     className={`ru-graph__node${isSelected ? " is-selected" : ""}${draggingNodeId === project.id ? " is-dragging" : ""}`}
@@ -687,6 +743,21 @@ export default function RepositoryUniverse({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => toggleProjectSelection(project)}
+                    onKeyDown={(event) => {
+                      const index = filteredProjects.findIndex((item) => item.id === project.id);
+                      let nextIndex = index;
+                      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % filteredProjects.length;
+                      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + filteredProjects.length) % filteredProjects.length;
+                      else if (event.key === "Home") nextIndex = 0;
+                      else if (event.key === "End") nextIndex = filteredProjects.length - 1;
+                      else return;
+                      event.preventDefault();
+                      const next = filteredProjects[nextIndex];
+                      if (next) {
+                        selectProject(next);
+                        nodeRefs.current.get(next.id)?.focus();
+                      }
+                    }}
                     onPointerDown={(event) => startNodeDrag(event, project)}
                     onPointerMove={(event) => moveNodeDrag(event, project)}
                     onPointerUp={(event) => finishNodeDrag(event, project)}
@@ -774,7 +845,7 @@ export default function RepositoryUniverse({
                         key={project.id}
                         type="button"
                         aria-pressed={isSelected}
-                        onClick={() => selectProject(project)}
+                    onClick={() => selectProject(project)}
                       >
                         <span className="ru-node__orbit" aria-hidden="true">
                           <span className="ru-node__core" />

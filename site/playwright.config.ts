@@ -12,6 +12,9 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "retain-on-failure",
+    ...(process.env.PORTFOLIO_CHROMIUM_EXECUTABLE
+      ? { launchOptions: { executablePath: process.env.PORTFOLIO_CHROMIUM_EXECUTABLE } }
+      : {}),
   },
   projects: [
     {
