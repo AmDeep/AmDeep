@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-26T04:33:43Z",
+  "generatedAt": "2026-12-26T11:15:40Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 134,
+    "originalPublicRepositories": 135,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 10,
-    "repositoriesPushed30d": 13,
-    "repositoriesPushed90d": 24,
-    "lastPushAt": "2026-12-25T23:51:40Z",
+    "repositoriesPushed7d": 11,
+    "repositoriesPushed30d": 14,
+    "repositoriesPushed90d": 25,
+    "lastPushAt": "2026-12-26T10:30:33Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -25,7 +25,7 @@
       },
       {
         "name": "Python",
-        "repositories": 29
+        "repositories": 30
       },
       {
         "name": "C++",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 12
+        "repositories": 13
       }
     ]
   },
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-25T23:51:40Z"
+      "pushedAt": "2026-12-26T04:33:44Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,13 +289,40 @@
   ],
   "repositories": [
     {
+      "name": "orgweft",
+      "description": "Ontology-first enterprise knowledge and AI infrastructure for building, managing, querying, and evolving organizational knowledge layers.",
+      "url": "https://github.com/AmDeep/orgweft",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-26T10:30:33Z",
+      "createdAt": "2026-12-26T07:33:14Z",
+      "updatedAt": "2026-12-26T07:35:34Z",
+      "archived": false,
+      "topics": [
+        "ai-agents",
+        "context-engineering",
+        "enterprise-ai",
+        "graph-rag",
+        "knowledge-graph",
+        "llm",
+        "ontology",
+        "organizational-memory",
+        "owl",
+        "python",
+        "rdf",
+        "semantic-layer",
+        "shacl"
+      ]
+    },
+    {
       "name": "AmDeep",
       "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-25T23:51:40Z",
+      "pushedAt": "2026-12-26T04:33:44Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-12-24T20:04:49Z",
       "archived": false,
