@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-27T00:08:57Z",
+  "generatedAt": "2026-12-27T05:49:22Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 135,
+    "originalPublicRepositories": 136,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 11,
-    "repositoriesPushed30d": 14,
-    "repositoriesPushed90d": 25,
-    "lastPushAt": "2026-12-26T20:41:36Z",
+    "repositoriesPushed7d": 12,
+    "repositoriesPushed30d": 15,
+    "repositoriesPushed90d": 26,
+    "lastPushAt": "2026-12-27T01:46:47Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -25,7 +25,7 @@
       },
       {
         "name": "Python",
-        "repositories": 30
+        "repositories": 31
       },
       {
         "name": "C++",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 13
+        "repositories": 14
       }
     ]
   },
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-26T20:41:36Z"
+      "pushedAt": "2026-12-27T00:09:00Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,25 +289,17 @@
   ],
   "repositories": [
     {
-      "name": "AmDeep",
-      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
-      "url": "https://github.com/AmDeep/AmDeep",
-      "language": "TypeScript",
+      "name": "robotics-engineering-portfolio",
+      "description": "Robotics and embedded systems portfolio with tested C/C++ labs and reproducible simulations.",
+      "url": "https://github.com/AmDeep/robotics-engineering-portfolio",
+      "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-26T20:41:36Z",
-      "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-12-24T20:04:49Z",
+      "pushedAt": "2026-12-27T01:46:47Z",
+      "createdAt": "2026-12-27T00:37:48Z",
+      "updatedAt": "2026-12-27T01:53:28Z",
       "archived": false,
-      "topics": [
-        "applied-ai",
-        "data-engineering",
-        "machine-learning",
-        "portfolio",
-        "research",
-        "robotics",
-        "software-engineering"
-      ]
+      "topics": []
     },
     {
       "name": "orgweft",
@@ -316,7 +308,7 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-26T17:29:21Z",
+      "pushedAt": "2026-12-27T00:19:47Z",
       "createdAt": "2026-12-26T07:33:14Z",
       "updatedAt": "2026-12-26T07:35:34Z",
       "archived": false,
@@ -334,6 +326,27 @@
         "rdf",
         "semantic-layer",
         "shacl"
+      ]
+    },
+    {
+      "name": "AmDeep",
+      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-27T00:09:00Z",
+      "createdAt": "2026-07-21T21:27:36Z",
+      "updatedAt": "2026-12-24T20:04:49Z",
+      "archived": false,
+      "topics": [
+        "applied-ai",
+        "data-engineering",
+        "machine-learning",
+        "portfolio",
+        "research",
+        "robotics",
+        "software-engineering"
       ]
     },
     {
