@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-27T05:49:22Z",
+  "generatedAt": "2026-12-27T12:23:33Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 12,
     "repositoriesPushed30d": 15,
     "repositoriesPushed90d": 26,
-    "lastPushAt": "2026-12-27T01:46:47Z",
+    "lastPushAt": "2026-12-27T12:02:13Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-27T00:09:00Z"
+      "pushedAt": "2026-12-27T12:02:13Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,6 +289,27 @@
   ],
   "repositories": [
     {
+      "name": "AmDeep",
+      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-27T12:02:13Z",
+      "createdAt": "2026-07-21T21:27:36Z",
+      "updatedAt": "2026-12-24T20:04:49Z",
+      "archived": false,
+      "topics": [
+        "applied-ai",
+        "data-engineering",
+        "machine-learning",
+        "portfolio",
+        "research",
+        "robotics",
+        "software-engineering"
+      ]
+    },
+    {
       "name": "robotics-engineering-portfolio",
       "description": "Robotics and embedded systems portfolio with tested C/C++ labs and reproducible simulations.",
       "url": "https://github.com/AmDeep/robotics-engineering-portfolio",
@@ -326,27 +347,6 @@
         "rdf",
         "semantic-layer",
         "shacl"
-      ]
-    },
-    {
-      "name": "AmDeep",
-      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
-      "url": "https://github.com/AmDeep/AmDeep",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-27T00:09:00Z",
-      "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-12-24T20:04:49Z",
-      "archived": false,
-      "topics": [
-        "applied-ai",
-        "data-engineering",
-        "machine-learning",
-        "portfolio",
-        "research",
-        "robotics",
-        "software-engineering"
       ]
     },
     {
