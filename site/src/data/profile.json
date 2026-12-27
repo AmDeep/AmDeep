@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-27T12:23:33Z",
+  "generatedAt": "2026-12-27T18:12:05Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 136,
+    "originalPublicRepositories": 137,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 12,
+    "repositoriesPushed7d": 13,
     "repositoriesPushed30d": 15,
-    "repositoriesPushed90d": 26,
-    "lastPushAt": "2026-12-27T12:02:13Z",
+    "repositoriesPushed90d": 27,
+    "lastPushAt": "2026-12-27T15:20:36Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -25,7 +25,7 @@
       },
       {
         "name": "Python",
-        "repositories": 31
+        "repositories": 32
       },
       {
         "name": "C++",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 14
+        "repositories": 15
       }
     ]
   },
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-27T12:02:13Z"
+      "pushedAt": "2026-12-27T12:23:34Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,13 +289,26 @@
   ],
   "repositories": [
     {
+      "name": "Advanced-AI-Agents-Implementation",
+      "description": "",
+      "url": "https://github.com/AmDeep/Advanced-AI-Agents-Implementation",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-27T15:20:36Z",
+      "createdAt": "2026-12-27T14:48:12Z",
+      "updatedAt": "2026-12-27T14:50:02Z",
+      "archived": false,
+      "topics": []
+    },
+    {
       "name": "AmDeep",
       "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-27T12:02:13Z",
+      "pushedAt": "2026-12-27T12:23:34Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-12-24T20:04:49Z",
       "archived": false,
