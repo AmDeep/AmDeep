@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-26T20:41:35Z",
+  "generatedAt": "2026-12-27T00:08:57Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 11,
     "repositoriesPushed30d": 14,
     "repositoriesPushed90d": 25,
-    "lastPushAt": "2026-12-26T17:29:21Z",
+    "lastPushAt": "2026-12-26T20:41:36Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-26T16:54:20Z"
+      "pushedAt": "2026-12-26T20:41:36Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,6 +289,27 @@
   ],
   "repositories": [
     {
+      "name": "AmDeep",
+      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-26T20:41:36Z",
+      "createdAt": "2026-07-21T21:27:36Z",
+      "updatedAt": "2026-12-24T20:04:49Z",
+      "archived": false,
+      "topics": [
+        "applied-ai",
+        "data-engineering",
+        "machine-learning",
+        "portfolio",
+        "research",
+        "robotics",
+        "software-engineering"
+      ]
+    },
+    {
       "name": "orgweft",
       "description": "Ontology-first enterprise knowledge and AI infrastructure for building, managing, querying, and evolving organizational knowledge layers.",
       "url": "https://github.com/AmDeep/orgweft",
@@ -313,27 +334,6 @@
         "rdf",
         "semantic-layer",
         "shacl"
-      ]
-    },
-    {
-      "name": "AmDeep",
-      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
-      "url": "https://github.com/AmDeep/AmDeep",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-26T16:54:20Z",
-      "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-12-24T20:04:49Z",
-      "archived": false,
-      "topics": [
-        "applied-ai",
-        "data-engineering",
-        "machine-learning",
-        "portfolio",
-        "research",
-        "robotics",
-        "software-engineering"
       ]
     },
     {
