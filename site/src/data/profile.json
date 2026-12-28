@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-28T02:20:06Z",
+  "generatedAt": "2026-12-28T10:04:37Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 9,
     "repositoriesPushed30d": 15,
     "repositoriesPushed90d": 27,
-    "lastPushAt": "2026-12-27T22:25:51Z",
+    "lastPushAt": "2026-12-28T08:36:18Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-27T22:25:51Z"
+      "pushedAt": "2026-12-28T02:20:08Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,13 +289,40 @@
   ],
   "repositories": [
     {
+      "name": "orgweft",
+      "description": "Ontology-first enterprise knowledge and AI infrastructure for building, managing, querying, and evolving organizational knowledge layers.",
+      "url": "https://github.com/AmDeep/orgweft",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T08:36:18Z",
+      "createdAt": "2026-12-26T07:33:14Z",
+      "updatedAt": "2026-12-26T07:35:34Z",
+      "archived": false,
+      "topics": [
+        "ai-agents",
+        "context-engineering",
+        "enterprise-ai",
+        "graph-rag",
+        "knowledge-graph",
+        "llm",
+        "ontology",
+        "organizational-memory",
+        "owl",
+        "python",
+        "rdf",
+        "semantic-layer",
+        "shacl"
+      ]
+    },
+    {
       "name": "AmDeep",
       "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-27T22:25:51Z",
+      "pushedAt": "2026-12-28T02:20:08Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-12-24T20:04:49Z",
       "archived": false,
@@ -334,33 +361,6 @@
       "updatedAt": "2026-12-27T01:53:28Z",
       "archived": false,
       "topics": []
-    },
-    {
-      "name": "orgweft",
-      "description": "Ontology-first enterprise knowledge and AI infrastructure for building, managing, querying, and evolving organizational knowledge layers.",
-      "url": "https://github.com/AmDeep/orgweft",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-27T00:19:47Z",
-      "createdAt": "2026-12-26T07:33:14Z",
-      "updatedAt": "2026-12-26T07:35:34Z",
-      "archived": false,
-      "topics": [
-        "ai-agents",
-        "context-engineering",
-        "enterprise-ai",
-        "graph-rag",
-        "knowledge-graph",
-        "llm",
-        "ontology",
-        "organizational-memory",
-        "owl",
-        "python",
-        "rdf",
-        "semantic-layer",
-        "shacl"
-      ]
     },
     {
       "name": "digitwise-negation-seven",
