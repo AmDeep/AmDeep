@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-29T11:22:36Z",
+  "generatedAt": "2026-12-29T18:59:53Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -10,14 +10,14 @@
     "languages": "GitHub primary language, counted once per repository."
   },
   "snapshot": {
-    "originalPublicRepositories": 137,
+    "originalPublicRepositories": 138,
     "stars": 15,
     "forks": 6,
     "primaryLanguageCount": 14,
-    "repositoriesPushed7d": 8,
-    "repositoriesPushed30d": 15,
-    "repositoriesPushed90d": 27,
-    "lastPushAt": "2026-12-29T03:29:59Z",
+    "repositoriesPushed7d": 9,
+    "repositoriesPushed30d": 16,
+    "repositoriesPushed90d": 28,
+    "lastPushAt": "2026-12-29T14:34:49Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -25,7 +25,7 @@
       },
       {
         "name": "Python",
-        "repositories": 32
+        "repositories": 33
       },
       {
         "name": "C++",
@@ -111,7 +111,7 @@
       {
         "key": "2026-12",
         "label": "Dec",
-        "repositories": 15
+        "repositories": 16
       }
     ]
   },
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-29T03:17:36Z"
+      "pushedAt": "2026-12-29T13:55:00Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,6 +289,40 @@
   ],
   "repositories": [
     {
+      "name": "orgweft-autopilot-e2e",
+      "description": "Disposable public repository for isolated automation lifecycle verification. No production code or secrets.",
+      "url": "https://github.com/AmDeep/orgweft-autopilot-e2e",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-29T14:34:49Z",
+      "createdAt": "2026-12-29T14:28:23Z",
+      "updatedAt": "2026-12-29T14:30:45Z",
+      "archived": false,
+      "topics": []
+    },
+    {
+      "name": "AmDeep",
+      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
+      "url": "https://github.com/AmDeep/AmDeep",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-29T13:55:00Z",
+      "createdAt": "2026-07-21T21:27:36Z",
+      "updatedAt": "2026-12-24T20:04:49Z",
+      "archived": false,
+      "topics": [
+        "applied-ai",
+        "data-engineering",
+        "machine-learning",
+        "portfolio",
+        "research",
+        "robotics",
+        "software-engineering"
+      ]
+    },
+    {
       "name": "orgweft",
       "description": "Ontology-first enterprise knowledge and AI infrastructure for building, managing, querying, and evolving organizational knowledge layers.",
       "url": "https://github.com/AmDeep/orgweft",
@@ -313,27 +347,6 @@
         "rdf",
         "semantic-layer",
         "shacl"
-      ]
-    },
-    {
-      "name": "AmDeep",
-      "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
-      "url": "https://github.com/AmDeep/AmDeep",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-29T03:17:36Z",
-      "createdAt": "2026-07-21T21:27:36Z",
-      "updatedAt": "2026-12-24T20:04:49Z",
-      "archived": false,
-      "topics": [
-        "applied-ai",
-        "data-engineering",
-        "machine-learning",
-        "portfolio",
-        "research",
-        "robotics",
-        "software-engineering"
       ]
     },
     {
