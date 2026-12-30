@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "username": "AmDeep",
-  "generatedAt": "2026-12-29T18:59:53Z",
+  "generatedAt": "2026-12-30T00:27:07Z",
   "source": "GitHub public repository metadata",
   "scope": "Owned public repositories; forks and private repositories excluded.",
   "definitions": {
@@ -17,7 +17,7 @@
     "repositoriesPushed7d": 9,
     "repositoriesPushed30d": 16,
     "repositoriesPushed90d": 28,
-    "lastPushAt": "2026-12-29T14:34:49Z",
+    "lastPushAt": "2026-12-29T18:59:55Z",
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -182,7 +182,7 @@
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-29T13:55:00Z"
+      "pushedAt": "2026-12-29T18:59:55Z"
     },
     {
       "id": "eeg-analysis",
@@ -289,26 +289,13 @@
   ],
   "repositories": [
     {
-      "name": "orgweft-autopilot-e2e",
-      "description": "Disposable public repository for isolated automation lifecycle verification. No production code or secrets.",
-      "url": "https://github.com/AmDeep/orgweft-autopilot-e2e",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-29T14:34:49Z",
-      "createdAt": "2026-12-29T14:28:23Z",
-      "updatedAt": "2026-12-29T14:30:45Z",
-      "archived": false,
-      "topics": []
-    },
-    {
       "name": "AmDeep",
       "description": "Amardeep Singh’s engineering portfolio across applied AI, software systems, data engineering, research, and robotics.",
       "url": "https://github.com/AmDeep/AmDeep",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-29T13:55:00Z",
+      "pushedAt": "2026-12-29T18:59:55Z",
       "createdAt": "2026-07-21T21:27:36Z",
       "updatedAt": "2026-12-24T20:04:49Z",
       "archived": false,
@@ -321,6 +308,19 @@
         "robotics",
         "software-engineering"
       ]
+    },
+    {
+      "name": "orgweft-autopilot-e2e",
+      "description": "Disposable public repository for isolated automation lifecycle verification. No production code or secrets.",
+      "url": "https://github.com/AmDeep/orgweft-autopilot-e2e",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-29T14:34:49Z",
+      "createdAt": "2026-12-29T14:28:23Z",
+      "updatedAt": "2026-12-29T14:30:45Z",
+      "archived": false,
+      "topics": []
     },
     {
       "name": "orgweft",
